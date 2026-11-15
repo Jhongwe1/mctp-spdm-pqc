@@ -8658,3 +8658,136 @@ line.
   libspdm includes #4313, #553's four jobs stay red, as its description says.
 - **26, #552, 13, 24, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-15 · Day 34 · one merged, one already fixed, one sent
+
+From 20:50 here, 12:50 UTC. The author asked which of the changes had
+merged, and for the best unsent candidate to be chosen, measured again and
+sent. libspdm #4313 had merged on 2026-11-11, as `b7c415a`, its diff and
+message those of the signed commit: fifteen merged. Candidate 26, the first
+choice, turned out to have been fixed upstream a week before this project
+found it. Candidate 24 went to libspdm as issue #4316 and pull request #4317,
+each step the author's keystroke, each text read back byte for byte. Three
+findings are worth the five parts.
+
+---
+
+### 1. ★ A defect recorded from the consumer's copy, a second time
+
+**Phenomenon.** Row 26: on one responder, a `--ver 1.2` connection after an
+SPDM 1.4 multi-key one fails its second session with `VERIF_FAIL`. Recorded
+on 2026-11-03 at spdm-emu's `main`, cause not read.
+
+**Hypotheses.** 1. Multi-key state survives into the next connection, as the
+row's own words suggest. 2. The sample library's key pair table survives, the
+mechanism of candidate 16, which libspdm #4268 changed and spdm-emu's libspdm
+predates. 3. Something in one kind of session only, since the first session
+of the failing connection passes.
+
+**Which first, and why.** None of them by reading. Seven pairs of connections
+cost three minutes in parallel network namespaces and split all three at
+once: the first connection at 1.4 without multi-key, at 1.3, and at 1.2; the
+second at 1.2, 1.3 and 1.4. A first connection at 1.3 fails the second, and
+so does 1.4 without multi-key, so 1 is out and the row's "multi-key" was
+never the variable. The last message of each failing run is
+`PSK_EXCHANGE_RSP`, so it is 3, and the file to read is the sample's
+`psk.c`. Then, before a line of a fix: the same file at libspdm's `main`.
+
+**Root cause.** `psk.c` kept Salt_0 in a global that a session at SPDM 1.3
+or later set to 0xFF and nothing cleared. libspdm's `main` has had the `else`
+since 2026-10-27, `8160d90`, for an issue its maintainer filed on 2026-10-23;
+spdm-emu's libspdm is from 2026-10-19. The row was written a week after the
+fix, from the consumer's copy, with no duplicate search. Measured: spdm-emu
+`0e9d60c` on libspdm `7d53225` completes both pairs it was given.
+
+**Lesson.** ★ **The rule ⑲ taught on 2026-09-29, check a dependency's defect
+at the head of the repository that owns the code, was applied to rows being
+sent and not to rows being recorded.** A row written "cause not read" is the
+row most likely to be someone else's fixed bug, because nothing was read. On
+the day a row is recorded: one run on the owner's `main`, and one search of
+its issues for the failing step's name. Here that was `PSK`, and #4242's
+title has it.
+
+### 2. A control that passed because its mutation reached nothing
+
+**Phenomenon.** To show that 24's change leaves the per-connection limit in
+place, SLH-DSA-SHA2-192f was run with `LARGE_RESP_CAP` cleared. It completed,
+108,254 bytes of chain and all.
+
+**Hypotheses.** 1. The change removes a limit it should not. 2. `--cap` did
+not take effect. 3. The bit was cleared on the side that does not decide.
+
+**Which first, and why.** 2 and 3 together, from bytes already on disk: the
+`Flags` word of `GET_CAPABILITIES` had bit 31 clear, so the option took
+effect, and the run's sequence of codes and lengths had the digest of the run
+it was a control for, so nothing downstream had changed. That leaves 3, and
+one sentence of DSP0274: `LargeCertChain` follows the Responder's bit.
+
+**Root cause.** The bit was cleared on the Requester. On the Responder,
+`GET_CERTIFICATE` is answered `ERROR(DataTooLarge)` with the chain's length,
+and SHA2-128f, whose chain fits, completes.
+
+**Lesson.** The rule of 2026-11-03, check a mutation at the first observable
+the program makes from it, has a cheap form: a control whose capture is
+identical to the run it controls has controlled nothing. Compare the two
+before reading the verdict.
+
+### 3. A restored file that `make` did not see
+
+**Phenomenon.** The new unit test was shown to fail on `main`'s library by
+putting the changed test file into `main`'s tree. After the trap restored
+the file and its blob matched, `main`'s test program still listed the new
+test, failing.
+
+**Hypotheses.** 1. The restore failed. 2. The program was not rebuilt.
+
+**Which first, and why.** 2: the blob check had passed, and the restore used
+`cp -p`, which gives the file back its old date.
+
+**Root cause.** `make` compares dates; a file restored with its old date is
+older than the object built from the mutation, so nothing is rebuilt. The
+build tree held a program that no source in it describes.
+
+**Lesson.** After restoring a source file in a tree that has a build
+directory, rebuild and compare the program's digest with the one from before
+the mutation; a matching blob says the source is back, not the binary.
+Touched, rebuilt: 30 passed, and no line names the new test.
+
+---
+
+### Smaller things, each checked
+
+- **24 went as a change, not as the question the row planned.** The library's
+  own constants answer the question: `SPDM_MAX_CERTIFICATE_CHAIN_SIZE_14`
+  exists, the sample's readers pass `SPDM_MESSAGE_VERSION_14`, and
+  `LIBSPDM_MAX_CERT_CHAIN_SIZE` defaults to 0x28000 when SLH-DSA is enabled.
+- **No `Fixes:` line.** The bound was the literal `0xFFFF` before SPDM 1.4
+  existed; `git log -G` on the constant in that file lists two commits, one
+  that named it and one that merged two functions. Neither introduced it.
+- **Every completed run read back.** `PqcAsymSel`, slot 0's digest and the
+  chain in `CERTIFICATE`, from the capture's bytes, against the sample file:
+  thirteen of thirteen, and seven more in the whole flow. The reader refused
+  a capture given under another set's name.
+- **An open pull request on the same two files**, #4315: the diff applies on
+  top of its head without a conflict, and #4317's description says so.
+- **Candidate 29**, in spdm-emu, found by the row about the Requester's own
+  chain: a 0xFFFF-byte buffer for it. A probe build completes the flow.
+- **Not built here**: clang as a whole, and 32 bits; the machine lacks the
+  archiver and the headers. #4317's CI has both, and passed: 56 of 56 check
+  runs, the last at 14:35:12 UTC.
+
+### Decisions
+
+- **Mine**: 26 before 24, and stopping at 26 once `main` had the fix; 24 as
+  an issue and a change together; the bound from the version alone, with the
+  capability left to the code that has it; the test's chain, the longest;
+  no `Fixes:`; naming 29 in the description without promising it.
+- **The author's**: the issue, the sign-off, the pull request, and the word
+  for the push, given with the request.
+
+### Not done, and the reason for each
+
+- **#4317's and #553's reviews**: the maintainers'.
+- **29**: cannot be reached until spdm-emu's libspdm has 24.
+- **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
+  before.
