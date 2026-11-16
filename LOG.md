@@ -8791,3 +8791,140 @@ Touched, rebuilt: 30 passed, and no line names the new test.
 - **29**: cannot be reached until spdm-emu's libspdm has 24.
 - **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-17 · Day 35 · one merged, one answered, and four found on the way
+
+From 03:36 here, 19:36 UTC on the 16th. The author said that what had been
+sent seemed to have moved, that a maintainer had answered, and to settle
+it; and, while it ran, to look for more candidates. libspdm #4317 had merged
+at 17:41 UTC, its message the signed one and its diff rebased over a change
+merged 37 seconds before it: sixteen merged. On #553 a maintainer had
+written one sentence: the libspdm submodule needs to be updated. The update
+was built, run and prepared as a first commit of #553, unsigned. Four
+candidates came out of measuring it, and one of them, in spdm-dump, was
+prepared as well. Nothing was sent: the sign-off, the push and the reply are
+the author's. Three findings are worth the five parts.
+
+---
+
+### 1. ★ A sentence that does not say whose it is
+
+**Phenomenon.** On #553, from `steven-bellock`: "Now that those pull requests
+have been merged, the libspdm submodule needs to be updated." A passive
+sentence, on the author's pull request, with no review beside it.
+
+**Hypotheses.** 1. A note to the other maintainer, who has made most of the
+syncs. 2. A request to the author, in this pull request. 3. A request to the
+author for a pull request of its own.
+
+**Which first, and why.** Not the sentence a fourth time; it holds no more
+on the fourth reading than on the first. The two things that decide what
+each reading costs. The history of the path: twelve commits to `libspdm` in
+spdm-emu since May, ten by the two maintainers, and one of those the first
+of two commits in a maintainer's own feature pull request, so 2 has a
+precedent and so has 1. And the price of the update itself, because if it
+breaks the build then who makes it is a real question, and if it is free
+then it is not: nine builds and thirty-nine command lines.
+
+**Root cause.** None to find; the sentence is short. The update is free: no
+source change, the same messages in 25 of the 27 runs that have a baseline,
+and in the other two the session that fails in every log of those jobs
+that GitHub still serves, back to August.
+
+**Lesson.** ★ **When a request can be read two ways, and one reading is
+cheap, measured and can be undone with one push, do that one and say the
+other in the reply.** Asking which was meant costs the maintainer a day and
+a second sentence; guessing silently costs him a surprise. A first commit
+with its evidence, and "I can drop it" beside it, costs him nothing in
+either case. The measuring comes before the offer, not after it is
+accepted.
+
+### 2. A comparison without its noise floor, twice in one hour
+
+**Phenomenon.** The validator, run on the updated build: `pass=0 fail=0`,
+four lines, exit 0. Later, with the right file, 144 lines differ between
+main's `test.log` and the update's.
+
+**Hypotheses.** For the first: the update broke the suite and it says
+nothing; the runner connected too early; the program prints no verdict at
+all. For the second: the update changed 144 results; or the 144 lines are
+not results.
+
+**Which first, and why.** Each time the same instrument on main alone,
+because it is one run and it removes the update from the question. Main
+also printed four lines. Main's mbedtls build against main's OpenSSL build
+also differed in 144 lines.
+
+**Root cause.** The first: the verdict is in `test.log`, in the directory
+the sample runs in, and the runner counted words on stdout and then removed
+that directory. This repository's own report has a section with that title.
+The second: one assertion logs an address where it means a value.
+
+**Lesson.** A difference means nothing until the same comparison has been
+run on two things that should not differ. And a count of zero is a
+reading, not an absence: zero passes from a suite of thousands was the
+instrument reporting on itself. Eleven such runs sit in the run directory;
+they show what CI sees, an exit status that cannot be anything else, and
+nothing more.
+
+### 3. The number beside the exit status
+
+**Phenomenon.** In the table of command lines, one row: both sides exit 0,
+no `ERROR` line, 20 messages, among rows of two thousand and more. It is the
+workflow named for slot 0xFF, and it is the same on main.
+
+**Hypotheses.** 1. The flow for a provisioned public key is that short.
+2. A step is skipped. 3. It fails and says nothing.
+
+**Which first, and why.** The capture, because it is already there: six
+messages of negotiation, a `PSK_EXCHANGE`, twelve secured messages. No
+`CHALLENGE` and no `KEY_EXCHANGE`, so not 1: nothing in the run uses the
+key the job is named for. Then one run with `--verbose`, one line of it:
+`slot_id - 0`. Then one with the slot given: it stops at the first signed
+step with an error.
+
+**Root cause.** Not read. That is row 32's status, and its words are
+"observed".
+
+**Lesson.** The comparison of 2026-11-11 had the same row, and it was
+counted among "26 the same". Same as main is a statement about the change
+under test and says nothing about the row. Read the column of counts once
+as a column: the outlier is a finding whether or not it differs.
+
+---
+
+### The rest, briefly
+
+- **`git -C libspdm`, with no repository there, runs in the parent.** The
+  submodule had not been initialised, because this clone's submodule URLs
+  point at local paths and git refused the `file` transport. The fetch and
+  the checkout meant for libspdm went to spdm-emu's worktree and failed
+  there, by luck. Every such command now checks first that the directory is
+  the top of its own repository.
+- **A one-line check through `wsl -- bash -c`**, quoted, again: PowerShell
+  split it and ran several of its words as commands. Nothing changed. Script
+  files, as the note says.
+- **The first form of 30's change** was one number. spdm-emu's header,
+  found by a search made afterwards, has libspdm's whole block; the second
+  form copies the block by script from libspdm's file, and three copies
+  hash the same.
+- **The second commit's message** had a `Tested:` paragraph that the first
+  commit makes false. It was rewritten, so the sign-off it carried no
+  longer applies to it, and it is unsigned again.
+
+### Decisions
+
+- **Mine**: the update inside #553, as its first commit; the head of
+  libspdm's `main` and not the first commit that has #4313; the second
+  commit's diff untouched; 30 as libspdm's block; 31 to 33 recorded only.
+- **The author's**: the sign-off on both commits, the push, the
+  description, the reply, and whether 30 goes now.
+
+### Not done, and the reason for each
+
+- **#553's second version**: prepared; unsigned and unsent.
+- **30**: prepared; the author has no fork of spdm-dump.
+- **32's cause**: not read today.
+- **The Windows jobs, and `chunk_device_sample.yml`'s**: not runnable here.
+- **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
+  before.
