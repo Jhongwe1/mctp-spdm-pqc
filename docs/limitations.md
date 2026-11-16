@@ -234,7 +234,7 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Fifteen changes merged, and a maintainer's comment on what a change
+- **Limit. Sixteen changes merged, and a maintainer's comment on what a change
   said on only two of them, #550 and libspdm #4313; on one other, about where
   it sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
@@ -275,9 +275,12 @@ work:
   second comment on what a change said: within the hour `steven-bellock` wrote
   on its issue that the defect came from `13db5117`, not from his #3435, which
   the commit's `Fixes:` had named, and approved it. He was right; the line was
-  changed and re-signed. #553, candidate 25, was sent the same evening, and
-  libspdm #4317, candidate 24, on 2026-11-15; neither has a review yet.
-- **Not done. Eleven of the twenty-nine candidates were not sent as changes.**
+  changed and re-signed. #553, candidate 25, was sent the same evening; its
+  one comment, on 2026-11-16, is its maintainer's, that the libspdm
+  submodule needs to be updated. libspdm #4317, candidate 24, sent on
+  2026-11-15, was approved by three reviewers without a comment on the code
+  and merged on 2026-11-16.
+- **Not done. Fifteen of the thirty-three candidates were not sent as changes.**
   Eighteen went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
@@ -286,7 +289,10 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the eleven, one was withdrawn as never true, two had been fixed upstream before
+  the fifteen, four, candidates 30 to 33, were found on 2026-11-17 while
+  measuring the libspdm update #553's maintainer asked for: one, in
+  spdm-dump, is prepared and measured, and three are recorded only, one of
+  them an observation whose cause is not read. Of the other eleven, one was withdrawn as never true, two had been fixed upstream before
   this project found them, one had been reported upstream since 2024 and no
   longer reproduces, one, candidate 22, was found on 2026-10-20 while testing
   #550 and went into its fourth version, merged on 2026-11-09, one,
@@ -298,7 +304,7 @@ work:
   #4257 had fixed it on 2026-10-27, and spdm-emu's libspdm is older than
   that. Candidate 24, found on 2026-11-02 while measuring candidate 16's
   cause, was measured again at libspdm's `main` and sent on 2026-11-15 as
-  issue #4316 and #4317. Candidate 25, found on
+  issue #4316 and #4317, merged on 2026-11-16. Candidate 25, found on
   2026-11-02 while running spdm-emu's own command for 16, and candidate 28,
   found on 2026-11-11 in spdm-emu's own CI log, the failure 25 hides, were
   sent on 2026-11-11: 28 to libspdm as issue #4312 and #4313, approved within
