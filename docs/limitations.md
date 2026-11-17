@@ -234,7 +234,7 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Sixteen changes merged, and a maintainer's comment on what a change
+- **Limit. Seventeen changes merged, and a maintainer's comment on what a change
   said on only two of them, #550 and libspdm #4313; on one other, about where
   it sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
@@ -276,10 +276,16 @@ work:
   on its issue that the defect came from `13db5117`, not from his #3435, which
   the commit's `Fixes:` had named, and approved it. He was right; the line was
   changed and re-signed. #553, candidate 25, was sent the same evening; its
-  one comment, on 2026-11-16, is its maintainer's, that the libspdm
+  first comment, on 2026-11-16, is its maintainer's, that the libspdm
   submodule needs to be updated. libspdm #4317, candidate 24, sent on
   2026-11-15, was approved by three reviewers without a comment on the code
-  and merged on 2026-11-16.
+  and merged on 2026-11-16. On 2026-11-17 `jyao1` reviewed #553 with changes
+  requested: the root cause should be fixed, not worked around, and the
+  libspdm update sent as a pull request of its own. It was sent as #554, the
+  seventeenth, and he merged it that day without a review; #553 was rebased
+  onto it, and his review stands until he reads it again. Whether its first
+  sentence was about the four red jobs, whose root cause #554 fixed, or about
+  #553's change itself, the record cannot yet say.
 - **Not done. Fifteen of the thirty-three candidates were not sent as changes.**
   Eighteen went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
@@ -298,8 +304,8 @@ work:
   #550 and went into its fourth version, merged on 2026-11-09, one,
   candidate 23, found on 2026-10-29 while measuring the answer
   to #550's maintainer, was asked as issue #552, and one, candidate 29, found
-  on 2026-11-15 while testing 24, is in spdm-emu and cannot be reached until
-  its libspdm has 24. The second of the two fixed upstream first is candidate
+  on 2026-11-15 while testing 24, is in spdm-emu and could not be reached until
+  its libspdm had 24, which it has had since #554 on 2026-11-17. The second of the two fixed upstream first is candidate
   26, found on 2026-11-03 while validating #550's fourth version: libspdm
   #4257 had fixed it on 2026-10-27, and spdm-emu's libspdm is older than
   that. Candidate 24, found on 2026-11-02 while measuring candidate 16's
@@ -308,8 +314,9 @@ work:
   2026-11-02 while running spdm-emu's own command for 16, and candidate 28,
   found on 2026-11-11 in spdm-emu's own CI log, the failure 25 hides, were
   sent on 2026-11-11: 28 to libspdm as issue #4312 and #4313, approved within
-  the hour and merged that day, and 25 as #553, which turns four CI jobs red until spdm-emu's
-  libspdm has 28, as its description says. Candidate 16's cause was found on 2026-11-02, and
+  the hour and merged that day, and 25 as #553, whose first version turned four CI jobs red until spdm-emu's
+  libspdm had 28, as its description said; that update went as #554, at a
+  maintainer's request, and #553 was rebased onto it on 2026-11-17. Candidate 16's cause was found on 2026-11-02, and
   its change prepared, measured and sent the same day, as libspdm #4268, the
   first to libspdm, which merged it on 2026-11-03. One of the eighteen, candidate 21, had been asked about upstream
   in 2025, in #458, an issue closed when its other half was fixed; it and
