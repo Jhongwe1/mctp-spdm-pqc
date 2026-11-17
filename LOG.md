@@ -8928,3 +8928,138 @@ as a column: the outlier is a finding whether or not it differs.
 - **The Windows jobs, and `chunk_device_sample.yml`'s**: not runnable here.
 - **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-17 · Day 35, evening · a review that chose, and a check that could not fail
+
+From 10:08 here, 02:08 UTC, when `jyao1` reviewed #553 with changes
+requested: fix the root cause, not a work-around, and send the libspdm
+update as a pull request of its own. The morning's second version, the
+update as #553's first commit, had not been sent; it was set aside. The
+update went alone, to libspdm's new head, as #554 at 11:47, and `jyao1`
+merged it at 14:57: seventeen merged. #553 was rebased onto it at 17:54,
+the same diff, and its CI passed, 45 of 45, for the first time. The
+sign-offs, the pushes' words, the pull request, the reply, the description,
+the note and the second review request were the author's. Three findings
+are worth the five parts.
+
+---
+
+### 1. ★ The morning's reading, answered before it was sent
+
+**Phenomenon.** At 06:00 the update was prepared inside #553, on the
+reading that the maintainer's sentence asked the author for it there. Four
+hours later the other maintainer asked for it as a pull request of its own.
+
+**Hypotheses.** 1. The morning's rule, take the cheap reversible reading
+and offer the other, was wrong. 2. The rule was right and its premise was
+not: one maintainer's sentence is not the other's decision. 3. Neither: the
+reading was a guess, and what was prepared under it is what matters.
+
+**Which first, and why.** What of the morning's work survived the review,
+because that is what being wrong had cost. The measurements did not carry
+over, but only because libspdm's head had moved and moved Mbed TLS with it;
+the method did: the nine builds, the 39 command lines, the comparison by
+messages and codes, the scan of the conformance log, the checker for the
+signed commit. All of it ran again, unchanged, on the new target. What was
+lost was the packaging: two commits in #553 and a reply
+offering to remove the first.
+
+**Root cause.** The reading decided only the packaging. Which pull request
+carries a gitlink is a maintainer's call, and the repository has two; the
+sentence was one of theirs. The evidence that the update was free was
+independent of who would make it.
+
+**Lesson.** ★ **Build the evidence so it does not depend on the reading;
+let the reading choose only the packaging, and keep the packaging unsent
+until it is the only thing left to decide.** The morning's rule held where
+it mattered, since nothing wrong went out, but for a different reason than
+it gave: it was not cheap because it could be undone, it was cheap because
+the part that took the hours was the part the review did not touch.
+
+### 2. ★ A pass from a check that could not fail
+
+**Phenomenon.** #554's CI: 45 of 45 green, including the four jobs that
+had been red on #553's first version.
+
+**Hypotheses.** 1. The session those jobs run now opens. 2. It still fails
+and the step passes, as it did on `main` in every log since August,
+because the requester exits 0 after the failure. 3. The second run did not
+run at all.
+
+**Which first, and why.** The job logs, because 2 is not a hypothesis
+about this pull request but a known property of the step: its verdict is
+the requester's exit status, and #553, the fix for that exit status, was
+not in #554. Green could not tell 1 from 2. The same scan on `main`'s run
+42547056500 first, to show that it finds the lines it looks for.
+
+**Root cause.** None to find: main's run, two `ERROR` lines in each of the
+four jobs; #554's, none, with the second run's marker present in each. The
+failure is gone. And on #553 rebased, the same scan, where now a pass does
+mean the session opened, because the step's program is the fixed one.
+
+**Lesson.** Before reading a pass, ask whether that check could have
+failed on the thing under test. Here it could not, until the second of two
+changes landed, so the first one's evidence had to come from the log, with
+a control. This is the second red line again, met from the other side: an
+exit status is not a verdict, and neither is a check built on one.
+
+### 3. A script that waited for its own log
+
+**Phenomenon.** The measuring script for the new target sat for 35
+minutes after every lane had written its result. The author asked why it
+had not finished.
+
+**Hypotheses.** 1. A lane hung: an emulator pair that did not exit. 2. The
+last build was slow. 3. The script was waiting on something that was not a
+lane.
+
+**Which first, and why.** The process tree, because one look at it
+separates all three: every lane had exited, and the shell had one child
+left, `tee`.
+
+**Root cause.** The script sent its output through `exec > >(tee -a log)`
+and ended with a bare `wait`. In bash 5.1 and later a bare `wait` waits for
+the last process substitution as well as for the background jobs; `tee`
+ends when its input closes, which is when the script ends. Each waited for
+the other. A second script ran the
+remaining steps; the next one waits on its lanes' process ids.
+
+**Lesson.** Wait on what you started, by name. A script that redirects
+itself has a child it never wrote a line to start, and "wait for
+everything" includes it. And when a run is late, look at what is running
+before guessing why.
+
+---
+
+### The rest, briefly
+
+- **The target moved from `0c2fc5b` to `3f1253d`**, libspdm's head from
+  02:01 UTC, which updates Mbed TLS. Open libspdm #4307 changes the
+  signature of a handler spdm-emu registers, so the next sync after it will
+  need a source change; this one did not.
+- **The readback of #554's description** was one byte longer than the
+  file: the newline the reading adds. The first 1,977 bytes are the same.
+- **The reply on #553** was shorter than the draft: the author left out a
+  paragraph answering the other reading of "work-around". If that reading
+  was meant, it comes back on the re-review.
+- **PowerShell 5.1 strips the double quotes** inside a single-quoted
+  argument to a native program: two `gh --jq` expressions with a string in
+  them failed to parse. `gh` with strings goes in a Git Bash script file.
+
+### Decisions
+
+- **Mine**: the update alone, to `3f1253d`; every build again from empty
+  directories; #553 rebased as the measured tree, its author date kept,
+  one `Tested:` paragraph put in the past tense; the description's last
+  part rewritten; the job logs read for both pull requests.
+- **The author's**: each sign-off, each push's word, #554, the reply, the
+  description, the note, and asking `jyao1` again.
+
+### Not done, and the reason for each
+
+- **#553**: `jyao1`'s second reading.
+- **29**: not yet run on `619fa2b`, where its precondition now holds.
+- **30**: the author has no fork of spdm-dump.
+- **32's cause**: not read.
+- **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
+  before.
