@@ -285,9 +285,12 @@ work:
   seventeenth, and he merged it that day without a review; #553 was rebased
   onto it, and his review stands until he reads it again. Whether its first
   sentence was about the four red jobs, whose root cause #554 fixed, or about
-  #553's change itself, the record cannot yet say.
-- **Not done. Fifteen of the thirty-three candidates were not sent as changes.**
-  Eighteen went as changes, three of them first as questions: candidate 4 as issue
+  #553's change itself, the record cannot yet say. That evening
+  `steven-bellock` approved the rebased version without a comment. On
+  2026-11-18 candidate 30 went to spdm-dump as #155, from a fork made that
+  day; its workflow run waits for a maintainer's approval.
+- **Not done. Fourteen of the thirty-three candidates were not sent as changes.**
+  Nineteen went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -295,10 +298,10 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the fifteen, four, candidates 30 to 33, were found on 2026-11-17 while
-  measuring the libspdm update #553's maintainer asked for: one, in
-  spdm-dump, is prepared and measured, and three are recorded only, one of
-  them an observation whose cause is not read. Of the other eleven, one was withdrawn as never true, two had been fixed upstream before
+  the fourteen, three, candidates 31 to 33, were found on 2026-11-17 while
+  measuring the libspdm update #553's maintainer asked for, and are recorded
+  only, one of them an observation whose cause is not read; a fourth found
+  that day, 30, in spdm-dump, went as #155 on 2026-11-18. Of the other eleven, one was withdrawn as never true, two had been fixed upstream before
   this project found them, one had been reported upstream since 2024 and no
   longer reproduces, one, candidate 22, was found on 2026-10-20 while testing
   #550 and went into its fourth version, merged on 2026-11-09, one,
@@ -318,7 +321,7 @@ work:
   libspdm had 28, as its description said; that update went as #554, at a
   maintainer's request, and #553 was rebased onto it on 2026-11-17. Candidate 16's cause was found on 2026-11-02, and
   its change prepared, measured and sent the same day, as libspdm #4268, the
-  first to libspdm, which merged it on 2026-11-03. One of the eighteen, candidate 21, had been asked about upstream
+  first to libspdm, which merged it on 2026-11-03. One of the nineteen, candidate 21, had been asked about upstream
   in 2025, in #458, an issue closed when its other half was fixed; it and
   candidate 15 were sent as #545 and #546 on 2026-10-17, and candidate 2 as
   #548 on 2026-10-19. Each of the rest is
