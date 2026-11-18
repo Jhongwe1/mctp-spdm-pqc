@@ -9071,3 +9071,121 @@ before guessing why.
 - **32's cause**: not read.
 - **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-18 · Day 36 · a fork, and a cause that only fit
+
+From 11:57 here, 03:57 UTC, when the author asked whether anything had
+merged and for the best candidate to send. Nothing had merged since the
+day before. `steven-bellock` had approved #553's rebased version, with
+`jyao1`'s review still to be revisited, and had typed #552 a bug.
+Candidate 30 was chosen, read again against its sources, built again from
+its tree, and sent as `DMTF/spdm-dump` #155 at 12:19, from a fork made
+three minutes earlier; its workflow run waits for a maintainer's approval.
+The fork, the sign-off, the push's word and the pull request were the
+author's. Two findings are worth the five parts.
+
+---
+
+### 1. ★ A value measured right, and a cause that only fit it
+
+**Phenomenon.** Writing up for the author why `spdm_dump` stops at
+message 22 led back to Day 2, where the same 4,096 bytes had been measured
+out of the pinned binary. The cause written there is libspdm's branch for
+a build with no post-quantum signature algorithm. Candidate 30's message,
+written the day before, gives another: spdm_dump's own fallback.
+
+**Hypotheses.** 1. Both were true at different times: in August the
+pinned libspdm still defined the macro, and the fallback came later. 2.
+The pinned build really had no post-quantum algorithms, a build option,
+so Day 2 was right for it whatever the fallback says. 3. Day 2's cause was
+never true: the value fit a row of libspdm's table, and the table was not
+in effect.
+
+**Which first, and why.** The pinned commits, because each hypothesis
+names a different source for the value, and the pin says which sources the
+binary was built from. spdm-dump `9d91f21` contains `f8a19b4`, whose
+fallback is `0x1000`; its libspdm, `8a92317`, contains `f0950fc8`, which
+defines the macro only under `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT`, 0
+there; and all fifteen ML-DSA and SLH-DSA support macros are 1, with
+nothing in spdm-dump or in `harness/build_spdm_dump.sh` changing them.
+
+**Root cause.** 3. The bisection measured the value and nothing else. The
+cause was matched to the value from a table, and the table's premise, that
+libspdm defines the macro in this build, was never checked; it had been
+false since before this project started. Two paths give 4,096, and the
+record named the wrong one. On 2026-11-17 the right cause went into row
+30 without a search for the old one. Today's first search, for the old
+sentence's words, found three places; a search for the claim found five,
+because `docs/handshake-walkthrough.md` says it in other words and the
+build script's comment says "no PQC". Four now carry a marked correction
+with the original kept, and the comment is rewritten.
+
+**Lesson.** ★ **An instrument gives a value, not a reason. A reason
+matched to the value from a table is an inference, and its premise is
+checked like any other claim, by reading what the build compiled.** And
+when a cause is overturned, search for the claim, not the sentence: the
+same mistake is worded differently in each file it reached.
+
+### 2. A row that described the flow, not the capture
+
+**Phenomenon.** The re-check before the sign-off found two rows of
+2026-11-17's capture log with the requester exiting 1, both SLH-DSA, in a
+table about a decoder, while the description's rows said each capture
+held "`DIGEST,CERT,CHAL` and one session".
+
+**Hypotheses.** 1. The two captures are broken, and their numbers in the
+table are wrong. 2. The captures are whole, and the failure is in the
+flow, not in what was recorded. 3. The description says more, or less,
+than the captures hold.
+
+**Which first, and why.** The decoded captures, since the changed
+`spdm_dump` decodes every message in them: whatever happened is on the
+wire. Each of the nine holds two `KEY_EXCHANGE` sessions, `SlotID` 0 and
+then 4. With ML-DSA and the classical algorithms both finish; with
+SLH-DSA the second fails, as libspdm #4268's description says it does
+with SLH-DSA in a multi-key connection, and the capture ends at its
+response.
+
+**Root cause.** 2 and 3. The numbers were right. The words beside them
+described the options as they were expected to run, one session, without
+being read off a capture; the only visible sign was two exit statuses, in
+a column the table did not use.
+
+**Lesson.** A column a table does not report is still evidence; read it
+before reusing the run. The rows now give the options, and one sentence
+says what the SLH-DSA captures hold.
+
+---
+
+### The rest, briefly
+
+- **The rebuild.** From the committed tree, in empty directories: the
+  mbedtls `spdm_dump` is byte for byte 11-17's; the OpenSSL one differs in
+  716 bytes, not investigated; the 18 decodes are 11-17's outputs.
+- **The readback of #155's description** was one byte longer than the
+  file, again the newline the reading adds; the readback now drops it
+  before comparing, and the description is identical, 2,591 bytes.
+- **The workflow run is `action_required`**, waiting for a maintainer to
+  approve it, as GitHub does for a contributor new to a repository. DCO
+  passed at once.
+- **Candidate 29** stays unsent: it is not prepared, and in a build
+  without post-quantum signature algorithms `spdm_emu.h` gives
+  `LIBSPDM_MAX_CERT_CHAIN_SIZE` `0x1000`, below the `0xFFFF` it would
+  replace, so it needs spdm-emu's nine builds and 39 command lines first.
+
+### Decisions
+
+- **Mine**: 30 over 29 and 23; the description corrected before the
+  sign-off, the commit left as prepared; the Day 2 cause corrected in
+  place, marked, in all five places.
+- **The author's**: the fork, the sign-off, the push's word, the pull
+  request.
+
+### Not done, and the reason for each
+
+- **#155**: a maintainer's approval of its workflow run, then the review.
+- **#553**: `jyao1`'s second reading.
+- **29**: to be prepared and measured on `619fa2b`.
+- **32's cause**: not read.
+- **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
+  before.
