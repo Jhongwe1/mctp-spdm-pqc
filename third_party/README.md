@@ -212,3 +212,15 @@ is 16,853 bytes — so the decode of a post-quantum capture stops partway throug
 without complaint. The difference is build configuration, not version, and the
 configuration that would fit is named in the table above. Recording the number
 turns "the decoder cannot read this" into a statement with a next step.
+
+> ★ **Half false, corrected 2026-11-18.** The value is right and the reason
+> above is not. Since libspdm `f0950fc8` the macro is defined only when
+> `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT` is set, and in this build's
+> libspdm, `8a92317`, it is 0, so the table does not apply: the 4,096 is
+> `spdm_dump.h`'s own fallback, `0x1000` whatever is compiled in, added by
+> spdm-dump `f8a19b4`. And all fifteen ML-DSA and SLH-DSA support macros are
+> 1, with nothing in spdm-dump turning them off. So the difference is a
+> version of spdm-dump, not its configuration. The fix, libspdm's conditions
+> copied into that fallback, was sent as
+> [`DMTF/spdm-dump` #155](https://github.com/DMTF/spdm-dump/pull/155).
+> `LOG.md` for 2026-11-18 has how it was found.

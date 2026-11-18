@@ -68,16 +68,23 @@ ok "spdm_dump built: ${SRC}/build/bin/spdm_dump"
 #
 # The lever: spdm_dump.c checks the SIZE of a --rsp_cert_chain file against the
 # macro before it parses anything. Feeding it files of known size brackets the
-# constant. In libspdm 4.0.0-rc the macro can only be one of three values, and
-# which one says whether post-quantum signature support was compiled in:
+# constant. libspdm 4.0.0-rc gives the macro one of three values, by the
+# signature algorithms compiled in, but only when
+# LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT is set (libspdm f0950fc8):
 #
 #     0x1000   =   4096   no PQC signature support
 #     0x8000   =  32768   ML-DSA support
 #     0x28000  = 163840   SLH-DSA support
 #
-# A measured 4096 next to a 16,853-byte ML-DSA chain is the difference between
-# "the decoder cannot read this" and "this build of the decoder cannot, and the
-# configuration that can is named above".
+# Otherwise spdm_dump.h's own fallback applies, which since spdm-dump f8a19b4
+# is 0x1000 whatever is compiled in.
+#
+# ★ Corrected 2026-11-18: this comment used to read a measured 0x1000 as "no
+# post-quantum signature support compiled in". The pinned build has all of it;
+# its 0x1000 is the fallback, and the fix went upstream as DMTF/spdm-dump#155.
+# A measured 4096 next to a 16,853-byte ML-DSA chain is still the difference
+# between "the decoder cannot read this" and "this build of the decoder
+# cannot, for a reason with a name".
 probe_limit() {
     local bin="${SRC}/build/bin/spdm_dump" tmp lo=1 hi=$((1 << 20))
     tmp="$(mktemp -d)"

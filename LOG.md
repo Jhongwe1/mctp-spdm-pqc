@@ -641,6 +641,14 @@ taken when no post-quantum signature algorithm is compiled in. And
 complaint, is built from **the same libspdm commit**. The difference is build
 configuration, not version.
 
+> ★ **Half false, corrected 2026-11-18.** The value is right; the branch is
+> not. libspdm `8a92317` defines the macro only under
+> `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT`, which is 0, since `f0950fc8`, so
+> the 4,096 is `spdm_dump.h`'s own fallback, from spdm-dump `f8a19b4`; and
+> all fifteen ML-DSA and SLH-DSA support macros are 1. A version of
+> spdm-dump, not its configuration; the fix went as `DMTF/spdm-dump` #155.
+> `LOG.md` for 2026-11-18 has how it was found.
+
 **教訓** Two.
 
 1. **An input-validation check is a measuring instrument.** Anything that

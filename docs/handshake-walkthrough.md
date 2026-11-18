@@ -1050,6 +1050,14 @@ chain without complaint, so this is a build-configuration difference, not a
 version difference: the same header selects 32,768 when ML-DSA support is
 compiled in, and 16,853 would fit.
 
+> ★ **Half false, corrected 2026-11-18.** The 4,096 is right; the reason is
+> not. In that build libspdm defines the macro only with
+> `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT`, which it leaves at 0, so the
+> value is `spdm_dump.h`'s own fallback, from spdm-dump `f8a19b4`, and ML-DSA
+> support is compiled in. A version of spdm-dump, not its configuration: the
+> fix was sent as
+> [`DMTF/spdm-dump` #155](https://github.com/DMTF/spdm-dump/pull/155).
+
 Until that is rebuilt, no post-quantum number that depends on messages after the
 certificate can come from this decode. **That is why §9.3 is short, and it is
 short on purpose.**

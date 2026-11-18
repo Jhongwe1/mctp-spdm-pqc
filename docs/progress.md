@@ -1043,6 +1043,14 @@ support is compiled in. The emulator that produced the capture is built from the
 rather than a limitation, and the difference is worth the eight seconds it took
 to establish.
 
+> ★ **Half false, corrected 2026-11-18.** The 4,096 is right; the reason
+> is not. In that build libspdm defines the macro only with
+> `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT`, which it leaves at 0, so the
+> value is `spdm_dump.h`'s own fallback, from spdm-dump `f8a19b4`; and ML-DSA
+> and SLH-DSA support are compiled in. A version of spdm-dump, not its
+> configuration: the fix was sent as
+> [`DMTF/spdm-dump` #155](https://github.com/DMTF/spdm-dump/pull/155).
+
 Neither of these is Gate 4. They are observations from single runs, recorded
 because they were seen, and they are what Gate 4 will have to measure properly.
 
