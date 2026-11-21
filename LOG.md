@@ -9189,3 +9189,149 @@ says what the SLH-DSA captures hold.
 - **32's cause**: not read.
 - **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-22 · Day 37 · identifiers from memory
+
+From 20:24 here on 2026-11-21, 12:24 UTC, when the author said more had
+merged, and asked for it to be confirmed and for the best candidate to be
+sent. #553 had merged on 2026-11-19, as signed; spdm-dump #155 had been
+approved, and its six checks had passed. Candidate 29 was chosen, measured
+on `6c22261` and on #555, read again against its sources, and sent as
+#556 at 01:48 on the 22nd, 17:48 UTC on the 21st; its 45 checks passed,
+the 18 Windows builds that were not run here among them. The
+sign-off, the push's word and the pull request were the author's. Three
+findings are worth the five parts, and the first happened three times.
+
+---
+
+### 1. ★ An identifier completed from memory
+
+**Phenomenon.** Recording #155's state, the query for its workflow runs
+printed nothing, while the check runs on the same head printed six, all
+successful. Earlier, before the push, the freshness check had compared the
+file's blob at `main` with an expected value that could not have matched.
+
+**Hypotheses.** 1. #155 has no workflow run: the one that waited for
+approval was never started, and the six check runs come from somewhere
+else. 2. The query names the head by a value that matches nothing. 3. The
+read failed, and the failure went to `/dev/null` with the rest of its
+errors.
+
+**Which first, and why.** 2, because it costs one read and it is the only
+one whose input was typed rather than copied: `head_sha=50f0667a`. The
+check runs had been read by `50f0667`, which GitHub resolves as a prefix;
+`head_sha` is compared whole, and GitHub answers a filter that matches
+nothing with an empty list, not an error. `.head.sha` gave
+`50f06670d2b8…`, and with it the query returns run 44236558968,
+*build_CI_test*, started at 13:59:20 UTC on 2026-11-18, success.
+
+**Root cause.** 2. Seven characters came from the record and the eighth
+from nowhere. The freshness check's blob had been made the same way: its
+seven-character prefix, `ad14c59`, completed to forty from memory. That
+one failed closed, since a value that cannot match makes the check say
+NOT FRESH, and it was replaced before the push with the value read from
+the tree. This one failed open: an empty list reads as "there are none".
+A third of the same kind was in this record's first draft: the sentence
+on why `git log -S` missed the history in §2 was written from what the
+lesson was remembered to say, and, run, it was wrong in its detail.
+
+**Lesson.** ★ **An identifier, a count or a mechanism is data, not
+memory: copy it from a tool's output in the same session, or have a tool
+resolve it (`rev-parse`, `.head.sha`), and never complete it by hand.**
+And an empty result from a filter is an answer only once the same query,
+given a value known to exist, returns something.
+
+### 2. A constant's history, read by a substring
+
+**Phenomenon.** Before replacing the buffer's size, its history, with
+`git log -S'SPDM_MAX_CERTIFICATE_CHAIN_SIZE'` on the file: `210ce99` and
+`45a7001`. Neither chose the size, and the change that bounded it, #469,
+for #468, was not in the list.
+
+**Hypotheses.** 1. The bound was set in another file, and this line only
+inherited it. 2. `-S` cannot see a change that swaps the name for a longer
+one that contains it. 3. #469's change reached the file through a merge
+that `git log` simplified away.
+
+**Which first, and why.** 2, because the line names
+`SPDM_MAX_CERTIFICATE_CHAIN_SIZE_14` in some versions and the shorter name
+in others, and `-S` counts how many times its string occurs: a swap
+leaves that count where it was. `-G`, which matches the changed lines
+themselves, lists four commits: `210ce99`; `eb42a2e`, 2024-11-15, which
+made it `_14`, 0xFFFFFFFF; `80ff9c9`, #469, 2026-01-27, which bounded it
+back to 0xFFFF for #468, as four gigabytes cannot be allocated on a
+constrained system; and `45a7001`.
+
+**Root cause.** 2. `-S` answers where the number of occurrences changed,
+not where the line changed.
+
+**Lesson.** Read a constant's history with `-G` on its line, or `-S` on
+each of its spellings, before replacing it, and read the reason of whoever
+chose the value it has: here #468's reason became a constraint the change
+had to keep, a bound, and a sentence of its message.
+
+### 3. A claim with the coverage of its query
+
+**Phenomenon.** The description's table said each value of
+`LIBSPDM_MAX_CERT_CHAIN_SIZE` is above the longest chain in libspdm's
+sample keys for its algorithms. A wider search found two of 201,114 and
+201,122 bytes, above 0x28000.
+
+**Hypotheses.** 1. The table's numbers are wrong. 2. The search behind
+them covered fewer files than the sentence claims. 3. The two files are in
+the tree, but no sample program loads them.
+
+**Which first, and why.** 2, because the sentence is universal and was
+read off a pattern, so the pattern decides what it covers. It had left
+out the `_alias` files. Then 3, by reading the source:
+`spdm_responder_spdm.c` loads them when `ALIAS_CERT_CAP` is set.
+
+**Root cause.** 2. Every number was right; the sentence claimed more files
+than were searched. It now says "Requester chain", which the search did
+cover, and the two files are row 34, an observation not yet run.
+
+**Lesson.** A universal claim inherits the coverage of the query it was
+read from: write the query's scope into the sentence, or widen the query
+until it covers the sentence.
+
+---
+
+### The rest, briefly
+
+- **A flag with no reason.** The command line of 2026-11-15 carried
+  `--other_param OPAQUE_FMT_1`, and the matrix inherited it. Nothing in
+  this defect needs it; run again without it, the results are the same,
+  and the description's example has none. Every flag in a published
+  reproduction needs a reason that applies to it.
+- **Applying is not merging.** 29's diff does not apply to #555 with `git
+  apply`, whose context lines changed; a three-way cherry-pick does, with
+  the tree `git merge-tree` gives, and runs there as it does on `main`.
+- **A count that stood.** `test.log` gave 2,819 assertions where the
+  description says 2,723: the pattern had also matched the 96 summary
+  lines. 2,723 is the suite's total.
+- **The 404.** The freshness check read GitHub's "Branch not found" body,
+  printed on standard output, as a branch that exists. It failed closed,
+  and now requires that message.
+- **#553 merged as signed**: `6c22261` has `af38869`'s tree, parent,
+  author and message, byte for byte. `jyao1` approved it two minutes
+  before, without a comment: the diff reviewed with changes requested,
+  now on #554's commit.
+
+### Decisions
+
+- **Mine**: 29 over 23 and 31 to 34; five sentences corrected before the
+  sign-off; 34 recorded as an observation, not sent; "nineteenth" in the
+  tracker's intro, wrong since 2026-11-18 and never pushed, corrected to
+  the count it is now.
+- **The author's**: the sign-off, the push's word, the pull request.
+
+### Not done, and the reason for each
+
+- **#556**: the review.
+- **#155**: a maintainer's merge.
+- **34**: a run with `ALIAS_CERT` and SLH-DSA-256f.
+- **The author's repository**: eleven commits ahead of `origin`; pushing
+  it is the author's word.
+- **32's cause**: not read.
+- **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
+  before.
