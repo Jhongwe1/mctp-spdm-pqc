@@ -234,9 +234,9 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Seventeen changes merged, and a maintainer's comment on what a change
-  said on only two of them, #550 and libspdm #4313; on one other, about where
-  it sat.**
+- **Limit. Eighteen changes merged, and a maintainer's comment on what a change
+  said on only two of them, #550 and libspdm #4313; on two others, #537 and
+  #553, about where they sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
   2026-09-28 and 2026-10-13, each as sent, and without a comment from a
   maintainer — at most a label and an approval — so the record shows what was
@@ -283,14 +283,18 @@ work:
   requested: the root cause should be fixed, not worked around, and the
   libspdm update sent as a pull request of its own. It was sent as #554, the
   seventeenth, and he merged it that day without a review; #553 was rebased
-  onto it, and his review stands until he reads it again. Whether its first
-  sentence was about the four red jobs, whose root cause #554 fixed, or about
-  #553's change itself, the record cannot yet say. That evening
-  `steven-bellock` approved the rebased version without a comment. On
-  2026-11-18 candidate 30 went to spdm-dump as #155, from a fork made that
-  day; its workflow run waits for a maintainer's approval.
-- **Not done. Fourteen of the thirty-three candidates were not sent as changes.**
-  Nineteen went as changes, three of them first as questions: candidate 4 as issue
+  onto it, and the review stood until `jyao1` read it again. That evening
+  `steven-bellock` approved the rebased version without a comment, and on
+  2026-11-19 `jyao1` approved it, also without one, and merged it two minutes
+  later, the eighteenth. That answers what the record could not say before:
+  the diff approved is the one reviewed, now on #554's commit, so the
+  review's first sentence was about the four red jobs, whose root cause #554
+  fixed, and not about #553's change itself. On 2026-11-18 candidate 30 went to
+  spdm-dump as #155, from a fork made that day; `steven-bellock` approved it
+  that day without a comment, and its six checks pass. On 2026-11-21
+  candidate 29 went as #556.
+- **Not done. Fourteen of the thirty-four candidates were not sent as changes.**
+  Twenty went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -298,30 +302,34 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the fourteen, three, candidates 31 to 33, were found on 2026-11-17 while
-  measuring the libspdm update #553's maintainer asked for, and are recorded
-  only, one of them an observation whose cause is not read; a fourth found
-  that day, 30, in spdm-dump, went as #155 on 2026-11-18. Of the other eleven, one was withdrawn as never true, two had been fixed upstream before
+  the fourteen, four are recorded only: candidates 31 to 33, found on
+  2026-11-17 while measuring the libspdm update #553's maintainer asked for,
+  one of them an observation whose cause is not read, and 34, found on
+  2026-11-21 while checking #556's description, an observation read from the
+  tree and not yet run. A fourth found on 2026-11-17, 30, in spdm-dump, went
+  as #155 on 2026-11-18. Of the other ten, one was withdrawn as never true, two had been fixed upstream before
   this project found them, one had been reported upstream since 2024 and no
   longer reproduces, one, candidate 22, was found on 2026-10-20 while testing
-  #550 and went into its fourth version, merged on 2026-11-09, one,
+  #550 and went into its fourth version, merged on 2026-11-09, and one,
   candidate 23, found on 2026-10-29 while measuring the answer
-  to #550's maintainer, was asked as issue #552, and one, candidate 29, found
-  on 2026-11-15 while testing 24, is in spdm-emu and could not be reached until
-  its libspdm had 24, which it has had since #554 on 2026-11-17. The second of the two fixed upstream first is candidate
+  to #550's maintainer, was asked as issue #552. The second of the two fixed upstream first is candidate
   26, found on 2026-11-03 while validating #550's fourth version: libspdm
   #4257 had fixed it on 2026-10-27, and spdm-emu's libspdm is older than
   that. Candidate 24, found on 2026-11-02 while measuring candidate 16's
   cause, was measured again at libspdm's `main` and sent on 2026-11-15 as
-  issue #4316 and #4317, merged on 2026-11-16. Candidate 25, found on
+  issue #4316 and #4317, merged on 2026-11-16. Candidate 29, found on
+  2026-11-15 while testing 24, could not be reached until spdm-emu's libspdm
+  had 24, which it has had since #554 on 2026-11-17; measured there, it was
+  sent as #556 on 2026-11-21. Candidate 25, found on
   2026-11-02 while running spdm-emu's own command for 16, and candidate 28,
   found on 2026-11-11 in spdm-emu's own CI log, the failure 25 hides, were
   sent on 2026-11-11: 28 to libspdm as issue #4312 and #4313, approved within
   the hour and merged that day, and 25 as #553, whose first version turned four CI jobs red until spdm-emu's
   libspdm had 28, as its description said; that update went as #554, at a
-  maintainer's request, and #553 was rebased onto it on 2026-11-17. Candidate 16's cause was found on 2026-11-02, and
+  maintainer's request, and #553 was rebased onto it on 2026-11-17 and merged
+  on 2026-11-19. Candidate 16's cause was found on 2026-11-02, and
   its change prepared, measured and sent the same day, as libspdm #4268, the
-  first to libspdm, which merged it on 2026-11-03. One of the nineteen, candidate 21, had been asked about upstream
+  first to libspdm, which merged it on 2026-11-03. One of the twenty, candidate 21, had been asked about upstream
   in 2025, in #458, an issue closed when its other half was fixed; it and
   candidate 15 were sent as #545 and #546 on 2026-10-17, and candidate 2 as
   #548 on 2026-10-19. Each of the rest is
