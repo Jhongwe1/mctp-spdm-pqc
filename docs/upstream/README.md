@@ -135,6 +135,9 @@ needs a date attached to it.
 | spdm-dump #155 **approved by `steven-bellock`** | **approved** | 2026-11-18, 13:59 UTC | on `50f0667`, without a comment. Its workflow run, which had waited for a maintainer's approval, started five seconds later; its five jobs and DCO, six check runs, succeeded, the last at 14:14:50 UTC, and `mergeable_state` is clean. Not merged. Read on 2026-11-21. ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)) |
 | ★★ #553 **MERGED** | **done** | 2026-11-19, 06:38 UTC | by **Jiewen Yao** (`jyao1`), as **`6c22261`** on `619fa2b`, two minutes after approving `af38869` without a comment. The review requesting changes had been on `ab7ed0a`; `af38869` carries its diff, by patch id, on #554's commit, the update that review asked for. The merged commit's tree, parent, author and message are `af38869`'s, byte for byte, and only the committer differs. `main`'s own CI on it: 44 of 44. **Eighteen merged.** Read on 2026-11-21. ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)) |
 | ★ Candidate 29 **SENT** | **done** | 2026-11-21, 17:48 UTC | [`DMTF/spdm-emu` #556](https://github.com/DMTF/spdm-emu/pull/556), *spdm_responder_emu: hold large Requester chains*: **`771d54c`** on `6c22261`, +3 −3, signed by the author, tree `fa5ad7d`, the bytes tested. Title and description byte-identical to the reviewed files; reviewers by `CODEOWNERS`. **45 of 45** check runs success, the last at 18:11:08 UTC, the 18 Windows builds, which were not run here, among them. ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)) |
+| ★★ #556 **MERGED** | **done** | 2026-11-23, 15:19 UTC | by **Jiewen Yao** (`jyao1`), as **`498a4b9`** on `6c22261`; `steven-bellock` had approved `771d54c` on 2026-11-21 at 20:19 UTC, without a comment. The merged commit's tree, parent, author and message are `771d54c`'s, byte for byte, and only the committer differs. `main`'s own CI on it: 44 of 44. **Nineteen merged.** ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)) |
+| ★ Candidate 32 **measured** | **two layers, no change yet** | 2026-11-23 | the workflow *Raw Public Key* completes a PSK session and nothing that uses a public key: 20 records, exit 0 on both sides. Read: the requester decides on slot 0xFF from its own default copy of the responder's flags, and stays on slot 0. Given `--slot_id 0xFF`, its `CHALLENGE` completes, and the run ends at the first `GET_ENCAPSULATED_REQUEST` of basic mutual authentication, answered with `ERROR`; the responder's flow for that begins with `GET_DIGESTS` and slot 0's chain. ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)) |
+| ★ Candidate 33 **SENT** | **done** | 2026-11-23, 17:34 UTC | [`DMTF/SPDM-Responder-Validator` #245](https://github.com/DMTF/SPDM-Responder-Validator/pull/245), *Print the response's RequesterContext in test cases 6.11 to 6.18*: **`c1ee40d`** on `c89b554`, +4 −1, signed by the author, tree `88c5f1c`, the bytes tested, from a fork made two minutes before; this project's first change to the conformance suite. Title and description byte-identical to the reviewed files; reviewers by `CODEOWNERS`. DCO success; the workflow run waits for a maintainer's approval. ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)) |
 
 > **Not a deliverable of this project.** A change to `openbmc/docs` was
 > submitted on 2026-08-11 under the other project. It appears nowhere in this
@@ -145,14 +148,15 @@ needs a date attached to it.
 
 ## Candidates, and my judgement on each
 
-Thirty-four candidates have been recorded. Twenty went as changes — #524,
-#534, #526, #527, #536, #537, #542, #545, #546, #548, #551, #550 and #553, and
-libspdm #4268, #4300, #4313 and #4317, are merged, and 94773, spdm-dump #155
-and #556 are in review — and three of the twenty went first as questions:
+Thirty-four candidates have been recorded. Twenty-one went as changes — #524,
+#534, #526, #527, #536, #537, #542, #545, #546, #548, #551, #550, #553 and
+#556, and libspdm #4268, #4300, #4313 and #4317, are merged, and 94773,
+spdm-dump #155 and SPDM-Responder-Validator #245 are in review — and three of
+the twenty-one went first as questions:
 candidate 4 as issue #533, whose assignee then asked this project for the
 change, candidate 3 as issue #547, where the maintainer invited it, and
 candidate 27 in #550's reply, which the maintainer called a bug and asked to
-have filed and fixed: libspdm #4299 and #4300. A twenty-first change, #554,
+have filed and fixed: libspdm #4299 and #4300. A twenty-second change, #554,
 merged on 2026-11-17, was no candidate: it is the update of spdm-emu's
 libspdm that `jyao1`'s review of #553 asked for. A third design
 question, candidate 23, went as issue #552 on 2026-10-29 and has no change yet. Candidate 3 had been
@@ -174,7 +178,7 @@ re-read at `8f36665` ([§](#four-of-four-merged-and-the-rest-re-read--2026-10-12
 Rows 4 and 8–11 changed, and row 21 was added, on 2026-10-13 ([§](#candidate-4s-change-sent-as-537--2026-10-13)).
 Rows 2–4, 8–11, 15, 16, 20 and 21 changed on 2026-10-15, when every unsent row
 was re-read at `8674afe` ([§](#537-rebased-onto-main-and-the-corim-names-sent-as-542--2026-10-15)).
-Rows 2, 3, 8–11, 15 and 21 changed on 2026-10-17, at `376869f` ([§](#every-unsent-row-at-376869f)), and 15 and 21 again that evening, when they were sent as #546 and #545 ([§](#sent--2026-10-17-1309-utc)). Rows 2, 3, 15 and 21 changed on 2026-10-19, when #545 and #546 merged, 2 was sent as #548 and 3 asked as #547 ([§](#545-and-546-merged-2-sent-and-3-asked--2026-10-19)). Rows 2 and 3 changed, and row 22 was added, on 2026-10-20, when #548 merged and 3 was sent as #550 ([§](#548-merged-and-3s-change-sent-as-550--2026-10-20)), and row 3 again that evening, when #550 was reviewed and changed ([§](#550-reviewed-and-changed--2026-10-20)). Rows 3 and 8–11 changed on 2026-10-26, when #550's two approvals were read and ③ was measured, prepared and sent as #551 ([§](#550-approved-twice-and-the-corim-round-trip-prepared--2026-10-26)). Rows 3, 8–11 and 22 changed, and row 23 was added, on 2026-10-29, when #551's merge and `jyao1`'s comment on #550, in two parts, were read, #550 was changed for the first and answered on the second, and 23 was asked as #552 ([§](#551-merged-550-changed-for-its-maintainer-and-23-asked-as-552--2026-10-29)). Row 16 changed, and row 24 was added, on 2026-11-02, when 16 was re-run at `9cc8b46` and its cause found ([§](#candidate-16s-cause-found--2026-11-02)). Rows 16 and 24 changed again, and row 25 was added, that afternoon, when 16's change was prepared and measured ([§](#candidate-16s-change-prepared--2026-11-02)), and row 16 once more when it was sent as libspdm #4268 ([§](#candidate-16s-change-sent-as-libspdm-4268--2026-11-02)). Rows 3 and 22 changed on 2026-11-03, when #550's fourth version was prepared ([§](#550-answered-and-changed-on-both-sides--2026-11-03)), and rows 3, 16 and 22 again that day, when libspdm #4268 merged and the fourth version was sent ([§](#libspdm-4268-merged-and-550s-fourth-version-sent--2026-11-03)). Rows 3 and 27 changed on 2026-11-07, when #550 was approved and 27 was sent to libspdm ([§](#550-approved-and-the-requesters-slot-1-sent-to-libspdm--2026-11-07)). Rows 3, 22, 25 and 27 changed, and row 28 was added, on 2026-11-11, when #550 and libspdm #4300 were read as merged and 25 and 28 were prepared ([§](#550-and-libspdm-4300-merged-and-candidates-25-and-28-prepared--2026-11-11)), and rows 25 and 28 again that evening, when 28 was sent as libspdm #4313 and 25 as #553 ([§](#28-and-25-sent-and-28s-fixes-corrected--2026-11-11)). Rows 24, 26 and 28 changed, and row 29 was added, on 2026-11-15, when #4313 was read as merged, 26's cause was read and found fixed, and 24 was sent as libspdm #4317 ([§](#4313-merged-26-already-fixed-and-24-sent-to-libspdm--2026-11-15)). Rows 24, 25 and 29 changed, and rows 30 to 33 were added, on 2026-11-17, when #4317 was read as merged and the libspdm update #553's maintainer asked for was measured and prepared ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)), and rows 25 and 29 again that day, when `jyao1` reviewed #553, the update went as #554 and merged, and #553 was rebased onto it ([§](#553-reviewed-the-update-sent-as-554-and-merged-and-553-rebased--2026-11-17)). Rows 23, 25 and 30 changed on 2026-11-18, when #553's approval and #552's type were read and 30 was sent as spdm-dump #155 ([§](#candidate-30-sent-as-spdm-dump-155-and-a-cause-from-august-corrected--2026-11-18)). Rows 25, 29 and 30 changed, and row 34 was added, on 2026-11-21, when #553 was read as merged and #155 as approved, 29 was measured on `6c22261` and sent as #556, and 34 was found while checking its description ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)).*
+Rows 2, 3, 8–11, 15 and 21 changed on 2026-10-17, at `376869f` ([§](#every-unsent-row-at-376869f)), and 15 and 21 again that evening, when they were sent as #546 and #545 ([§](#sent--2026-10-17-1309-utc)). Rows 2, 3, 15 and 21 changed on 2026-10-19, when #545 and #546 merged, 2 was sent as #548 and 3 asked as #547 ([§](#545-and-546-merged-2-sent-and-3-asked--2026-10-19)). Rows 2 and 3 changed, and row 22 was added, on 2026-10-20, when #548 merged and 3 was sent as #550 ([§](#548-merged-and-3s-change-sent-as-550--2026-10-20)), and row 3 again that evening, when #550 was reviewed and changed ([§](#550-reviewed-and-changed--2026-10-20)). Rows 3 and 8–11 changed on 2026-10-26, when #550's two approvals were read and ③ was measured, prepared and sent as #551 ([§](#550-approved-twice-and-the-corim-round-trip-prepared--2026-10-26)). Rows 3, 8–11 and 22 changed, and row 23 was added, on 2026-10-29, when #551's merge and `jyao1`'s comment on #550, in two parts, were read, #550 was changed for the first and answered on the second, and 23 was asked as #552 ([§](#551-merged-550-changed-for-its-maintainer-and-23-asked-as-552--2026-10-29)). Row 16 changed, and row 24 was added, on 2026-11-02, when 16 was re-run at `9cc8b46` and its cause found ([§](#candidate-16s-cause-found--2026-11-02)). Rows 16 and 24 changed again, and row 25 was added, that afternoon, when 16's change was prepared and measured ([§](#candidate-16s-change-prepared--2026-11-02)), and row 16 once more when it was sent as libspdm #4268 ([§](#candidate-16s-change-sent-as-libspdm-4268--2026-11-02)). Rows 3 and 22 changed on 2026-11-03, when #550's fourth version was prepared ([§](#550-answered-and-changed-on-both-sides--2026-11-03)), and rows 3, 16 and 22 again that day, when libspdm #4268 merged and the fourth version was sent ([§](#libspdm-4268-merged-and-550s-fourth-version-sent--2026-11-03)). Rows 3 and 27 changed on 2026-11-07, when #550 was approved and 27 was sent to libspdm ([§](#550-approved-and-the-requesters-slot-1-sent-to-libspdm--2026-11-07)). Rows 3, 22, 25 and 27 changed, and row 28 was added, on 2026-11-11, when #550 and libspdm #4300 were read as merged and 25 and 28 were prepared ([§](#550-and-libspdm-4300-merged-and-candidates-25-and-28-prepared--2026-11-11)), and rows 25 and 28 again that evening, when 28 was sent as libspdm #4313 and 25 as #553 ([§](#28-and-25-sent-and-28s-fixes-corrected--2026-11-11)). Rows 24, 26 and 28 changed, and row 29 was added, on 2026-11-15, when #4313 was read as merged, 26's cause was read and found fixed, and 24 was sent as libspdm #4317 ([§](#4313-merged-26-already-fixed-and-24-sent-to-libspdm--2026-11-15)). Rows 24, 25 and 29 changed, and rows 30 to 33 were added, on 2026-11-17, when #4317 was read as merged and the libspdm update #553's maintainer asked for was measured and prepared ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)), and rows 25 and 29 again that day, when `jyao1` reviewed #553, the update went as #554 and merged, and #553 was rebased onto it ([§](#553-reviewed-the-update-sent-as-554-and-merged-and-553-rebased--2026-11-17)). Rows 23, 25 and 30 changed on 2026-11-18, when #553's approval and #552's type were read and 30 was sent as spdm-dump #155 ([§](#candidate-30-sent-as-spdm-dump-155-and-a-cause-from-august-corrected--2026-11-18)). Rows 25, 29 and 30 changed, and row 34 was added, on 2026-11-21, when #553 was read as merged and #155 as approved, 29 was measured on `6c22261` and sent as #556, and 34 was found while checking its description ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)). Rows 29, 32 and 33 changed on 2026-11-23, when #556 was read as merged, 32 was measured, and 33 was sent as SPDM-Responder-Validator #245, its row's count corrected on the way ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)).*
 
 | # | where | the candidate | evidence | judgement |
 |:-:|---|---|---|---|
@@ -203,11 +207,11 @@ Rows 2, 3, 8–11, 15 and 21 changed on 2026-10-17, at `376869f` ([§](#every-un
 | 26 | `DMTF/spdm-emu` | on one responder, a `--ver 1.2` connection after an SPDM 1.4 multi-key one fails its second session | at `9cc8b46`, unmodified binaries, nothing removed: the first requester with `--exe_mode CONTINUE` and the default flow, the second with `--ver 1.2`, on the same responder process: the second's `CHALLENGE` and first session complete, then `libspdm_start_session - 80020001` (`LIBSPDM_STATUS_VERIF_FAIL`). Two `--ver 1.2` connections in turn both complete. The same with #550's fourth version | ★ **fixed upstream before this project found it**: libspdm [#4242](https://github.com/DMTF/libspdm/issues/4242), filed by `steven-bellock` on 2026-10-23, and `8160d90`, [#4257](https://github.com/DMTF/libspdm/pull/4257), merged on 2026-10-27; spdm-emu's libspdm, `6cb52f2`, is from 2026-10-19. Not sendable. Read on 2026-11-15: the sample's `psk.c` kept the PSK Salt_0 in a global that a session at SPDM 1.3 or later set to 0xFF and nothing cleared, so it is the PSK session that fails, after any first connection at 1.3 or later, multi-key or not; with libspdm `main` under spdm-emu `0e9d60c` the same connections complete ([§](#4313-merged-26-already-fixed-and-24-sent-to-libspdm--2026-11-15)). Found on 2026-11-03 as the control for #550's give-back, which is therefore shown with a second connection at 1.4 without multi-key instead ([§](#550-answered-and-changed-on-both-sides--2026-11-03)) |
 | 27 | `DMTF/libspdm` | the sample library reads the Requester's slot 1 from slot 0's file | `libspdm_read_requester_public_certificate_chain_per_slot()` and its PQC twin, in `read_pub_cert.c` and `read_pub_cert_pqc.c` at `6cb52f2`, and still at libspdm `main` `c2b2573`, give slot 4 `bundle_requester.certchain4.der` and every other slot `bundle_requester.certchain.der`; `bundle_requester.certchain1.der` is generated and read by nothing, while the Responder's readers give slot 1 `bundle_responder.certchain1.der` | **merged**: sent as libspdm issue [#4299](https://github.com/DMTF/libspdm/issues/4299) and its fix, [#4300](https://github.com/DMTF/libspdm/pull/4300), on 2026-11-07, after #550's maintainer, asked in the reply, called it a bug and asked for both ([§](#550-approved-and-the-requesters-slot-1-sent-to-libspdm--2026-11-07)); merged on 2026-11-09 as `306502a`, byte-identical, and #4299 closed by it ([§](#550-and-libspdm-4300-merged-and-candidates-25-and-28-prepared--2026-11-11)). Found on 2026-11-03 when removing that file changed nothing; #550's runs for the Requester's slot 1 used a local change that reads it ([§](#550-answered-and-changed-on-both-sides--2026-11-03)) |
 | 28 | `DMTF/libspdm` | with `RECORD_TRANSCRIPT_DATA_SUPPORT`, the Requester signs `FINISH` over a transcript that holds its own slot's Responder chain | in spdm-emu `0e9d60c`, the Requester built with `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT=1`, the default flow: the second `KEY_EXCHANGE` session, on slot 4 with mutual authentication and `ReqSlotIDParam` 0, has its `FINISH` answered `ERROR(DecryptError)`, `0x8001000f`, against a Responder built either way; slot 0's session passes, and slot 4's passes without mutual authentication. `libspdm_generate_finish_req_signature()` looks the chain up with its `slot_id` parameter, which is `req_slot_id_param`, the Requester's slot, since `13db5117` (2025-10-29) removed the line that had set it to the Responder's; the two HMAC functions in `libspdm_req_finish.c` use `session_info->peer_used_cert_chain_slot_id`, since libspdm #3435 (`0f0e189`, 2025-12-19). The file is one blob at `6cb52f2` and at `main` `839bc24`. With that one line added, as they have it, every case passes | **merged**: sent as libspdm issue [#4312](https://github.com/DMTF/libspdm/issues/4312) and its fix, [#4313](https://github.com/DMTF/libspdm/pull/4313), on 2026-11-11, and approved by `steven-bellock` within the hour; the commit's `Fixes:` changed from `0f0e189` to `13db5117` at his comment ([§](#28-and-25-sent-and-28s-fixes-corrected--2026-11-11)); merged on 2026-11-11 as `b7c415a`, its diff and message unchanged, and #4312 closed with it ([§](#4313-merged-26-already-fixed-and-24-sent-to-libspdm--2026-11-15)). Found on 2026-11-11 in spdm-emu's own CI log, while confirming what candidate 25 hides. The `Test_RECORD_TRANSCRIPT_DATA_consistent` step's second run, a Requester built with the option against a Responder built without it, prints the error in each of the 109 runs of the four jobs that have it that got that far, from 2026-08-17, the oldest log GitHub still serves, and passes because of 25 ([§](#550-and-libspdm-4300-merged-and-candidates-25-and-28-prepared--2026-11-11)) |
-| 29 | `DMTF/spdm-emu` | the Responder's buffer for the Requester's certificate chain holds 0xFFFF bytes | at `0e9d60c` on libspdm `main` `7d53225` with candidate 24's change: `spdm_responder_spdm.c` allocates `SPDM_MAX_CERTIFICATE_CHAIN_SIZE` bytes for it and gives that size to `libspdm_get_encap_request_get_certificate()` (241, 1132 and 1153). With `--req_pqc_asym SLH_DSA_SHA2_192F`, whose chain is 108,254 bytes, and ML-DSA-87 for the Responder, mutual authentication ends with `ERROR(Unspecified)` in the last `CHUNK_SEND_ACK`, and a Debug Responder prints `cert_chain buffer too small`. With the three made `LIBSPDM_MAX_CERT_CHAIN_SIZE` in a local build, the whole flow completes with SHA2-192f and with SHA2-256f | **sent**: as [#556](https://github.com/DMTF/spdm-emu/pull/556) on 2026-11-21, signed by the author as `771d54c` on `6c22261`, tree `fa5ad7d`, with `LIBSPDM_MAX_CERT_CHAIN_SIZE` in the three places ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)). Until then **recorded, not sent**: found on 2026-11-15 while testing 24, and named in #4317's description. Without 24's change the Requester cannot load such a chain, so it cannot be reached until spdm-emu's libspdm has it ([§](#4313-merged-26-already-fixed-and-24-sent-to-libspdm--2026-11-15)). *2026-11-17: #4317 merged, and on `0e9d60c` with libspdm `0c2fc5b` and no local change, `--req_pqc_asym SLH_DSA_SHA2_192F` fails as it did and `SLH_DSA_SHA2_128F` completes; it can be sent once spdm-emu's `main` has that libspdm ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)). Later that day `main` did: `619fa2b`, #554, has libspdm `3f1253d`, which is `0c2fc5b` and an Mbed TLS update; not yet run there ([§](#553-reviewed-the-update-sent-as-554-and-merged-and-553-rebased--2026-11-17)). 2026-11-21: run there, on `6c22261`, with no `--other_param`: the six SLH-DSA sets whose Requester chain is longer than 0xFFFF bytes fail as recorded and complete with the change, and so do `SLH_DSA_SHA2_192F` and `SLH_DSA_SHA2_256F` with only the session-based flow's mutual authentication, and the first with only the basic flow's; the other six and ML-DSA-87 have the same messages either way, and so does every command line of the workflows, in nine builds; on #555, with its libspdm, the same ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21))* |
+| 29 | `DMTF/spdm-emu` | the Responder's buffer for the Requester's certificate chain holds 0xFFFF bytes | at `0e9d60c` on libspdm `main` `7d53225` with candidate 24's change: `spdm_responder_spdm.c` allocates `SPDM_MAX_CERTIFICATE_CHAIN_SIZE` bytes for it and gives that size to `libspdm_get_encap_request_get_certificate()` (241, 1132 and 1153). With `--req_pqc_asym SLH_DSA_SHA2_192F`, whose chain is 108,254 bytes, and ML-DSA-87 for the Responder, mutual authentication ends with `ERROR(Unspecified)` in the last `CHUNK_SEND_ACK`, and a Debug Responder prints `cert_chain buffer too small`. With the three made `LIBSPDM_MAX_CERT_CHAIN_SIZE` in a local build, the whole flow completes with SHA2-192f and with SHA2-256f | **merged** on 2026-11-23 as `498a4b9`, by `jyao1`: the tree, author and message of `771d54c`, byte for byte; `steven-bellock` had approved it on 2026-11-21, without a comment ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)). Before that **sent**: as [#556](https://github.com/DMTF/spdm-emu/pull/556) on 2026-11-21, signed by the author as `771d54c` on `6c22261`, tree `fa5ad7d`, with `LIBSPDM_MAX_CERT_CHAIN_SIZE` in the three places ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)). Until then **recorded, not sent**: found on 2026-11-15 while testing 24, and named in #4317's description. Without 24's change the Requester cannot load such a chain, so it cannot be reached until spdm-emu's libspdm has it ([§](#4313-merged-26-already-fixed-and-24-sent-to-libspdm--2026-11-15)). *2026-11-17: #4317 merged, and on `0e9d60c` with libspdm `0c2fc5b` and no local change, `--req_pqc_asym SLH_DSA_SHA2_192F` fails as it did and `SLH_DSA_SHA2_128F` completes; it can be sent once spdm-emu's `main` has that libspdm ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)). Later that day `main` did: `619fa2b`, #554, has libspdm `3f1253d`, which is `0c2fc5b` and an Mbed TLS update; not yet run there ([§](#553-reviewed-the-update-sent-as-554-and-merged-and-553-rebased--2026-11-17)). 2026-11-21: run there, on `6c22261`, with no `--other_param`: the six SLH-DSA sets whose Requester chain is longer than 0xFFFF bytes fail as recorded and complete with the change, and so do `SLH_DSA_SHA2_192F` and `SLH_DSA_SHA2_256F` with only the session-based flow's mutual authentication, and the first with only the basic flow's; the other six and ML-DSA-87 have the same messages either way, and so does every command line of the workflows, in nine builds; on #555, with its libspdm, the same ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21))* |
 | 30 | `DMTF/spdm-dump` | `spdm_dump` stops at the first certificate chain above 4,096 bytes, which is every ML-DSA and SLH-DSA chain in libspdm's sample keys, and exits 0 | at `f99dff4`, built as its CI builds it, mbedtls and OpenSSL: captures made with spdm-emu with `--pqc_asym` `ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`, `SLH_DSA_SHA2_128S` and `SLH_DSA_SHA2_256F` are decoded to message 16, 18, 22, 22 and 80 of 106, 120, 136, 118 and 348, and the capture of `pqc_check.yml`'s command line to 22 of 2,632; each prints *SPDM cert_chain is too larger* and exits 0. `spdm_dump.h`'s fallback for `LIBSPDM_MAX_CERT_CHAIN_SIZE` is `0x1000`, added by `f8a19b4` (2026-06-05) when libspdm `f0950fc8` had put its own value, 0x28000 with SLH-DSA, behind `LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT`. With libspdm's conditions copied into the fallback every message is decoded, and three captures without a post-quantum chain decode to the same bytes | **sent**: as [`DMTF/spdm-dump` #155](https://github.com/DMTF/spdm-dump/pull/155) on 2026-11-18, signed by the author as `50f0667`, tree `6ffa316`, from a fork made that day ([§](#candidate-30-sent-as-spdm-dump-155-and-a-cause-from-august-corrected--2026-11-18)); approved by `steven-bellock` that day, without a comment, and its workflow run, which had waited for a maintainer's approval, started five seconds later; six of six check runs succeeded. Not merged ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)). Until then prepared, not sent: `e043874` on `f99dff4`, +20, unsigned; a regression with a commit to name, and the block is the one spdm-emu's `spdm_emu.h` already carries ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)). *2026-11-18: read against its sources and built again from its tree before the sign-off; the description's rows had said each capture held one session where each holds two, and were corrected. This project had measured the same 4,096 bytes on 2026-08-17 and written down the wrong cause for them, a build without post-quantum signatures; corrected in five places ([§](#candidate-30-sent-as-spdm-dump-155-and-a-cause-from-august-corrected--2026-11-18)).* |
 | 31 | `DMTF/spdm-emu` | the `Responder_validator_Test` step of CI passes whatever the conformance suite records | `spdm_device_validator_sample.c` at `0e9d60c`: `main()` calls `platform_client_routine()`, prints `Client stopped` and returns 0; the verdicts go to `test.log` in the working directory. A run prints four lines on stdout, before and after the libspdm update; [`../validator-report.md`](../validator-report.md) §1.1 | **recorded, not sent**: known here since the validator report, a row since 2026-11-17. A change needs a verdict from the suite's library, in a second repository, so it would be a question first ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)) |
-| 32 | `DMTF/spdm-emu` | the workflow named for slot 0xFF runs no operation that uses the public key | `build_CI_for_slot_id_0xFF.yml`'s command line, `--cap` with `PUB_KEY_ID` on both programs, at `0e9d60c` with libspdm `6cb52f2` and with `0c2fc5b`, mbedtls and OpenSSL: 20 messages, `VERSION`, `CAPABILITIES`, `ALGORITHMS`, `PSK_EXCHANGE` and twelve secured ones, no `CHALLENGE` and no `KEY_EXCHANGE`, exit 0 on both sides, no `ERROR` line. With `--verbose` the requester prints `slot_id - 0` and `req_slot_id - ff`. With `--slot_id 0xFF --req_slot_id 0xFF` added it stops after 10 messages, `ERROR: do_authentication_via_spdm - 8001000a`, exit 1 | ★ **observed, not explained**: the cause is not read, and neither run has been repeated with one thing changed. Not to be sent as it stands ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)) |
-| 33 | `SPDM-Responder-Validator` | assertion 6.x.8 logs the address of `requester_context`, not its value | `spdm_responder_test_6_challenge_auth.c` 579, at spdm-emu's pin `cc88d3b` and at the suite's `main`: `"requester_context - %lx", &spdm_request_13.requester_context`, an eight-byte array. 72 lines of a default run's `test.log` carry it, the same address in each, and they are the only lines that differ between two runs, on main and on the updated libspdm alike. ★ *Corrected 2026-11-23: this cell said 144, which is the count of a diff of two runs, 72 lines from each* | **recorded, not sent**: one line; found because it was the whole of a difference that had looked like the update's ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)) |
+| 32 | `DMTF/spdm-emu` | the workflow named for slot 0xFF runs no operation that uses the public key | `build_CI_for_slot_id_0xFF.yml`'s command line, `--cap` with `PUB_KEY_ID` on both programs, at `0e9d60c` with libspdm `6cb52f2` and with `0c2fc5b`, mbedtls and OpenSSL: 20 messages, `VERSION`, `CAPABILITIES`, `ALGORITHMS`, `PSK_EXCHANGE` and twelve secured ones, no `CHALLENGE` and no `KEY_EXCHANGE`, exit 0 on both sides, no `ERROR` line. With `--verbose` the requester prints `slot_id - 0` and `req_slot_id - ff`. With `--slot_id 0xFF --req_slot_id 0xFF` added it stops after 10 messages, `ERROR: do_authentication_via_spdm - 8001000a`, exit 1 | ★ **measured, two layers, no change yet** ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)). Until 2026-11-23 observed, not explained ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)). *2026-11-23: one thing changed at a time, on `498a4b9`'s tree with libspdm `3f1253d`, the workflow's gcc mbedtls build: its two command lines give 20 records and exit 0 on both sides; the requester given `--slot_id 0xFF` as well completes `CHALLENGE` with slot 0xFF, and the next request, `GET_ENCAPSULATED_REQUEST`, is answered with `ERROR`: 10 records, `do_authentication_via_spdm - 8001000a`, exit 1; the responder also given `--req_slot_id 0xFF`, the same; the responder alone given it, the workflow's 20. Read: the requester sets `m_use_slot_id` to 0xFF when `m_use_responder_capability_flags` has `PUB_KEY_ID_CAP` (`spdm_requester_spdm.c` 559–562), and in the requester that variable keeps `key.c`'s default, which has `CERT_CAP` and not `PUB_KEY_ID_CAP`; the responder's own flags, read earlier in the function into `responder_capabilities_flag` (464–470), are used to drop the steps it cannot serve. With slot 0 and no certificate, `CHALLENGE` and `KEY_EXCHANGE` are dropped as well (567–574). That condition came in with `eb42a2e` (2024-11-15), three days after `f54e7c8` gave the requester's own key its own `req_slot_id`; before `f54e7c8` one `slot_id` served both and became 0xFF with the requester's own `PUB_KEY_ID_CAP`, which the workflow sets. No build that old was run. The second layer: for a Requester's slot 0xFF the responder requests mutual authentication in `KEY_EXCHANGE` without the encapsulated flow (`spdm_responder_spdm.c` 918–921, whose comment ends mid-sentence) but leaves basic mutual authentication requested, and its encapsulated flow for that begins with `GET_DIGESTS`, then asks for slot 0's chain and slot 0's `CHALLENGE` (1121–1141). How basic mutual authentication should go with a raw public key is the specification's to say, and it has not been read: not to be sent as it stands* |
+| 33 | `SPDM-Responder-Validator` | assertion 6.x.8 logs the address of `requester_context`, not its value | `spdm_responder_test_6_challenge_auth.c` 579, at spdm-emu's pin `cc88d3b` and at the suite's `main`: `"requester_context - %lx", &spdm_request_13.requester_context`, an eight-byte array. 72 lines of a default run's `test.log` carry it, the same address in each, and they are the only lines that differ between two runs, on main and on the updated libspdm alike. ★ *Corrected 2026-11-23: this cell said 144, which is the count of a diff of two runs, 72 lines from each* | **sent**: as [`DMTF/SPDM-Responder-Validator` #245](https://github.com/DMTF/SPDM-Responder-Validator/pull/245) on 2026-11-23, signed by the author as `c1ee40d` on `c89b554`, tree `88c5f1c`: the line prints the RequesterContext the response carries, the value the assertion judges; this project's first change to the conformance suite ([§](#556-merged-and-candidate-33-sent-as-spdm-responder-validator-245--2026-11-23)). It does not make two runs' `test.log` the same: the request's RequesterContext comes from `libspdm_get_random_number` (line 505), so the 72 lines differ by value instead of by address. Until then **recorded, not sent**: one line; found because it was the whole of a difference that had looked like the update's ([§](#4317-merged-553s-libspdm-update-prepared-and-four-more-candidates--2026-11-17)) |
 | 34 | `DMTF/spdm-emu` | with `ALIAS_CERT`, the Responder chains of SLH-DSA-SHA2-256f and SHAKE-256f are longer than the 0x28000 bytes the Requester gives the Responder's chain | at spdm-emu `6c22261`, libspdm `3f1253d`: `slh-dsa-sha2-256f/bundle_responder.certchain_alias.der` holds 201,114 bytes and `slh-dsa-shake-256f/`'s 201,122, the only two `certchain` files of the sample keys above 0x28000. `spdm_responder_spdm.c` loads them when `ALIAS_CERT_CAP` is set (583–622), and `spdm_requester_emu` gives the Responder's chain `LIBSPDM_MAX_CERT_CHAIN_SIZE` unless `--cert_buf` is set (`spdm_requester_emu.c` 28–29), which `spdm_emu.h`, with the conditions of libspdm's `spdm_lib_config.h`, makes 0x28000 with SLH-DSA | **recorded, an observation**: found on 2026-11-21 when the search for the longest sample chain, made for #556's description, was widened to the `_alias` files its pattern had left out. Read from the tree and the source, and not run: whether a connection fails there, and where, is not measured, and nothing is to be sent before it is ([§](#candidate-29-sent-as-556-and-553-merged--2026-11-21)) |
 
 **How the two were chosen**, in the order the criteria were applied: can a
@@ -4803,6 +4807,165 @@ and the pull request, opened from the reviewed title and description.
   about it upstream.
 - #552: its question stands. 32: its cause. 31 and 33: as recorded. 13,
   18, 20 and 94773: as before.
+
+## #556 merged, and candidate 33 sent as SPDM-Responder-Validator #245 — 2026-11-23
+
+Read with `gh` and `GET` only, when the author said that more had merged,
+and asked for it to be confirmed and for the candidate best sent now to be
+pushed.
+
+### What came back
+
+| | read on 2026-11-23 | |
+|---|---|---|
+| merges | **#556**, candidate 29, on 2026-11-23 at 15:19:59 UTC, by `jyao1`; `steven-bellock` had approved `771d54c` on 2026-11-21 at 20:19:32 UTC, without a comment | as `498a4b9` on `6c22261`: the tree, parent, author and message of `771d54c`, byte for byte, with `jyao1` as committer. `main`'s CI on it: 44 of 44, in eleven workflow runs. Nineteen merged |
+| `DMTF/spdm-dump` #155, candidate 30 | approved on 2026-11-18; not merged | |
+| #552, candidate 23 | unchanged since 2026-11-17 | |
+| `openbmc/spdm` 94773 | unchanged since 2026-09-23 17:10 UTC | |
+| `DMTF/SPDM-Responder-Validator` | `main` `c89b554`, of 2026-11-09; three open pull requests | `jyao1`'s #244, *skip slot without cert*, changes `spdm_responder_test_6_challenge_auth.c`, not 33's line, and the two merge without a conflict; `jyao1`'s #243 and `embediver`'s #240 change other files |
+
+### Which candidate, and why
+
+33. Its cause is read to the line, its change has one form, and a reviewer
+can check it from the diff alone; and it is a first change to the
+conformance suite, the repository a change for 31 would need. 32 is worth
+more, so it was measured first, with a limit on the time: two defects, not
+one, and the second is a choice of how a protocol step should go (below).
+34 is still a reading, not a run, and #552's question still waits.
+
+What the line does, measured: it prints one address per run, the same in
+all 72 lines, and nothing of what the Responder returned. What the change
+does not do, read before it was written: the request's RequesterContext is
+filled by `libspdm_get_random_number` (line 505), so two runs' `test.log`
+still differ in those lines, by value instead of by address. Row 33 had
+said 144 lines a run; that was a diff's count, and it is corrected in the
+four places it stood in this file and in the one in `LOG.md`.
+
+### Candidate 32, measured
+
+On `498a4b9`'s tree with libspdm `3f1253d`, the workflow's gcc mbedtls
+build, one thing changed at a time:
+
+| command lines | records | the end |
+|---|---|---|
+| the workflow's two | 20: `VERSION`, `CAPABILITIES`, `ALGORITHMS`, `PSK_EXCHANGE`, and twelve secured | exit 0 and 0, no `ERROR` line |
+| the requester also given `--slot_id 0xFF` | 10: the same three pairs, `CHALLENGE` and `CHALLENGE_AUTH`, `GET_ENCAPSULATED_REQUEST` and `ERROR` | `do_authentication_via_spdm - 8001000a`; the requester exits 1 |
+| and the responder `--req_slot_id 0xFF` | the same 10 | the same |
+| the responder alone given `--req_slot_id 0xFF` | the workflow's 20 | exit 0 and 0 |
+
+**The first layer, read.** The requester sets `m_use_slot_id` to 0xFF when
+`m_use_responder_capability_flags` has `PUB_KEY_ID_CAP`
+(`spdm_requester_spdm.c` 559–562). In the requester that variable keeps
+`key.c`'s default, which has `CERT_CAP` and not `PUB_KEY_ID_CAP`; the
+responder's own flags are read earlier in the same function, into
+`responder_capabilities_flag` (464–470), and are used to drop the steps it
+cannot serve. So the requester stays on slot 0, as `--verbose` printed on
+2026-11-17, and with no certificate to read, `CHALLENGE` and
+`KEY_EXCHANGE` are dropped as well (567–574): what is left is the PSK
+session. The condition came in with `eb42a2e`, *1.4 Add PQC support config
+to emu.*, on 2024-11-15, three days after `f54e7c8` gave the requester's
+own key its own `req_slot_id`; before `f54e7c8`, one `slot_id` served both
+and became 0xFF with the requester's own `PUB_KEY_ID_CAP`, which the
+workflow sets. The workflow, `09e1154` of 2022-12-15, has never passed
+`--slot_id`. No build that old was run, so that the workflow once reached
+`CHALLENGE` is read, not measured.
+
+**The second layer, read.** For a Requester on slot 0xFF the responder asks
+for mutual authentication in `KEY_EXCHANGE` without the encapsulated flow
+(`spdm_responder_spdm.c` 918–921, whose comment ends mid-sentence: *"0xFF
+slot is only allowed in"*), but leaves basic mutual authentication, in
+`CHALLENGE_AUTH`, requested; its encapsulated flow for that asks first for
+`GET_DIGESTS`, then for slot 0's chain and slot 0's `CHALLENGE`
+(1121–1141). The run with the slot given stops at the first of these. A
+change to the first layer alone would make the workflow end as that run
+does. How basic mutual authentication should go with a raw public key is
+the specification's to say, and it has not been read; until it is, 32 is a
+recorded observation with two layers.
+
+### Candidate 33: the change
+
+`c1ee40d` on `c89b554`, +4 −1: the message prints the eight bytes of the
+response's RequesterContext in wire order, `%02x` each, as assertions 2 to 5
+of the same cases print the response's fields. The line came in with
+`a9d1f2f` (Will Marone, 2025-08-14), found by `git log -S` and by `-G`; the
+suite's history has no `Fixes:` trailer, so the message names it in prose.
+`common_test_record_test_assertion()` is variadic and declares no `format`
+attribute, so no compiler could have reported the mismatch.
+
+### Measured
+
+Built from `498a4b9`'s tree with the suite at its pin `cc88d3b` and the
+change applied there, where the file is the blob it is on the suite's
+`main`; gcc, Release, `ASSERT_CONFIG=3`, mbedtls and OpenSSL, as the
+workflows build them, incrementally: one file recompiled, and the requester
+and the responder byte-identical to the build without the change. The
+validator sample against the responder, as `Responder_validator_Test` runs
+them, with the sample's own `--pcap`:
+
+| | before | after |
+|---|---|---|
+| two runs with each library | 2,723 `PASS`, 0 `FAIL` | the same |
+| assertion 8, cases 6.11 to 6.18, nine lines each | 72 lines, one address in each run | 72 values, each the RequesterContext of a `CHALLENGE_AUTH` in the capture, in order |
+| `test.log` with that value masked | | identical to before, with each library |
+| a Responder built in the lab to invert the first byte of the RequesterContext it returns; on the wire, 78 of 78 `CHALLENGE_AUTH`s at SPDM 1.3 and later carry it | cases 6.11 to 6.14 run: 36 lines of assertion 8, all `FAIL`, one address; no other assertion fails | the same 36 `FAIL`s, each printing the bytes of its `CHALLENGE_AUTH`, none a request's: `c7b42dea6f65c114` where the request carried `38b42dea6f65c114` |
+| the suite's own gcc builds, mbedtls and OpenSSL, on its libspdm `6cb52f2` | no warning | no warning; one file recompiled |
+
+Each capture holds 126 `CHALLENGE_AUTH`s at SPDM 1.3 and later; assertion
+8 judges 72 of them. #244, open on the same file, merges with the change
+without a conflict (`git merge-tree`). The Windows builds were not run.
+
+### Read again before the sign-off
+
+Each sentence of the message and of the description was read against a
+source; two in the first draft were wrong. And four of this project's own
+instruments were wrong before they were used:
+
+- **The case numbers**, inferred from the function's case IDs as 6.4 to
+  6.11; `test.log` says 6.11 to 6.18.
+- **"Assertions 1 to 5 print the response's fields"**: assertion 1 prints
+  its size; 2 to 5 print fields.
+- **The capture parser** found no `CHALLENGE` at all: linktype 291 puts a
+  four-byte MCTP header before the message-type byte. Calibrated on
+  `GET_VERSION` before any count was trusted.
+- **The sign-off check** took the expected name from `$NAME`, which WSL sets
+  to the Windows computer's name: on the real commit it expected
+  `Signed-off-by: K`. Its self-test had passed every case, because it set
+  `$NAME` itself. Renamed, and a case with the environment's value added.
+- **The freshness check** read the fork as present when there was none:
+  `gh` prints a 404's body on standard output, and the check asked only
+  whether there was output. On 2026-11-21 the same mechanism made a branch
+  check fail closed; this one failed open. Now judged by the exit status
+  and the expected name, with an existing fork as a control.
+- **A line-length check printed and did not stop**: the first amend carried
+  an 85-character line. The check now ends the step.
+
+### Sent
+
+| UTC | |
+|---|---|
+| 17:31:47 | the author's fork, `Jhongwe1/SPDM-Responder-Validator` |
+| 17:32:00 | the author's sign-off: **`c1ee40d`**, `14d9dc0` with one `Signed-off-by` added; tree `88c5f1c`, checked twelve ways |
+| 17:32:24 | the last read before the push: `main` still `c89b554`; #244 unchanged; no issue or pull request names `requester_context`; the fork without the branch |
+| 17:32:53 | pushed to a new branch of the fork, `requester-context-log`, and read back |
+| 17:34:01 | [`DMTF/SPDM-Responder-Validator` #245](https://github.com/DMTF/SPDM-Responder-Validator/pull/245). Title and description byte-identical to the reviewed files, the description 1,785 bytes; reviewers `steven-bellock` and `jyao1`, by `CODEOWNERS` |
+| 17:34:05 | DCO success. The workflow run, created a second later, waits for a maintainer's approval, as #155's did |
+
+### What is the author's
+
+The fork; the sign-off on `c1ee40d`; the word for the push, given with the
+request; and the pull request, opened from the reviewed title and
+description.
+
+### Next
+
+- #245: a maintainer's approval of its workflow run, then the review.
+- #155: a maintainer's merge.
+- 32: what the specification asks of basic mutual authentication with a raw
+  public key; then a question, or a change for each layer.
+- 34: a run with `ALIAS_CERT` and SLH-DSA-256f, before anything is said
+  about it upstream.
+- #552: its question stands. 31: as recorded, with a first change now in
+  the suite's repository. 13, 18, 20 and 94773: as before.
 
 ## Three identity traps, all of which are silent until they are not
 
