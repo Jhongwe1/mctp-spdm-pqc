@@ -8875,6 +8875,11 @@ instrument reporting on itself. Eleven such runs sit in the run directory;
 they show what CI sees, an exit status that cannot be anything else, and
 nothing more.
 
+> ★ **Counted twice, corrected 2026-11-24 (Day 38).** 144 is the number of
+> lines in the diff of two `test.log` files, 72 from each; each file has 72
+> such lines, one address repeated. The conclusion stands: they are the only
+> lines that differ.
+
 ### 3. The number beside the exit status
 
 **Phenomenon.** In the table of command lines, one row: both sides exit 0,
