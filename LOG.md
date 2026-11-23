@@ -9340,3 +9340,176 @@ until it covers the sentence.
 - **32's cause**: not read.
 - **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-24 · Day 38 · a fix that stayed in its script
+
+From 00:49 here on 2026-11-24, 16:49 UTC on the 23rd, when the author said
+more had merged, and asked for it to be confirmed and for the best
+candidate to be pushed. #556 had merged on 2026-11-23, as signed.
+Candidate 32 was measured first and turned out to be two defects;
+candidate 33 was chosen, built, measured with a negative control, read
+again against its sources, and sent as `DMTF/SPDM-Responder-Validator`
+#245 at 01:34 on the 24th, 17:34 UTC on the 23rd: the first change to
+DMTF's conformance suite. Its DCO check passed; its workflow run waits for
+a maintainer. The fork, the sign-off, the push's word and the pull request
+were the author's. Four findings are worth the five parts, and the first
+had been found once before.
+
+---
+
+### 1. ★ A fix that stayed in its script
+
+**Phenomenon.** The freshness check before the push printed
+`ok: fork {"message":"Not Found",…}`, and then `FRESH`. The author had not
+made the fork yet.
+
+**Hypotheses.** 1. The fork existed, and the body was stale. 2. The check
+took any output as the fork's description, and `gh` prints a 404's body
+on standard output. 3. The `--jq` filter failed and printed its input.
+
+**Which first, and why.** 2, because the line it printed already said
+`Not Found`: the evidence was in the check's own output, and reading it
+cost nothing. Run against a repository that does not exist, `gh api`
+exits 1 and prints the body on standard output; against one that exists,
+0 and the name. The check had asked only whether its `$(…)` was empty.
+
+**Root cause.** 2. On 2026-11-21 the same mechanism, in the branch check
+of that day's freshness script, had read a 404 as a branch that exists.
+It failed closed then; it was fixed in that script, by requiring the
+404's message, and recorded as a sentence about that check. Tonight's
+script was written new, and its fork check made the same reading on the
+other side: a fork that did not exist read as present, so the check
+would have let a push through instead of stopping one. It was caught
+because the state was known, no fork, when the check said otherwise.
+
+**Lesson.** ★ **A defect that belongs to a tool's interface (here, where
+`gh` puts an error) is fixed once per script, unless it is written down as
+a rule about the interface, where the next script is written from.** And a
+new check is run first in a state whose answer is known to be no; the
+same check, given a value that exists, is its control.
+
+### 2. A self-test that set its own environment
+
+**Phenomenon.** The sign-off check, run once on the real, unsigned commit
+before it was handed to the author, expected `Signed-off-by: K <…>`, and
+reported the author's own name as the wrong author. Its self-test, run in
+the same step, passed all seven of its cases.
+
+**Hypotheses.** 1. The git identity in WSL had changed. 2. The expected
+name came from somewhere other than the script's default. 3. The commit
+had been made with another identity.
+
+**Which first, and why.** 2: the author line it printed was right, and only
+the expected one was strange, so the question was where `K` came from. In
+WSL, `$NAME` holds `K`, the same as the hostname and as Windows's
+`COMPUTERNAME`.
+
+**Root cause.** 2. The script read `NAME=${NAME:-…}`. The self-test
+exported `NAME` itself for its fake identity, so it could never meet the
+environment's value. Had the check not been run on the real commit, the
+author's correct sign-off would have been refused at the step before the
+push.
+
+**Lesson.** A self-test that sets its own inputs proves the logic, not the
+deployment. Run each check once on the real object, in the environment it
+will run in, and in a state whose right answer is known: here an unsigned
+commit, where exactly the two sign-off assertions may fail. And name a
+script's variables so that no environment already has them.
+
+### 3. A count that was a diff's, and a reason nobody had measured
+
+**Phenomenon.** Row 33 said that 144 lines of a default run's `test.log`
+carry the address; a run has 72. And the reason the change first looked
+worth sending, that two runs' `test.log` would then compare equal, was
+false, and found false before the change was written.
+
+**Hypotheses.** For the count: 1. the suite's cases had changed since
+2026-11-17; 2. 144 counted both sides of a diff. For the reason: 1. the
+request carries a fixed context; 2. it carries a random one.
+
+**Which first, and why.** Both by reading one thing each, `grep -c` in one
+`test.log` and the line that fills the request, because each settles its
+question in one command.
+
+**Root cause.** 2 and 2. `diff | grep -c '^[<>]'` counts each changed line
+once from each file, and on 2026-11-17 the number moved from a sentence
+about a comparison into a sentence about a run. And the request's
+RequesterContext comes from `libspdm_get_random_number` (line 505): the
+reason had never been measured; it was the shape the defect suggested.
+
+**Lesson.** A number taken from a comparison names the comparison: write
+"144 lines of a diff", or count in one file. And the reason a change is
+worth sending is measured like its result, before it is written down.
+
+### 4. A workflow named for what it never did
+
+**Phenomenon.** spdm-emu's workflow *Raw Public Key* is green on `main` as
+of 2026-11-23, and its command lines, run here, give 20 records: a PSK
+session, exit 0 on both sides, nothing that uses a public key.
+
+**Hypotheses.** 1. The responder never loads its public key, so there is
+nothing to authenticate against. 2. The requester never chooses slot 0xFF,
+and the flow drops everything that needs a key. 3. The workflow needs a
+flag it does not pass.
+
+**Which first, and why.** 2, by changing one thing: the requester given
+`--slot_id 0xFF`. If `CHALLENGE` then completes, the responder's side is
+provisioned and the gap is the requester's choice; one run, seconds. It
+completed, and the run then ended at basic mutual authentication, which
+no reading so far had pointed to.
+
+**Root cause.** Two, read after the runs. The requester decides on slot
+0xFF from its own default copy of the responder's flags, not from the
+flags the responder sent, since `eb42a2e` (2024-11-15); and the
+responder's encapsulated flow for basic mutual authentication begins with
+`GET_DIGESTS` and slot 0, whatever the requester's slot. How that flow
+should go with a raw public key is a question for the specification, so
+32 stays recorded.
+
+**Lesson.** A CI job's name is a claim about what it covers: count what it
+exercised on the wire before counting it as protection. And when one
+change at a time costs seconds, it separates causes that reading would
+have merged into one.
+
+---
+
+### The rest, briefly
+
+- **The case numbers** were inferred from the function's case IDs as 6.4
+  to 6.11; `test.log` says 6.11 to 6.18. Found by reading the numbers out
+  of the runs before writing them.
+- **A parser that found nothing** in eight captures: linktype 291 puts a
+  four-byte MCTP header before the message-type byte. A count of zero was
+  read as the parser's fault rather than as an absence, and the parser was
+  calibrated on `GET_VERSION`.
+- **One second for a full build, and one error**: the suite's mbedtls
+  build compiles 155 small objects, and the "error" was `error.c.o`. Both
+  were read in the log before either number was used.
+- **A check that printed and did not stop**: the line-length check named an
+  85-character line, and the amend went ahead. It now ends the step.
+- **The negative control landed**: the lab Responder's inverted byte was on
+  the wire in 78 of 78 `CHALLENGE_AUTH`s before the 36 `FAIL` lines were
+  read as its effect, and the libspdm file was restored to its blob after
+  the build.
+
+### Decisions
+
+- **Mine**: 33 over 32, 34, 31 and #552, with 32 measured first within a
+  time limit; the message prints the response's RequesterContext, the value
+  the assertion judges, as assertions 2 to 5 print the response's fields;
+  no `Fixes:` trailer, because the suite's history has none; the count in
+  row 33 corrected in five places, with a mark.
+- **The author's**: the fork, the sign-off, the push's word, the pull
+  request.
+
+### Not done, and the reason for each
+
+- **#245**: a maintainer's approval of its workflow run, then the review.
+- **#155**: a maintainer's merge.
+- **32**: what the specification asks of basic mutual authentication with
+  a raw public key.
+- **34**: a run with `ALIAS_CERT` and SLH-DSA-256f.
+- **The author's repository**: fourteen commits ahead of `origin`; pushing
+  it is the author's word.
+- **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
+  before.
