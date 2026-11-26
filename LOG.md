@@ -9513,3 +9513,204 @@ have merged into one.
   it is the author's word.
 - **#552, 13, 18, 20, 94773, the demo, `c-drills`, Day 17's `TODO(me)`**: as
   before.
+
+## 2026-11-26 · Day 39 · a count that stopped where its run did
+
+From 13:24 here, 05:24 UTC, when the author said a pull request seemed to
+have merged, and asked for it to be confirmed and for the best candidate
+to be pushed, with anything fixable found on the way recorded. Two had
+merged: `DMTF/SPDM-Responder-Validator` #245 on 2026-11-25 and
+`DMTF/spdm-dump` #155 that morning, the twentieth and twenty-first.
+Candidate 32, recorded on 2026-11-23 as two layers with the second left to
+the specification, was measured again on spdm-emu's new `main` and turned
+out to be four defects, all in spdm-emu; the specification and libspdm's
+own interfaces answer the open question. It went as #559 that afternoon,
+and all 45 checks passed; within the hour `jyao1` asked why CI had not
+caught it, and whether more such runs should be added. Candidate 36,
+found among 34's runs, was measured to four layers in two repositories.
+Four findings are worth the five parts.
+
+---
+
+### 1. ★ A count that stopped where its run did
+
+**Phenomenon.** On 2026-11-23 candidate 32 was "two layers": the
+requester never chooses slot 0xFF, and with the slot given, basic mutual
+authentication ends in an `ERROR`. Measured again today, it is four: the
+responder has the first defect's mirror, and behind the second, with
+basic mutual authentication turned off, `KEY_EXCHANGE` is answered
+`ERROR(Unspecified)` because the responder hands libspdm SlotIDParam 0xFF
+where the field is 0xF.
+
+**Hypotheses.** 1. The two pull requests merged since, #555 and the
+libspdm update in it, brought the new defects. 2. The 2026-11-23 run
+stopped at the first failure, and the count was of what it reached. 3. The
+2026-11-23 reading of the code was wrong.
+
+**Which first, and why.** 1, because it has a cheap control: the same
+command lines on the binaries built on 2026-11-21, from `498a4b9`'s tree
+and libspdm `3f1253d`, before either pull request. If the third defect is
+there too, it is older than both.
+
+**Root cause.** 2. The 2026-11-21 binaries fail the same way, 536 messages
+and `ERROR(Unspecified)` to `KEY_EXCHANGE`. libspdm printed nothing; a
+breakpoint on `libspdm_generate_error_response` named the line that
+answers, a check that the Requester's slot is 0xF, and the emulator line
+that hands it 0xFF came in with `45a7001` on 2026-09-01. The 2026-11-23
+run stopped at `GET_ENCAPSULATED_REQUEST`, so nothing after it was ever
+reached, and the count was "what this run reached". The mirror
+in the responder cannot show at all while the requester's defect stands,
+because no slot 0xFF is chosen that would need it.
+
+**Lesson.** ★ **A run that stops at a failure gives a lower bound on the
+defects behind it. Before writing a count, switch off the step it stopped
+at, one variable at a time, until the run completes or the stop is
+explained; and when the defect is one direction of a symmetric pair, read
+the other direction.** The question left to the specification on
+2026-11-23 has its answer there, `CHALLENGE` alone is one of the basic
+flow's orderings, and in the library, whose encapsulated `CHALLENGE`
+takes 0xFF; the new defect's answer was the library's contract,
+`keyexlib.h`, which the breakpoint led to in one step.
+
+### 2. ★ A cause that fitted the wire
+
+**Phenomenon.** With `ALIAS_CERT` added to the responder, every run ended
+in `80020001` right after the Responder's certificates, with ECDSA P-384,
+ML-DSA-87 and SLH-DSA-128f. On the wire, slot 0, which holds the AliasCert
+chain, was reported as DeviceCert.
+
+**Hypotheses.** 1. The requester checks slot 0's chain with the model the
+wire reports, DeviceCert, and the AliasCert chain fails it. 2. The
+requester takes the model from somewhere else, and another chain fails.
+3. The sample's alias chains are themselves wrong.
+
+**Which first, and why.** 1, because it fitted the wire and one lab build
+could test it: report AliasCert for slot 0 and change nothing else. If 1
+were the cause, the runs would pass.
+
+**Root cause.** Not 1. The build put AliasCert on the wire, and every run
+failed as before. A Debug build of `main` then named the check, *Hardware
+identity OID present in alias leaf certificate*, and the chain, slot 4's,
+a DeviceCert chain: libspdm's Requester checks every slot with the one
+model `ALIAS_CERT_CAP` gives, where DSP0274 1.4.1 says that with multiple
+keys the model in each slot should be evaluated on its own. Corrected in a lab
+build, all four algorithms passed their certificates and stopped at
+`SET_CERTIFICATE`, which named a third layer, in spdm-emu's requester, and,
+for ML-DSA and SLH-DSA, a fourth, in libspdm's sample keys. The report
+the wire showed is a defect too; it is not the one the runs stopped at.
+
+**Lesson.** ★ **A cause read from the wire is a hypothesis until a change
+to it moves the outcome. When the change lands and the outcome does not
+move, the next step is to name the failing check with a tool that prints
+it, not to read the wire again for the next candidate.** What made the
+first reading persuasive was that the wire did show a real defect. And the
+day's first lesson held four times over: each correction let the run reach
+its next stop.
+
+### 3. A negative control that swapped a file nothing read
+
+**Phenomenon.** After the change, the responder given another key as the
+Requester's public key completed the whole flow, 1,618 messages, exit 0:
+a "wrong" key accepted.
+
+**Hypotheses.** 1. The responder does not verify the Requester's
+signature, a real defect. 2. The swapped file is not the one the
+responder reads. 3. The swap did not land.
+
+**Which first, and why.** 3 was already asserted by the script, the file
+differed from the original. 2 before 1, because one `strace` of the run
+answers it, where 1 needs the library read.
+
+**Root cause.** 2. The file was chosen from the `ALGORITHMS` line's `Asym`,
+`ECDSA_P384`; the Requester signs with `ReqAsym`, `RSAPSS_3072`, and the
+responder opens `rsa3072/end_requester.key.pub.der`. Swapping that one, and
+seeing the mutated responder open it, the run fails as it should: the
+encapsulated `CHALLENGE_AUTH` is answered `ERROR(InvalidResponseCode)`.
+
+**Lesson.** The rule was known, written on 2026-11-03: a mutation is
+checked at the program's first observable, not at its input. It was
+applied as "the file differs", which is the input. For a file, the first
+observable is the program opening it; `strace -e openat` on the mutated
+run is that check, and it now runs before a negative result is read.
+
+### 4. An identifier completed from its prefix, a third time
+
+**Phenomenon.** The freshness check written for the push compared the two
+changed files' blobs on `main` with two 40-character ids; both had been
+completed by hand from the seven characters of a diff header.
+
+**Hypotheses.** 1. The ids were pasted from a tool. 2. They were typed.
+
+**Which first, and why.** Neither needed a hypothesis: `git rev-parse
+0ffa9e0:<path>` resolves each in one command, and both differed after the
+seventh character.
+
+**Root cause.** 2. The script was written quickly, after a long run of
+work, from the diff on screen. The comparison runs only when `main` has
+moved, so the wrong ids would have stayed silent until the day it moved,
+and then failed closed.
+
+**Lesson.** The rule from 2026-11-21 is that an identifier is copied or
+resolved, never completed. What failed is when it is applied: at the end
+of writing a script, a `grep -oE '[0-9a-f]{40}'` over it, each id resolved
+again by a tool, is the step that makes the rule hold; the ids in this
+script now carry the command that produced them.
+
+### The rest, briefly
+
+- **GitHub's search limit** answered half of the duplicate searches with
+  its error, which the script printed where a count belonged. Paced, and a
+  failed search now counts as a failure, not as zero.
+- **A control that did not control the query form.** The duplicate
+  searches since 2026-11-24 were date-bounded and their control was not;
+  a date-bounded control was added.
+- **Command tokens typed from memory**: `--exe_conn VER,CAP,ALGO` for
+  candidate 23's control; the requester refused them and exited 1, so
+  it failed closed. Re-run with the lists read from `--help`.
+- **#245 merged by rebase over #244, on the same file**, so "byte for byte"
+  could not be said of it: its patch id is `c1ee40d`'s, and `c1ee40d`
+  picked onto the merged commit's parent gives the merged tree exactly.
+- **Candidate 23**, re-measured on `0ffa9e0`: unchanged, 570 messages,
+  except that the requester now exits 1, which is #553.
+- **Candidate 35**, new: the responder reads the same default copy of the
+  Requester's flags for `EP_INFO_CAP_SIG`, to decide whether to load the
+  Requester's chains. Read, not run, and kept out of 32's change.
+- **A decoder that stopped early, read as a run that did.** 34's
+  SLH-DSA-256f run given a larger buffer decoded to 106 records; the
+  capture holds 178, and `spdm_dump` stops at its 201 KB chain. The rule is
+  the project's second: a short decode is not a short handshake. The
+  capture's own record count is now printed beside the decoded one.
+- **A limit nearly written down as a defect.** Raw public keys with
+  ML-DSA-87 failed on `main` and with #559 alike, `CHALLENGE` answered
+  `ResponseTooLarge`; the command lines leave out `CHUNK`, and 4,608 bytes
+  do not hold an ML-DSA-87 signature. With `CHUNK`, 1,738 messages, exit 0.
+- **"Eight days"** between #155's approval and its merge was a subtraction
+  of dates; the timestamps give seven and a half.
+- **The CI log could not show the change; its timing could.** The *Raw
+  Public Key* job prints only the responder's output, the same four lines
+  before and after. Its `Emu_Test` step took 5 and 6 s on `main`, the
+  step's own `sleep 5s`, and 71 s on #559.
+
+### Decisions
+
+- 32 sent as two commits, the responder's first: the second alone turns
+  the workflow red, and the order keeps each commit green.
+- 36 recorded, not sent: four layers in two repositories. ② first, to
+  libspdm, with a unit test; ① and ③ to spdm-emu after; ④ as a question.
+- `jyao1`'s question answered with the command lines measured both ways;
+  adding them offered as a third commit or a pull request of its own,
+  his choice, as he asked for #553's libspdm update as one of its own.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- The comment for #552 is drafted; posting it is the author's. The reply
+  to `jyao1` he posted at 15:27 UTC: the draft, rewritten short and plain
+  at his request.
+- The CI lines are not added to #559 until `jyao1` says where.
+- The Windows builds were not run, as there is no Windows build here, and
+  the TPM workflow was not run, as it is not set up here.
+- 36's changes are not prepared: ② needs a libspdm unit test, and ④ is
+  libspdm's choice between its keys and its code.
+- 37 is read and observed, not intervened.
+- The C drills stay at 0 of 8: they are the author's.
