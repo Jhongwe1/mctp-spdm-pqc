@@ -234,7 +234,7 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Nineteen changes merged, and a maintainer's comment on what a change
+- **Limit. Twenty-one changes merged, and a maintainer's comment on what a change
   said on only two of them, #550 and libspdm #4313; on two others, #537 and
   #553, about where they sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
@@ -295,9 +295,13 @@ work:
   candidate 29 went as #556; `steven-bellock` approved it that day and
   `jyao1` merged it on 2026-11-23, both without a comment, the nineteenth.
   On 2026-11-23 candidate 33 went to DMTF's conformance suite as
-  SPDM-Responder-Validator #245, from a fork made that evening.
-- **Not done. Thirteen of the thirty-four candidates were not sent as changes.**
-  Twenty-one went as changes, three of them first as questions: candidate 4 as issue
+  SPDM-Responder-Validator #245, from a fork made that evening;
+  `steven-bellock` approved it that day and `jyao1` merged it on
+  2026-11-25, both without a comment, the twentieth. On 2026-11-26 `jyao1`
+  merged spdm-dump #155, without a comment, the twenty-first, and that day
+  candidate 32 went as #559.
+- **Not done. Fifteen of the thirty-seven candidates were not sent as changes.**
+  Twenty-two went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -305,14 +309,14 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the thirteen, three are recorded only: candidates 31 and 32, found on
-  2026-11-17 while measuring the libspdm update #553's maintainer asked for,
-  32 an observation measured on 2026-11-23 to two defects, the second a
-  question for the specification, and 34, found on
-  2026-11-21 while checking #556's description, an observation read from the
-  tree and not yet run. Two more found on 2026-11-17 went as changes: 30, in
-  spdm-dump, as #155 on 2026-11-18, and 33, in the conformance suite, as
-  #245 on 2026-11-23. Of the other ten, one was withdrawn as never true, two had been fixed upstream before
+  the fifteen, five are recorded only: candidate 31, found on 2026-11-17
+  while measuring the libspdm update #553's maintainer asked for; 34, found
+  on 2026-11-21 while checking #556's description and run on 2026-11-26; and
+  35 to 37, found on 2026-11-26 while measuring 32 and running 34. Three more
+  found on 2026-11-17 went as changes: 30, in spdm-dump, as #155 on
+  2026-11-18, 33, in the conformance suite, as #245 on 2026-11-23, and 32,
+  measured on 2026-11-23 to two defects and on 2026-11-26 to four, as #559
+  that day. Of the other ten, one was withdrawn as never true, two had been fixed upstream before
   this project found them, one had been reported upstream since 2024 and no
   longer reproduces, one, candidate 22, was found on 2026-10-20 while testing
   #550 and went into its fourth version, merged on 2026-11-09, and one,
@@ -334,7 +338,7 @@ work:
   maintainer's request, and #553 was rebased onto it on 2026-11-17 and merged
   on 2026-11-19. Candidate 16's cause was found on 2026-11-02, and
   its change prepared, measured and sent the same day, as libspdm #4268, the
-  first to libspdm, which merged it on 2026-11-03. One of the twenty-one, candidate 21, had been asked about upstream
+  first to libspdm, which merged it on 2026-11-03. One of the twenty-two, candidate 21, had been asked about upstream
   in 2025, in #458, an issue closed when its other half was fixed; it and
   candidate 15 were sent as #545 and #546 on 2026-10-17, and candidate 2 as
   #548 on 2026-10-19. Each of the rest is
