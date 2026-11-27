@@ -9714,3 +9714,194 @@ script now carry the command that produced them.
   libspdm's choice between its keys and its code.
 - 37 is read and observed, not intervened.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-11-27 · Day 40 · a failure taken for the expected one
+
+From 19:00 here, 11:00 UTC, when the author said a maintainer had answered
+and taken something in libspdm for himself, and asked for the candidate
+best sent now, with a change sent alongside each question, in as many
+repositories as it took. `steven-bellock` had opened libspdm #4373 from
+#559 and assigned it to himself; `jyao1` had not said where #559's tests
+should go. Candidate 36 went as two issues and three pull requests in two
+repositories, and #559's tests as its third commit, every check passing on
+each. Asked afterwards whether the change went the wrong way, it was read
+again from four sides: it held, and two of its descriptions had left
+something out. At 15:07 UTC `steven-bellock` typed #4374 a bug and
+assigned it to the author. Four findings are worth the five parts.
+
+---
+
+### 1. ★ A failure taken for the expected one
+
+**Phenomenon.** The lines drafted on 2026-11-26 for #559's tests, read
+again to be committed, judged the runs that must fail by the requester's
+exit status: given a public key that is not the peer's, the requester
+exits 1. The same day two of this project's own controls failed as
+expected: the negative lines cut out of the CI step and run on `main`, which
+stopped in 2 s, and the changed case 30 run against `main`'s library.
+
+**Hypotheses.** 1. The failures are the ones meant: authentication refused,
+the test's assertion. 2. They are other failures with the same status: a
+requester that never connects, a program not found, a binary that is not
+the test. 3. Some of each.
+
+**Which first, and why.** 2, because each has a check that separates it
+from 1 in seconds: the line run with no responder at all, and each
+control's trace and log, which say where it stopped.
+
+**Root cause.** 2, three times. With no responder the requester prints
+`Connect Error - 6f` and exits 1, and the drafted line passes. The control
+cut from the step had lost the step's first `cd`, so it stopped because the
+programs were not there. And the unit-test control ran
+`test_spdm_requester_get_certificate`, a fuzz harness that exits 1 without
+an input file; libspdm's unit tests are in `test_spdm_requester`. The lines
+sent require the failure in `do_authentication_via_spdm`, and the
+no-responder run now fails them at that check; both controls were run
+again and fail where they should: on `main` the wrong key is accepted and
+the line says so, and case 30 stops at its slot 1 step.
+
+**Lesson.** ★ **A negative result names where it failed.** "It failed" is
+satisfied by every way of failing, so a run that must fail is judged by the
+function, the line or the case that failed, and a control that fails as
+expected is read as closely as a run that passes: its trace, then its log.
+It is the project's second rule, that an exit status is not a verdict,
+applied to the runs meant to fail, where it is easiest to forget; one of
+the three was in a line other people will maintain.
+
+### 2. ★ A test that set a value nothing read
+
+**Phenomenon.** With #4376's change, libspdm's existing
+`req_get_certificate_case30` failed in its sub case 2, at the leaf
+certificate's hardware identity OID.
+
+**Hypotheses.** 1. The change is wrong: it rejects a chain the Requester
+should accept. 2. The sub case sets up something the change now reads and
+the old code ignored.
+
+**Which first, and why.** 2, because reading the sub case's setup answers
+it, and 1 would need the specification read against that setup anyway.
+
+**Root cause.** 2. The sub case had the Responder report the AliasCert
+model without `ALIAS_CERT_CAP` and send the DeviceCert chain, and DSP0274
+1.4.1 forbids the AliasCert model without `ALIAS_CERT_CAP` (Table 15). It
+passed because the model it set was recorded and never used; with the
+change, the DeviceCert leaf, which carries the OID, is held to the
+AliasCert rule. The sub case now sets the bit and sends the AliasCert
+chain, and then, the bit still set, gets a DeviceCert chain from slot 1,
+the case #4376 fixes; against `main`'s library it fails at that step only.
+
+**Lesson.** When a change makes code read a value it ignored, the tests
+that set that value are its first readers, and one that fails is checked
+against the specification before either it or the change is altered: a
+legal setup that fails is a regression, an illegal one a test that never
+tested what it set. The description says which, so that a reviewer does
+not have to find out.
+
+### 3. ★ A description that covered two values of four
+
+**Phenomenon.** After the five were sent, the author asked whether the
+change went the wrong way. It held; but #4376's description spoke of the
+DeviceCert and AliasCert models, and the change reaches a third.
+
+**Hypotheses.** 1. A GenericCert slot is checked as before. 2. It is now
+checked with the GenericCert model, under other rules.
+
+**Which first, and why.** Read first where the model is used,
+`libspdm_x509_common_certificate_check()`, then call it: which rules apply
+is cheap to confirm with a call, and a reading alone had already missed it.
+
+**Root cause.** 2. The check now takes the slot's recorded model, which can
+be any value of Table 42; in slots 1 to 7, GenericCert, under which some
+fields of the leaf may be empty and, as with DeviceCert, the leaf may carry
+the hardware identity OID. Before, those slots were held to the model of
+`ALIAS_CERT_CAP`. `SET_CERTIFICATE` already checks a GenericCert chain that
+way, and DSP0274 1.4.1 leaves the contents of such certificates outside its
+scope (paragraph 130); in a lab copy of case 85 a DeviceCert chain in a
+GenericCert slot passes, with `ALIAS_CERT_CAP` set and clear. The same
+reading found a sentence of #560's that said "read, not run"; run, it is 12
+messages and `80020001` after slot 1's `CERTIFICATE`, in four builds alike.
+Both descriptions were edited at 14:29 UTC, before anyone had responded.
+
+**Lesson.** ★ **Checking each sentence finds the false ones, not the missing
+ones.** When a change replaces one global value with one per item, its
+description takes the values the item can have from the type that defines
+them and says what each now gets; here that is Table 42's four, and the
+description had two. The question that found the gap was not "is each claim
+true" but "what else does this reach".
+
+### 4. A shell remembered
+
+**Phenomenon.** The simulation of #559's step ran under `bash -eo pipefail`.
+
+**Hypotheses.** 1. That is how GitHub runs a step. 2. That is how it runs
+one that says `shell: bash`, and one that says nothing runs otherwise.
+
+**Which first, and why.** Neither needed testing: #559's own job log prints
+the shell.
+
+**Root cause.** 2. The log says `shell: /usr/bin/bash -e {0}`: no
+`pipefail`, which comes, with `--noprofile --norc`, only with an explicit
+`shell: bash`. The simulation was run again under `bash -e`, with a
+stand-in for the runner's `netstat`, which WSL lacks.
+
+**Lesson.** The environment of a simulated step is read from a real run of
+it, from the first lines the runner prints, not recalled: the rule of
+2026-11-26's command tokens, one level down.
+
+### The rest, briefly
+
+- **An exit status read after a substitution.** A script printed each test
+  binary's status with `$?` after a `$(basename …)`, so it printed 0 for
+  every one; caught where `FAILED` stood beside `rc=0`. The status is now
+  stored on the run's own line.
+- **`cd D && a & b & c & wait`**: `&&` binds tighter than `&`, so only `a`
+  ran in `D`, and two watchers of CI ran in this repository and wrote two
+  logs here, which git ignored. Deleted; each job now has its own
+  `( cd D && … ) &`.
+- **An exit status through two shells.** `verify_repo.sh`, run from
+  PowerShell as `wsl -- bash -lc '…; echo "rc=$?"'`, printed `rc=0` above
+  its own *checks failed*, and the same line around `false` prints `rc=0`
+  too. The rule of 2026-10-19, that a command line through two shells goes
+  in a script file, had not been followed; the banner was read before the
+  number, and from a script the status is read on its own line.
+- **A prediction not checked against the change.** I told the author that
+  editing a description notifies no one; the edit to #560 put
+  `DMTF/libspdm#4376` in it for the first time, which added a
+  cross-reference to #4376's timeline. Harmless, and the two now link both
+  ways; before an edit, its references are compared old and new.
+- **References in order.** Five items that cite each other cannot all cite
+  numbers that exist: the issues went first, then the spdm-emu change, then
+  the libspdm ones, each text citing only numbers already given.
+- **Yesterday's rule, applied.** SLH-DSA-SHA2-256f's runs decode to 106
+  records, where `spdm_dump` stops at the 201 KB chain; the captures hold
+  2,140 and 3,178, counted from the files.
+- **A watch on the eight items**, polling every ten minutes, found
+  `steven-bellock`'s triage of #4374 at 15:08 UTC, a minute after it.
+
+### Decisions
+
+- 36 sent as three changes, each correct and mergeable alone, the libspdm
+  ones each after an issue: the author's rule that a change goes with its
+  question. A question whose answer decides the code, #552's, stays one.
+- #559's tests added as a third commit before `jyao1` had chosen; the
+  comment offers to move them.
+- #4373 left to `steven-bellock`, who assigned it to himself; #559 does not
+  depend on it.
+- 36's fifth layer left as it is and named in #560: which way to fix it is
+  spdm-emu's choice.
+- The two descriptions edited rather than commented on: nobody had
+  responded, and an edit keeps one description whole.
+- Nothing new sent until the five are reviewed.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- No workflow of spdm-emu sets `ALIAS_CERT`, so #560's checks do not reach
+  the change; a command line for it can come with the libspdm update that
+  has #4376.
+- The sample verification callback's change is built, not run:
+  `test_spdm_sample` fails on `main` too, without `dice_cert/`.
+- The Windows builds and the TPM workflow were not run, as neither is set
+  up here.
+- 34 waits behind 36; 35, 31, 13, 18, 20 and 94773 are as recorded.
+- The C drills stay at 0 of 8: they are the author's.
