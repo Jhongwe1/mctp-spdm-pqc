@@ -299,9 +299,12 @@ work:
   `steven-bellock` approved it that day and `jyao1` merged it on
   2026-11-25, both without a comment, the twentieth. On 2026-11-26 `jyao1`
   merged spdm-dump #155, without a comment, the twenty-first, and that day
-  candidate 32 went as #559.
-- **Not done. Fifteen of the thirty-seven candidates were not sent as changes.**
-  Twenty-two went as changes, three of them first as questions: candidate 4 as issue
+  candidate 32 went as #559. On 2026-11-27 candidate 36 went as #560 and
+  libspdm #4376 and #4377, and #559 had its tests added; that day
+  `steven-bellock` typed libspdm #4374 a bug and assigned it to the author,
+  without a comment.
+- **Not done. Fourteen of the thirty-seven candidates were not sent as changes.**
+  Twenty-three went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -309,10 +312,13 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the fifteen, five are recorded only: candidate 31, found on 2026-11-17
+  the fourteen, four are recorded only: candidate 31, found on 2026-11-17
   while measuring the libspdm update #553's maintainer asked for; 34, found
   on 2026-11-21 while checking #556's description and run on 2026-11-26; and
-  35 to 37, found on 2026-11-26 while measuring 32 and running 34. Three more
+  35 and 37, found on 2026-11-26 while measuring 32 and running 34, 37 added
+  to #552 on 2026-11-27. 36, found with them and measured to four defects in
+  two repositories, went as changes on 2026-11-27: spdm-emu #560 and
+  libspdm #4376 and #4377, the two to libspdm each after an issue. Three more
   found on 2026-11-17 went as changes: 30, in spdm-dump, as #155 on
   2026-11-18, 33, in the conformance suite, as #245 on 2026-11-23, and 32,
   measured on 2026-11-23 to two defects and on 2026-11-26 to four, as #559
