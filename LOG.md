@@ -10047,3 +10047,160 @@ checker never shown to read the message.
   to judge. 39 has not been read.
 - No Windows build was run, as none is set up here; #4382's checks run them.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-12-01 · Day 42 · a stand-in for a platform
+
+From 23:57 here on 11-30, 15:57 UTC, when the author asked whether the issue
+and pull request sent that evening had been merged, assigned or answered,
+and whether spdm-emu's and spdm-dump's copies of the value could follow.
+#4377 had merged, the twenty-fifth. `jyao1` had approved #4382, and a second
+reviewer asked whether the unit tests' copies should change too. Measured,
+a second version of #4382 and the two follow-ups went shortly before 01:00
+here; three Windows jobs rejected the second version within three minutes,
+and a third, the first again, went at 01:21 with a correction. Three
+findings are worth the five parts.
+
+---
+
+### 1. ★★ A stand-in stated as the platform
+
+**Phenomenon.** #4382's second version set the unit tests' copies to
+0x40000, and went with a reply saying the unit tests "still pass with a 1
+MiB stack, MSVC's default". Within three minutes three of tier 1's Windows
+jobs, the OpenSSL Debug builds of `windows-x64-vs`, `windows-ia32-vs` and
+`windows-x64-clang`, stopped in *Test Requester* with
+`EXCEPTION_STACK_OVERFLOW` in `req_get_certificate_case12`. The author saw
+them before the watch reported them.
+
+**Hypotheses.** 1. The jobs failed for a reason of their own. 2. On Windows
+the deepest case needs more than 1 MiB, where on Linux with GCC it needed
+788 KiB. 3. Something else in the second version: its two copyright lines.
+
+**Which first, and why.** 1 and 3 by comparison, because it was free: the
+same three jobs were green on the first version and on `main` after #4377,
+whose sample keys the second version sits on; the second version differs
+from that `main` in the copies and two comment lines, and the comment lines
+had changed no byte in four builds. Then 2 from the job log, which names
+the case: the one the Linux bisection had named. The third version, on the
+same `main`, passed all three.
+
+**Root cause.** 2. The number was measured on Linux with GCC, `ulimit -s
+1024` and the peak of the stack mapping: true for that compiler. The Windows
+Debug builds use more stack on the same path, and the reply turned the
+stand-in into a statement about MSVC. Their Release builds, MinGW's Debug
+build and every mbedtls build passed.
+
+**Lesson.** ★★ **A number measured on a stand-in carries its scope in the
+text**, and a claim about a platform this lab cannot run waits for that
+platform's checks or says that it is unmeasured there. When a change grows
+the stack everywhere, its margin is decided on the tightest platform the
+target's CI runs, and that platform was not here. The fallback had been
+named before the push and was taken within the half hour; the correction
+stands beside the claim it corrects.
+
+### 2. ★ The target's own checks, run again when a change grows
+
+**Phenomenon.** In the lab, libspdm's `check_copyright_date.sh` failed on
+the second version: line 3 of two of the unit tests' headers said
+2021-2025.
+
+**Hypotheses.** 1. The script needs history the lab worktree does not
+have. 2. A rule the first version never met, as its files already said
+2026.
+
+**Which first, and why.** The script, 30 lines, read first: it lists the
+files changed since `origin/main` and wants the current year on line 3 of
+each C file under `include/`, `library/` and the unit tests.
+
+**Root cause.** 2. The first version changed `spdm_lib_config.h`, which
+said 2021-2026, and the changelog, which is not C; the copies under
+`fuzzing` and `test_size` said 2021-2025. Made 2021-2026, as upstream
+writes it; every test executable of four builds was byte-identical across
+the edit, and the third version, which leaves those files alone, does not
+need it.
+
+**Lesson.** A change that grows to new files runs the target's own checks
+again: the first version's green said nothing about the second's files.
+In the lab it cost seconds; on the pull request it would have been one more
+red check in front of the reviewers.
+
+### 3. A no-op predicted from another build's premise
+
+**Phenomenon.** spdm-dump's mbedtls `spdm_dump` changed bytes with the
+two-line change, where I had predicted it byte-identical, because "mbedtls
+has no post-quantum algorithms".
+
+**Hypotheses.** 1. Build noise: a timestamp or a path. 2. The block's
+SLH-DSA branch is taken with mbedtls too.
+
+**Which first, and why.** 1, by a rebuild with nothing changed, which gave
+both builds' bytes again; then 2, by a probe compiled with the target's own
+flags.
+
+**Root cause.** 2. spdm-dump's build compiles every post-quantum macro as 1
+whatever the crypto library; libspdm's own mbedtls build sets them to 0,
+which is why its unit tests read 0x1000 and its 80 test executables did not
+change. The premise was true of one build and was carried to another.
+
+**Lesson.** "No change here" is measured per build, and its premise probed
+with that build's flags. Measured, it became a better fact for the
+description: both of spdm-dump's builds stopped at record 106, and both now
+decode all 3,178 records.
+
+### The rest, briefly
+
+- **A mechanism left out.** A draft of #4382's description said the
+  deepest case's third chain buffer was in the test's receive function. Its
+  declarations there belong to cases 0x11 and 0x12, though a frame holds
+  them whatever case runs, and a size derived from the value is another
+  candidate; nothing measured which. The sentence came out, and the
+  description says what was measured: the case, and the peak before and
+  after. Finding 1 is the same lesson from the other side.
+- **The deepest case before the change, checked.** The source reversed in
+  the same tree and the stack shrunk to 480 KiB: `req_get_certificate_case12`
+  failed there too, and the second version rebuilt byte for byte afterwards.
+- **Eleven links that pointed nowhere.** Nine section links written on
+  11-30 began with `##`, as rec41's constant held the `#`; two of RUNBOOK's
+  contents links were older. Found by a check of the 233 same-file links,
+  written today, against the ids GitHub renders; fixed in a commit of their
+  own. `verify_repo.sh` has no such check: offered, not added.
+- **A count that stopped in October.** `docs/limitations.md` §2 said "six
+  upstream changes, four of them merged, and one issue", written on
+  2026-10-13. Day 24 corrected the README's twin and §6, not this one; and
+  §6's chronology had not been given 11-30's merges. Now twenty-nine,
+  twenty-five and nine.
+- **A seventh home for the value.** SPDM-Responder-Validator's
+  `spdm_responder_test.h`, found by searching every DMTF repository's `main`
+  for the macro, where 11-30's list had come from the repositories at hand.
+  Candidate 40.
+- **A rebase to keep a message true.** The first version's message gave the
+  chain sizes before #4377; on the new `main` they are 201,146 and 201,154,
+  so the later versions were rebased and say so.
+- **Noise named.** Two runs of the fuzzing seed replay differ in the
+  RequesterNonce and the hashes made from it; `test_crypt` prints nothing in
+  a Release build.
+- **`spdm_dump` exits 0 at a chain it cannot hold.** 106 of 3,178 records,
+  and #156's description says so.
+
+### Decisions
+
+- The second reviewer's suggestion taken with its cost measured, and
+  returned when Windows refused it. The correction offers what would let the
+  copies follow, the unit tests' chain buffers off the stack, as a pull
+  request of its own: the tests' structure is the maintainers' to choose.
+- The follow-ups sent now: `jyao1` approved the value, and the second
+  reviewer's question extended it. If `steven-bellock` asks for another
+  value, each changes in two lines.
+- Candidate 40 recorded, not sent.
+- The link fixes committed on their own; a link check for `verify_repo.sh`
+  offered.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- Candidate 40: whether the suite negotiates SLH-DSA has not been read.
+- spdm-emu's libspdm is still `6216105`, without #4376 or #4377; its update
+  is a pull request of its own, as #554 was.
+- No Windows compiler is set up here: tier 1's Windows jobs are this lab's
+  only measurement of that platform, and the reply should have said so.
+- The C drills stay at 0 of 8: they are the author's.
