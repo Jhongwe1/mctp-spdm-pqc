@@ -82,7 +82,7 @@ read the index, not the caveats.
 | | |
 |---|---|
 | **upstream's, entirely** | the SPDM handshake, chunking, the post-quantum algorithm support, the responder validator, the fuzz targets, `libspdm`, `spdm-emu`, `spdm-dump` |
-| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and six upstream changes, four of them merged, and one issue |
+| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and twenty-nine upstream changes, twenty-five of them merged, and nine issues |
 
 The wording that follows from it, and it is exact: **"I quantified it"** and
 **"I connected it up"**, never *"I implemented SPDM"* or *"I added post-quantum
@@ -302,8 +302,14 @@ work:
   candidate 32 went as #559. On 2026-11-27 candidate 36 went as #560 and
   libspdm #4376 and #4377, and #559 had its tests added; that day
   `steven-bellock` typed libspdm #4374 a bug and assigned it to the author,
-  without a comment.
-- **Not done. Fifteen of the thirty-nine candidates were not sent as changes.**
+  without a comment. On 2026-11-30 `jyao1` merged #559, #560 and libspdm
+  #4376, the twenty-second to the twenty-fourth, each as sent, and approved
+  #4377 with a question that went that evening as libspdm #4382, with issue
+  #4381; `steven-bellock` merged #4377 that day, the twenty-fifth. A second
+  reviewer's question on #4382 led to a second version that three Windows
+  Debug jobs rejected, out of stack, and to a third, the first again, with a
+  correction; spdm-emu #561 and spdm-dump #156 followed #4382 that day.
+- **Not done. Sixteen of the forty candidates were not sent as changes.**
   Twenty-four went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
@@ -312,16 +318,18 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the fifteen, five are recorded only: candidate 31, found on 2026-11-17
+  the sixteen, six are recorded only: candidate 31, found on 2026-11-17
   while measuring the libspdm update #553's maintainer asked for; 35 and
   37, found on 2026-11-26 while measuring 32 and running 34, 37 added to
-  #552 on 2026-11-27; and 38 and 39, found on 2026-11-30 while measuring
-  34's change, both in builds that record the transcript. 36, found with 35
-  and 37 and measured to four defects in two repositories, went as changes
-  on 2026-11-27: spdm-emu #560 and libspdm #4376 and #4377, the two to
-  libspdm each after an issue. 34, found on 2026-11-21 while checking #556's
-  description, went as libspdm #4382 on 2026-11-30, with issue #4381, when
-  #4377's maintainer asked for it. Three more
+  #552 on 2026-11-27; 38 and 39, found on 2026-11-30 while measuring 34's
+  change, both in builds that record the transcript; and 40, found that
+  day while listing the value's copies for 34's follow-ups. 36, found with
+  35 and 37 and measured to four defects in two repositories, went as
+  changes on 2026-11-27: spdm-emu #560 and libspdm #4376 and #4377, the two
+  to libspdm each after an issue. 34, found on 2026-11-21 while checking
+  #556's description, went as libspdm #4382 on 2026-11-30, with issue
+  #4381, when #4377's maintainer asked for it, and that day as spdm-emu
+  #561 and spdm-dump #156 for those repositories' copies. Three more
   found on 2026-11-17 went as changes: 30, in spdm-dump, as #155 on
   2026-11-18, 33, in the conformance suite, as #245 on 2026-11-23, and 32,
   measured on 2026-11-23 to two defects and on 2026-11-26 to four, as #559
