@@ -9905,3 +9905,145 @@ it, from the first lines the runner prints, not recalled: the rule of
   up here.
 - 34 waits behind 36; 35, 31, 13, 18, 20 and 94773 are as recorded.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-11-30 · Day 41 · a value with six homes
+
+From 19:30 here, 11:30 UTC, when the author said that some of the changes
+had merged and that a maintainer had answered on #4377, and asked whether
+the question was the one this project had left to the maintainers. Three
+had merged overnight, #4376, #559 and #560, each as sent. `jyao1` approved
+#4377 and asked whether to enlarge the SLH-DSA value of
+`LIBSPDM_MAX_CERT_CHAIN_SIZE`, and for an issue and a pull request: candidate
+34. Measured first, it went that evening as libspdm #4381 and #4382, with a
+reply on #4377. Three findings are worth the five parts.
+
+---
+
+### 1. ★ Rebuilt is not changed
+
+**Phenomenon.** In spdm-emu's default build, libspdm's `spdm_lib_config.h`
+swapped for the change's and `make` run again rebuilt 347 objects, and both
+programs came out byte-identical to the build before. libspdm's own build
+did the same: 607 objects rebuilt, 80 test executables identical.
+
+**Hypotheses.** 1. The swap did not take: a stale header, or a build that
+did not read it. 2. The value is compiled out in this configuration. 3. The
+programs differ, and the comparison cannot see it.
+
+**Which first, and why.** 1 and 3, because each has a check that takes
+seconds: each requester prints in its `--help` the value it was built with,
+and the same comparison in a build with transcript data, where the value is
+used, must say the programs differ.
+
+**Root cause.** 2. libspdm defines the macro only with
+`LIBSPDM_RECORD_TRANSCRIPT_DATA_SUPPORT`, since `f0950fc8`; without it,
+spdm-emu's requester reads spdm-emu's own copy, in `spdm_emu.h`. With
+transcript data the two builds differ, and the requester prints 262,144
+where it printed 163,840; with spdm-emu's copy changed instead, the default
+build prints 262,144. So the run `jyao1` quoted changes only with
+spdm-emu's two lines, and #4381 says so.
+
+**Lesson.** ★ **`make` measures timestamps, not content.** "This change does
+nothing here" is shown by bytes, beside a configuration where the same
+comparison must differ. And a value defined in several places is changed
+where the failing build reads it: which definition a build uses is asked of
+the build before the file is chosen.
+
+### 2. ★ A stop after a fix
+
+**Phenomenon.** With transcript data and the change, the run with
+`ALIAS_CERT` and SLH-DSA-SHA2-256f stopped at 108 messages instead of 86:
+slot 0's chain arrived, and the Responder answered slot 4's
+`GET_CERTIFICATE` with `ERROR(Unspecified)`.
+
+**Hypotheses.** 1. The change is incomplete: another buffer sized by the
+value. 2. The second chain overflows something else, the transcript. 3.
+Something about slot 4 itself, as in 37.
+
+**Which first, and why.** Two runs separate the three: the same flow
+without `ALIAS_CERT`, before and after, where slots 0 and 4 hold
+150,832-byte chains; and a Debug build of the changed Responder, 74
+seconds, which names the call that fails.
+
+**Root cause.** 2, and it was there before the change. The Debug Responder
+prints `libspdm_append_managed_buffer 0x24d74 fail, rest 0xef66 only`:
+`message_b`, sized for the digests and one chain, holds slot 0's 201,442
+bytes and cannot take slot 4's 150,900. Without `ALIAS_CERT` the flow stops
+at the same request after 82 messages, before and after. It is candidate
+38, and #4382's description says where the run now stops and why.
+
+**Lesson.** A fix that moves a failure later is read at the new stop, and
+the case the fix does not touch is run before and after it: here that
+showed the stop was older than the change. Left unexplained, a later stop
+reads as the change failing, to a reviewer as much as to me.
+
+### 3. A negative that tested nothing
+
+**Phenomenon.** The checker for the author's signed commit was given four
+negatives before use, and one of them, a signed commit whose message had
+been edited, printed `SIGNED OK`.
+
+**Hypotheses.** 1. The checker does not compare the message. 2. The edit did
+not change the message.
+
+**Which first, and why.** 2: a count printed beside it said the edited word
+occurred 0 times in the message.
+
+**Root cause.** 2. The edit replaced `byte-identical`, a word of the pull
+request's description, not of the commit message. Redone with an edit
+asserted to change its input, `0x40000` to `0x40001`, the checker says
+`NOT OK` and prints the line.
+
+**Lesson.** 2026-09-30's rule, that a self-test shows each mutation changed
+its input, was known and not applied to a checker of my own; a printed
+count caught it, and only because it was read. The assertion belongs in the
+harness, before the mutated case runs: the first version would have kept a
+checker never shown to read the message.
+
+### The rest, briefly
+
+- **A question mark.** The author asked whether `jyao1`'s *"Should we…?"*
+  could be a test. Read against his record: the value is his own,
+  `8f053cb4`; on #559 he asked *"Should we add more raw-pub-key-test in
+  CI?"* and merged the tests that answered it; on #553 he disagreed with
+  `CHANGES_REQUESTED`, not with a question; and here he approved #4377 in
+  the same minute and asked for an issue and a pull request. A request,
+  answered with the numbers and two alternatives, so that "no" or another
+  value costs him one line.
+- **Counts from the file.** The captures were counted record by record from
+  the pcap: `spdm_dump`, built with the same 0x28000, stops at the same
+  chains.
+- **Three events after a watch was stopped.** On 2026-11-27, between 15:10
+  and 15:44 UTC, `steven-bellock` renamed #4377, assigned #4375 to the
+  author and approved #4376; that day's record said "#4375 not yet".
+  Corrected; #4377's new title says libspdm's titles carry no component.
+- **A red check read before it was believed.** One of #4382's 56 checks
+  failed, CIFuzz's *Fuzzing*. Its log: in *Build Fuzzers*, the OSS-Fuzz
+  image's `apt-get update` could not reach Ubuntu's archive, exit code 100,
+  before libspdm was compiled; the fuzzers never ran. Not re-run, as only
+  libspdm's maintainers can, and not retriggered by a push.
+- **An output with its head missing.** The unit tests' task output began
+  mid-line; the run's own logs held the rest: both builds, 80 hashes each,
+  and the one "error" in them a file named `error.c.o`.
+
+### Decisions
+
+- 34 sent as one issue and one pull request, with a reply: what `jyao1`
+  asked for. The author's concern was the number of pull requests, so
+  spdm-emu's two lines and spdm-dump's copy are named in the issue, to
+  follow the value agreed.
+- 0x40000, which Tier 2 already builds and which leaves 60,922 bytes;
+  0x32000, and a larger value for the two 256f sets only, are offered.
+- The unit tests' copies left at 0x28000: no unit test reads an SLH-DSA
+  AliasCert chain.
+- 38 and 39 recorded, not sent.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- spdm-emu's change, `3fe03c6`, waits for the value, and spdm-dump's copy
+  with it.
+- 38: whether `message_b` should hold every slot's chain is libspdm's design
+  to judge. 39 has not been read.
+- No Windows build was run, as none is set up here; #4382's checks run them.
+- The C drills stay at 0 of 8: they are the author's.
