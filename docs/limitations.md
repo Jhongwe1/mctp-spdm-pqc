@@ -82,7 +82,7 @@ read the index, not the caveats.
 | | |
 |---|---|
 | **upstream's, entirely** | the SPDM handshake, chunking, the post-quantum algorithm support, the responder validator, the fuzz targets, `libspdm`, `spdm-emu`, `spdm-dump` |
-| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and twenty-nine upstream changes, twenty-five of them merged, and nine issues |
+| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and thirty upstream changes, twenty-six of them merged, and nine issues |
 
 The wording that follows from it, and it is exact: **"I quantified it"** and
 **"I connected it up"**, never *"I implemented SPDM"* or *"I added post-quantum
@@ -309,8 +309,11 @@ work:
   reviewer's question on #4382 led to a second version that three Windows
   Debug jobs rejected, out of stack, and to a third, the first again, with a
   correction; spdm-emu #561 and spdm-dump #156 followed #4382 that day.
-- **Not done. Sixteen of the forty candidates were not sent as changes.**
-  Twenty-four went as changes, three of them first as questions: candidate 4 as issue
+  On 2026-12-01 `jyao1` merged #4382 as sent, the twenty-sixth, and
+  `steven-bellock` approved #561 and #156; on 2026-12-02 candidate 40
+  went to the conformance suite as SPDM-Responder-Validator #247.
+- **Not done. Seventeen of the forty-two candidates were not sent as changes.**
+  Twenty-five went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -318,12 +321,15 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the sixteen, six are recorded only: candidate 31, found on 2026-11-17
+  the seventeen, seven are recorded only: candidate 31, found on 2026-11-17
   while measuring the libspdm update #553's maintainer asked for; 35 and
   37, found on 2026-11-26 while measuring 32 and running 34, 37 added to
   #552 on 2026-11-27; 38 and 39, found on 2026-11-30 while measuring 34's
-  change, both in builds that record the transcript; and 40, found that
-  day while listing the value's copies for 34's follow-ups. 36, found with
+  change, both in builds that record the transcript; and 41 and 42, found
+  on 2026-12-02 in 40's runs. 40, found on 2026-11-30 while listing the
+  value's copies for 34's follow-ups, went to the conformance suite as
+  #247 on 2026-12-02, once a run had shown two of its cases reporting a
+  signature FAIL that passes when the chain fits. 36, found with
   35 and 37 and measured to four defects in two repositories, went as
   changes on 2026-11-27: spdm-emu #560 and libspdm #4376 and #4377, the two
   to libspdm each after an issue. 34, found on 2026-11-21 while checking
