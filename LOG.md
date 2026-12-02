@@ -10204,3 +10204,146 @@ decode all 3,178 records.
 - No Windows compiler is set up here: tier 1's Windows jobs are this lab's
   only measurement of that platform, and the reply should have said so.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-12-03 · Day 43 · the same count, a different failure
+
+From 00:07 here, 16:07 UTC on 12-02, when the author asked what had merged
+and for the candidate best sent now. #4382 had merged on 12-01, as sent, the
+twenty-sixth, and #561 and #156 had been approved. Candidate 40 was
+measured in fourteen conformance runs and went to the suite as #247 at
+00:56 here. Its checks waited eight minutes on an incident at GitHub, and
+by 01:18 all six had passed; they build the suite and run no Responder.
+Three findings are worth the five parts.
+
+---
+
+### 1. ★★ The same count, a different failure
+
+**Phenomenon.** With the AliasCert chain in slot 0, cases 6.12 and 6.13 had
+one FAIL each before the change, "response signature", and one FAIL each
+after it, in the same words. By their verdict counts only the PASS had
+moved, from 7 to 55.
+
+**Hypotheses.** 1. One failure, reached later because more checks ran
+before it. 2. Two failures: the one before is the change's, and the one
+after another's, which the first had hidden. 3. Noise between runs.
+
+**Which first, and why.** 3 first, because it decides whether 7 against 55
+means anything, and it was already measured: two runs of the Responder's
+defaults on each side gave the same `test.log`, RequesterContext values
+masked. Then 1 against 2 from the log itself, which names the slot before
+each slot's checks: before, the FAIL is slot 0's first check and the case
+stops; after, slot 0 passes and the FAIL is at slot 4, where the run
+without `ALIAS_CERT` fails too.
+
+**Root cause.** 2. Case 6's setup fetches each slot's chain into the
+suite's buffer and does not read the status. A case that does not fetch it
+again hands that buffer to libspdm as the peer's chain, without reading
+that result either, and checks the signature against it. Slot 0's chain
+had not fit, so a correct signature failed, and the case's stop at its
+first FAIL kept slot 4's own failure out of sight.
+
+**Lesson.** ★★ **Compare failures by where they are, not by how many.** A
+count that stays the same across a change can be one failure fixed and
+another uncovered, and a test that stops at its first FAIL shows only one
+of them. And a FAIL from a conformance suite says something about the
+device only once the suite's own steps are known to have worked; here one
+had not, which is candidate 41.
+
+### 2. ★ A candidate held on one question
+
+**Phenomenon.** Candidate 40 had stood since 11-30 as "read, not run", on
+one question: whether the suite negotiates SLH-DSA at all.
+
+**Hypotheses.** 1. It offers classical algorithms only, so the value's
+SLH-DSA tier is compiled and never reached by a chain that long. 2. It
+offers SLH-DSA, and a long chain fails somewhere else first, in its message
+buffer, 0x28000 too. 3. The chain buffer is the first thing to fail.
+
+**Which first, and why.** 1, by reading what each group's setup asks for,
+which took seconds: groups 4 to 16 offer all three ML-DSA and all twelve
+SLH-DSA sets. Then which value each build sees, by a probe compiled with
+the suite's own flags rather than by following two headers' `#ifndef`
+chains: since the suite took libspdm with #4382 its value depends on the
+build, 0x28000 without transcript data and 0x40000 with it. Only then the
+fourteen runs, with the controls chosen before any was read: the CI's own
+configuration twice on each side, a chain that fits, and ML-DSA-87.
+
+**Root cause.** 3, measured. 2 is there as well, for 5.7 and 5.9 only,
+before and after the change: candidate 42.
+
+**Lesson.** The question that can make a run pointless goes first, answered
+by the cheapest instrument that answers it; and the controls that could
+void a run are named before its result is read, so the result cannot pick
+them.
+
+### 3. A check that failed for its own reason
+
+**Phenomenon.** A one-line check that the build script carried no carriage
+return, `tr -d "\r" < f | cmp - f` given to `wsl -- bash -c` from
+PowerShell, printed `differ: byte 6, line 1`.
+
+**Hypotheses.** 1. The file has CRLF line ends, as the Write tool's files
+had on 09-01. 2. The check is broken.
+
+**Which first, and why.** Where it failed, first: byte 6 of
+`#!/usr/bin/env` is an `r`, not a line end, so 2 was the likelier. Then the
+count with Git Bash, `tr -cd '\r' | wc -c`: no carriage return in any of
+the scripts.
+
+**Root cause.** 2. Through PowerShell and `wsl.exe`, `"\r"` reached `tr` as
+`r`: the check deleted every letter r and compared. It is the fourth time
+this shape has bitten here, and the rule against an inline `bash -c` with a
+quote or a backslash was known; this check looked too small for it.
+
+**Lesson.** A failed check is first a question about the check, and its
+coordinates often answer it: byte 6 is not a line end. And a rule with an
+exception for small commands is broken at the exception: a check of a check
+goes through a script file like everything else.
+
+### The rest, briefly
+
+- **The stack, stated with its scope.** Day 42's lesson, applied: frames
+  per compiler, the peak on Linux, MSVC named as not measured, and the fact
+  that spdm-emu's Windows jobs run the sample. What Windows does is left to
+  its jobs.
+- **A link that would have pointed into the wrong repository.** A draft of
+  #247's description wrote `#4382` bare; in the suite's repository GitHub
+  would have linked the suite's own #4382. Written `DMTF/libspdm#4382`, and
+  the description checked for bare references before it went.
+- **A sentence that would have said too much.** "Each case offers every
+  ML-DSA and SLH-DSA set" became "test groups 4 to 16" once counted: 1 and 2
+  negotiate no algorithm.
+- **An empty result read with a control, and what the control proved.**
+  The first read-back found no check on #247's head; #245's head, queried
+  the same way, returned two check suites, and GitHub's status page had
+  reported an incident with webhooks and Actions since 16:26 UTC, Actions
+  in a major outage since 16:50. The checks came at 17:04 and had all
+  passed by 17:18, while the list of Actions runs still showed none for
+  #247; it showed the run by 18:59. #245's run, nine days old, had shown
+  that the query works, not that the list was current.
+- **#4382 merged byte for byte.** Its merged commit is `169fc97` in tree,
+  parent, author and message; only the committer differs.
+- **A list in the upstream records that had stopped.** The intro's note of
+  which rows changed when stopped at 11-27, and 11-30's two records were
+  missing from it; both added, from their commits' diffs.
+- **libspdm 4.0.0 is being prepared upstream**, #4390, open; this
+  project's pins name 4.0.0-rc.
+
+### Decisions
+
+- Candidate 40 sent now: the last copy of a value three repositories had
+  accepted, measured to be a defect rather than a tidy-up.
+- Candidate 41 recorded, not sent: a small change, held until #247 is
+  answered.
+- Candidate 42 recorded, not read.
+- Nothing re-triggered on #247 from this side: the outage was GitHub's.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- 41's change and 42's reading: one change at a time to the suite.
+- MSVC: no Windows compiler is set up here.
+- Re-pinning to libspdm 4.0.0: not tagged yet, and a decision of its own,
+  with an ADR.
+- The C drills stay at 0 of 8: they are the author's.
