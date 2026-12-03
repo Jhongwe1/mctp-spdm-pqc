@@ -82,7 +82,7 @@ read the index, not the caveats.
 | | |
 |---|---|
 | **upstream's, entirely** | the SPDM handshake, chunking, the post-quantum algorithm support, the responder validator, the fuzz targets, `libspdm`, `spdm-emu`, `spdm-dump` |
-| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and thirty upstream changes, twenty-six of them merged, and nine issues |
+| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and thirty-one upstream changes, twenty-nine of them merged, and ten issues |
 
 The wording that follows from it, and it is exact: **"I quantified it"** and
 **"I connected it up"**, never *"I implemented SPDM"* or *"I added post-quantum
@@ -234,9 +234,9 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Twenty-one changes merged, and a maintainer's comment on what a change
-  said on only two of them, #550 and libspdm #4313; on two others, #537 and
-  #553, about where they sat.**
+- **Limit. Twenty-nine changes merged, and a maintainer's comment on what a change
+  said on only four of them, #550, #559 and libspdm #4313 and #4377; on two
+  others, #537 and #553, about where they sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
   2026-09-28 and 2026-10-13, each as sent, and without a comment from a
   maintainer — at most a label and an approval — so the record shows what was
@@ -311,9 +311,12 @@ work:
   correction; spdm-emu #561 and spdm-dump #156 followed #4382 that day.
   On 2026-12-01 `jyao1` merged #4382 as sent, the twenty-sixth, and
   `steven-bellock` approved #561 and #156; on 2026-12-02 candidate 40
-  went to the conformance suite as SPDM-Responder-Validator #247.
-- **Not done. Seventeen of the forty-two candidates were not sent as changes.**
-  Twenty-five went as changes, three of them first as questions: candidate 4 as issue
+  went to the conformance suite as SPDM-Responder-Validator #247. On
+  2026-12-03 `jyao1` merged #561, #156 and #247, the twenty-seventh to the
+  twenty-ninth, each as sent, and candidate 39 went as libspdm #4399, with
+  issue #4398.
+- **Not done. Eighteen of the forty-four candidates were not sent as changes.**
+  Twenty-six went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -321,12 +324,15 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the seventeen, seven are recorded only: candidate 31, found on 2026-11-17
+  the eighteen, eight are recorded only: candidate 31, found on 2026-11-17
   while measuring the libspdm update #553's maintainer asked for; 35 and
   37, found on 2026-11-26 while measuring 32 and running 34, 37 added to
-  #552 on 2026-11-27; 38 and 39, found on 2026-11-30 while measuring 34's
-  change, both in builds that record the transcript; and 41 and 42, found
-  on 2026-12-02 in 40's runs. 40, found on 2026-11-30 while listing the
+  #552 on 2026-11-27; 38, found on 2026-11-30 while measuring 34's change,
+  in a build that records the transcript; 41 and 42, found on 2026-12-02 in
+  40's runs; and 43 and 44, found on 2026-12-03 while measuring 39. 39,
+  found with 38, went as libspdm #4399 on 2026-12-03, with issue #4398,
+  once it had been read to one function and measured in unit tests, under
+  the sanitizers and end to end. 40, found on 2026-11-30 while listing the
   value's copies for 34's follow-ups, went to the conformance suite as
   #247 on 2026-12-02, once a run had shown two of its cases reporting a
   signature FAIL that passes when the chain fits. 36, found with
