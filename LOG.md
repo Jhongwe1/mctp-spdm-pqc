@@ -10347,3 +10347,163 @@ goes through a script file like everything else.
 - Re-pinning to libspdm 4.0.0: not tagged yet, and a decision of its own,
   with an ADR.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-12-03 · Day 44 · the summaries agreed
+
+From 05:13 here, 21:13 UTC on 12-02, when the author asked for candidate 39
+to be dug to its root and sent, and for whatever else turned up on the way
+to be recorded. 39 was read to one function, measured, and went to libspdm
+as #4398 and #4399 at 12:15 and 12:27 here; its 57 checks had passed by
+12:50, and none of them runs its two new cases where the defect is. At
+10:53 libspdm 4.0.0 had been released, and at 10:03–10:04 #247, #561 and
+#156 had been merged; both were read only while these records were written.
+Four findings are worth the five parts.
+
+---
+
+### 1. ★★ The summaries agreed, and the verifications had failed
+
+**Phenomenon.** With only the Requester's half of 39's change, a Release run
+of spdm-emu with ML-DSA-87 ended with both programs at exit 0, 2,632
+messages, and the code sequence of the full change, `c69810f31ea0`.
+
+**Hypotheses.** 1. The Responder's half is not needed: the default flow never
+reaches its branch. 2. The branch is reached and fails, somewhere the
+summaries do not look. 3. It fails, and the flow retries and succeeds.
+
+**Which first, and why.** 1, because it decides whether the change needs its
+second half at all, and a Debug build answers it, since there the defect is
+an assert and not a return value: the batch ran its Debug pairs first, and
+the half change's Debug Responder stopped at `libspdm_crypt_cert.c` 272, so
+the branch is reached. Then 2 against 3, from the Requester's log, which had
+four lines `libspdm_get_endpoint_info - 8001000a`, `ERROR_PEER`, and from the
+capture: the one rejection in the clear is a `CHUNK_SEND_ACK` whose 12 bytes
+end in `14 7f 09 00`, `ERROR(InvalidResponseCode)`, where the full change's
+16 bytes end in an `ENCAPSULATED_RESPONSE_ACK`.
+
+**Root cause.** 2. The Responder's answer to a chunked request travels inside
+the last `CHUNK_SEND_ACK`, so a sequence of message codes sees `0x05` either
+way, and the other three rejections were inside the session. spdm-emu prints
+a failed encapsulated request and goes on, candidate 43, so the exit status
+stays 0.
+
+**Lesson.** ★★ An exit status, a message count and a code sequence are
+summaries, and each answers a narrower question than "did every
+verification pass". Red line 2 named three; this is a fourth. The question
+is answered by content: decode the message the summary flattens, read the
+error lines, or make the build loud, as Debug did. And a unit case aimed at
+one half, case 11 here, catches what an end-to-end summary cannot.
+
+### 2. ★ A green that could not have been red
+
+**Phenomenon.** #4399's 57 checks passed, and tier 1 has a job built with
+transcript data, `config-record-transcript`.
+
+**Hypotheses.** 1. That job ran the two new cases with transcript data and
+they passed: the checks confirm the fix. 2. It ran them and they were
+skipped. 3. It did not build them.
+
+**Which first, and why.** The logs rather than the summary: for each of the
+45 jobs, what the two cases printed, with the same file's old case 1 as the
+control that the reading works. The same question had been asked earlier of
+a sentence drafted for the pull request, that no sanitizer job reaches this
+path: tier 2's `configs` job builds `config-record-transcript-openssl` under
+clang's sanitizers every night, read from the workflow before the sentence
+went anywhere.
+
+**Root cause.** 2. The job builds with Mbed TLS, for which libspdm's CMake
+turns every post-quantum algorithm off, so the cases skip; the 18 jobs that
+ran them have no transcript data, where they pass without the change too.
+
+**Lesson.** A check proves only what it could have failed on. Before a green
+is cited, what each job ran is read from its log, and the question is
+whether it would have been red without the change. A claim about someone
+else's CI is read from their workflow, not inferred from its job names.
+
+### 3. A job that never started
+
+**Phenomenon.** The unit-test matrix, started with `setsid nohup … &` inside a
+`wsl` call, had after 16 minutes written a 0-byte log and no output
+directory, while the task waiting for it was still waiting.
+
+**Hypotheses.** 1. It runs, and its output is buffered. 2. It died at once,
+when the `wsl` call returned. 3. It never started: a wrong path.
+
+**Which first, and why.** The first observable, which should have been read
+in the first minute: the script prints its start line before anything else,
+and there was none.
+
+**Root cause.** 2. A process detached inside a `wsl` invocation does not
+outlive the invocation's return here; the waiter was waiting on a file
+nothing would write. Run instead in the foreground of a background task, the
+matrix printed its start line within seconds.
+
+**Lesson.** "Started" means a fork succeeded, not that the work runs. The
+first thing a job prints is read within a minute, before anyone waits on its
+last.
+
+### 4. A sentence four records walked past
+
+**Phenomenon.** Writing today's counts, the README's first screen named #559,
+#560, #4376 and #4377 as merged and, a paragraph later, as in review, and it
+described none of #4382, #561, #156 and #247.
+
+**Hypotheses.** 1. The paragraph holds one state in two places, and only one
+was updated. 2. Each record edited the items that moved and the counts,
+which can be checked, and did not re-read the prose around them.
+
+**Which first, and why.** `git log -L` over the paragraph: the merged list and
+its number changed with every record since 11-30; the "In review" sentence
+last changed on 11-27.
+
+**Root cause.** Both: one state written twice, and four records since 11-30
+that each changed only what had moved, by exact-match edits. Nothing checks
+that a change is not in both lists.
+
+**Lesson.** A list of states is rewritten whole when any item changes state,
+and read once in full afterwards.
+
+### The rest, briefly
+
+- **A gate that counted lines.** The private-material gate counted matching
+  lines, and RUNBOOK's status cells are single lines of tens of kilobytes,
+  so any edit re-adds a whole cell and the gate fired on what the cell
+  already held. It now counts occurrences term by term, takes as private
+  only the notes' tokens that no tracked file contains, and was shown to
+  fail on a planted token.
+- **Short shas, again.** The first read-back of the three merges reported
+  every field of all three as different: the sent commits had been looked
+  up by 7-character shas in an API that takes full ones, and three 404s were
+  compared as data. Everything different, in the same way, was the tell.
+  Taken from the API, all three match.
+- **A prediction that did not happen.** Pushing a commit that says
+  `Fix #4398.` to the fork added nothing to #4398's timeline; only the pull
+  request's cross-reference did. Said so at the time.
+- **A suspicion dismissed by history.** e7c879b freed a provisioned PQC key
+  only for slot 0xFF, where this function's slot is 0xF; `git log -S` showed
+  that e7109d15, #3701, had made it 0xF in July.
+- **An observation fixed upstream before it was recorded.** `cc8df8b`, for
+  `steven-bellock`'s own #4394, removed `test_spdm_sample.c`'s 0x2000
+  definition, seen here on 12-01 and never written into the records.
+- **#247's stack on Windows**, left on 12-02 to spdm-emu's Windows jobs:
+  they ran the sample with it on `0fbe55a`, in Release, and passed. Debug
+  with MSVC is run by no one.
+- **One failed job on spdm-emu's `main`**, in `actions/checkout`, fetching a
+  third-party submodule before anything was compiled.
+
+### Decisions
+
+- 39 sent as an issue and a pull request, its unit cases in the same commit,
+  at once rather than after 4.0.0: the author's choices. Not rebased onto
+  4.0.0: everything was measured on `cc8df8b`, and the checks run on the
+  merge.
+- 43 recorded, to be raised once #4399 is merged; 44 recorded, not read.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- 41: no longer held, now that #247 is merged; not prepared today.
+- Re-pinning to libspdm 4.0.0: released today, and a decision of its own,
+  with an ADR.
+- MSVC Debug: no Windows compiler here, and no upstream job runs it.
+- The C drills stay at 0 of 8: they are the author's.
