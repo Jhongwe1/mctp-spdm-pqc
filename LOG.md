@@ -10507,3 +10507,183 @@ and read once in full afterwards.
   with an ADR.
 - MSVC Debug: no Windows compiler here, and no upstream job runs it.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-12-05 · Day 45 · a pass on a rejected chain
+
+From 06:41 here, 22:41 UTC on 12-04, when the author asked whether #4399 had
+merged, for the candidate best sent now to be dug to its root and sent, and
+for whatever turned up on the way to be recorded. #4399 had merged at 05:57
+here on 12-04, and libspdm's nightly had then run its two new cases where
+the defect was, and passed. 41 was read and measured between 06:50 and
+07:20; after the author's answers it went to the conformance suite at 11:58
+as #250, and 45, found while naming 41's cases, followed at 12:06 as #251.
+Four findings are worth the five parts.
+
+---
+
+### 1. ★★ A PASS on a chain the library had rejected
+
+**Phenomenon.** With slot 1's chain made not to verify, the suite's 6.12
+recorded 24 PASS for slot 1, the signature among them, while 6.11, the same
+slot and the same chain, recorded NOT_TESTED, "get_certificate failure".
+
+**Hypotheses.** 1. The fault did not reach 6.12: it saw an unchanged chain.
+2. 6.12 checked the signature against a chain it got elsewhere, the setup's,
+whose fetch had failed unnoticed. 3. 6.12 does not use the chain for the
+signature at all.
+
+**Which first, and why.** 1, because if the mutation had not landed nothing
+else could be read from the run. The capture, rather than the Responder's
+own log line, showed every whole slot 1 chain differing from the sample file
+in its last byte, and a DER walk put that byte inside the leaf's signature.
+Then 2 against 3, by reading where each case gets its chain: 6.12's mask has
+no `GET_CERTIFICATE`, so it hands `libspdm_set_data()` the chain the setup
+fetched at line 257, whose status nothing reads, and verifies the signature
+with the key that call takes from the leaf.
+
+**Root cause.** 2, made possible by the order inside libspdm:
+`libspdm_get_certificate()` copies each portion into the caller's buffer and
+sets the size (451–472) before it verifies the chain (475–489). A chain that
+arrives whole and fails verification is in the buffer anyway; its leaf's key
+is the Responder's, so the signature verifies and the case records PASS. On
+12-02 the same discarded status had produced FAILs, when the chain did not
+fit and the buffer held part of one.
+
+**Lesson.** ★★ A discarded status does not give one wrong answer. It gives
+whatever the leftover output produces: PASS when the bytes happen to be
+usable, FAIL when they are not. 12-02 had seen only the FAIL half and called
+that the defect. Method: for an ignored status, read the callee for when it
+writes each output relative to each of its checks, list what the outputs
+hold on every failure path, and build one fault per path, placed after any
+check the other side makes first; here that was the Responder's own check of
+its chains, row 3 of the README's Table 1.
+
+### 2. ★ The consistent fix that dropped 532 passes
+
+**Phenomenon.** The setups of six other groups return false when this fetch
+fails. The same three lines in case 6's setup removed the 138 false passes
+and looked like the obviously reviewable change.
+
+**Hypotheses.** 1. Consistency wins: one shape across the setups is worth a
+coarser result. 2. It over-corrects: the defect is per slot, and the group
+is written per slot. 3. Neither: a chain the suite cannot verify should be a
+FAIL of the Responder.
+
+**Which first, and why.** Neither by argument. Each shape had a convention
+behind it, the other setups for the first, the cases that fetch their own
+chain for the second, and two conventions cannot settle which is right.
+Both were cheap to measure, one incremental build and four runs of two and a
+half minutes, so both were run and compared section by section. 3 was set
+aside unrun: it changes what the suite claims, and that is the maintainers'
+to decide.
+
+**Root cause.** The convention the first shape copies is per group, and the
+defect is per slot. With it, all thirteen cases of group 6 report only that
+a setup failed, and the 532 passes slots 0 and 4 and cases 6.4 and 6.6 earn
+go with the 138. The second removes the 138 and changes 14 of the 126
+sections of `test.log`: slot 1's in those six cases, and the totals.
+
+**Lesson.** ★ "Consistent with the code around it" has more than one
+neighbourhood. When two conventions point different ways, measure both
+shapes and send the one whose change in verdicts equals the defect, no more
+and no less, with the other offered in a sentence. A three-line diff is easy
+to review; a change in verdicts that matches the defect is what makes it
+right.
+
+### 3. A comparison that compared nothing
+
+**Phenomenon.** The suite's own gcc builds, before and after, printed
+"programs that changed:" with nothing under it, though the source had
+changed.
+
+**Hypotheses.** 1. The change compiled to the same code. 2. The swapped
+file was not rebuilt. 3. The comparison looked at nothing.
+
+**Which first, and why.** 3, the cheapest, and the one that would leave the
+other two unanswerable: `bin/` did not exist. The suite built on its own
+produces libraries only, so both lists of checksums were empty, and two
+empty lists agree. Then 2: the log showed one object rebuilt, the changed
+file's, and the library written again.
+
+**Root cause.** A loop over an empty glob.
+
+**Lesson.** The class of 11-21's empty filter result: a comparison has to
+print how many things it compared, and fail at zero. The comparison written
+for the spdm-emu builds reported its count every time and so could not have
+done this; the one written in a hurry for the suite's own tree did not.
+
+### 4. Headings the pattern never saw
+
+**Phenomenon.** Renumbering group 6's doc found 80 lines to change where 88
+were expected; the eight headings were missing.
+
+**Hypotheses.** 1. The headings are written differently. 2. The lines end in
+something the pattern does not allow. 3. The expected count is wrong.
+
+**Which first, and why.** 2, because counting carriage returns costs a
+second and this repository has been bitten by them before: 831 lines, 831
+CRs. The suite's docs are CRLF in the repository itself, with no
+`.gitattributes`.
+
+**Root cause.** `$` after the digits, with a `\r` before the end of the line.
+The assertion lines had matched only because their pattern's `.*` swallowed
+the `\r`.
+
+**Lesson.** The asserted count is what stopped it: the script refused to
+write a file with eight of its 88 changes missing. For an edit in someone
+else's repository, measure its line endings first, keep them, and assert
+that the count of CRs is unchanged after the edit; and show the edit is only
+what it claims by transforming it back to the original, byte for byte.
+
+### The rest, briefly
+
+- **#4399 merged, and the nightly answered.** `steven-bellock` merged it at
+  21:57 UTC on 12-03, its bytes as sent. The issue its nightly run opened,
+  #4411, was read through the job logs rather than its title: 380 of 382
+  jobs passed, `config-record-transcript-openssl` printed `[ OK ]` for both
+  new cases, and the failures were HTTP 502 in a reporting step and a macOS
+  job that never got a runner.
+- **A count five records walked past.** `docs/limitations.md` said "One of
+  the twenty-two" since 11-26, when twenty-two candidates had gone as
+  changes; five record commits since then moved that total to twenty-six
+  and left the sentence. A search for the phrases that track a running total
+  found it, and nothing else stale.
+- **A number given before the records were searched.** 46 was announced in
+  the session as "5.5 is not implemented"; the validator report had
+  recorded that on 09-20. It is cited, not numbered, and 46 and 47 are the
+  two that are new.
+- **An anchor found twice, and refused.** The lab patch's anchor, a line
+  indented 20 spaces, is a substring of a line indented 24; the patcher
+  counted two and wrote nothing.
+- **The heredoc's backslashes, again**, in a regular expression for the
+  numbering sweep: the Edit tool, with the backslash built from `chr(92)`.
+- **A keystroke that did not take.** Of the author's two signing commands
+  only the first changed anything; `v45_signed.sh` said NOT READY with three
+  reasons, all the sign-off's, and the reflog showed no amend. 41 went
+  alone, and 45 after he signed again.
+- **One more result in every search.** Before the second push each search
+  had one more result than before; each was #250, and was listed rather than
+  assumed.
+- **A line range from memory.** The sample library's check of a chain was
+  cited as 1006–1015 in the session and in the study notes; read again, it
+  is 1006–1017.
+
+### Decisions
+
+- 41 sent in the shape the measurements chose, the other offered in its
+  description: the author left the choice to the measurements.
+- 45 sent the same day, as a pull request of its own: the author's choice.
+- Re-pinning to libspdm 4.0.0 in a session of its own, with an ADR: the
+  author left the choice, and a change to the repository's shape is not
+  made at the end of a long day.
+- This repository not pushed: the author's word.
+
+### Not done, and the reason for each
+
+- 47: to be raised once #250 is answered, since the answer decides which
+  way those setups go.
+- 43: needs a trigger that is not a defect of libspdm.
+- 46: libspdm's to judge; recorded.
+- The one-pager's upstream line is as of 2026-09-29, by design; offered
+  for updating before it is printed.
+- The C drills stay at 0 of 8: they are the author's.
