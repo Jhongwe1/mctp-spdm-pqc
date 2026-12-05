@@ -234,7 +234,7 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Twenty-nine changes merged, and a maintainer's comment on what a change
+- **Limit. Thirty changes merged, and a maintainer's comment on what a change
   said on only four of them, #550, #559 and libspdm #4313 and #4377; on two
   others, #537 and #553, about where they sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
@@ -314,9 +314,12 @@ work:
   went to the conformance suite as SPDM-Responder-Validator #247. On
   2026-12-03 `jyao1` merged #561, #156 and #247, the twenty-seventh to the
   twenty-ninth, each as sent, and candidate 39 went as libspdm #4399, with
-  issue #4398.
-- **Not done. Eighteen of the forty-four candidates were not sent as changes.**
-  Twenty-six went as changes, three of them first as questions: candidate 4 as issue
+  issue #4398, which `steven-bellock` merged that evening, the thirtieth,
+  as sent. On 2026-12-05 candidate 41 went to the conformance suite as
+  SPDM-Responder-Validator #250, and candidate 45, found while naming 41's
+  cases, as #251.
+- **Not done. Nineteen of the forty-seven candidates were not sent as changes.**
+  Twenty-eight went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
   sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
   else had reported it on 2026-10-02 in an issue closed with the defect still
@@ -324,15 +327,21 @@ work:
   candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
   called a bug and asked to have filed and fixed, sent to libspdm as issue
   #4299 and #4300 on 2026-11-07. Of
-  the eighteen, eight are recorded only: candidate 31, found on 2026-11-17
+  the nineteen, nine are recorded only: candidate 31, found on 2026-11-17
   while measuring the libspdm update #553's maintainer asked for; 35 and
   37, found on 2026-11-26 while measuring 32 and running 34, 37 added to
   #552 on 2026-11-27; 38, found on 2026-11-30 while measuring 34's change,
-  in a build that records the transcript; 41 and 42, found on 2026-12-02 in
-  40's runs; and 43 and 44, found on 2026-12-03 while measuring 39. 39,
+  in a build that records the transcript; 42, found on 2026-12-02 in
+  40's runs; 43 and 44, found on 2026-12-03 while measuring 39; and 46 and
+  47, found on 2026-12-05 while reading and measuring 41. 41, found on
+  2026-12-02 in 40's runs, went to the conformance suite as #250 on
+  2026-12-05, once a Responder changed in the lab so that slot 1's chain
+  does not verify had shown six of case 6's variants recording PASS checked
+  against that chain; 45, found that day while naming 41's cases, went as
+  #251. 39,
   found with 38, went as libspdm #4399 on 2026-12-03, with issue #4398,
   once it had been read to one function and measured in unit tests, under
-  the sanitizers and end to end. 40, found on 2026-11-30 while listing the
+  the sanitizers and end to end, and merged that evening. 40, found on 2026-11-30 while listing the
   value's copies for 34's follow-ups, went to the conformance suite as
   #247 on 2026-12-02, once a run had shown two of its cases reporting a
   signature FAIL that passes when the chain fits. 36, found with
@@ -367,7 +376,7 @@ work:
   maintainer's request, and #553 was rebased onto it on 2026-11-17 and merged
   on 2026-11-19. Candidate 16's cause was found on 2026-11-02, and
   its change prepared, measured and sent the same day, as libspdm #4268, the
-  first to libspdm, which merged it on 2026-11-03. One of the twenty-two, candidate 21, had been asked about upstream
+  first to libspdm, which merged it on 2026-11-03. One of the twenty-eight, candidate 21, had been asked about upstream
   in 2025, in #458, an issue closed when its other half was fixed; it and
   candidate 15 were sent as #545 and #546 on 2026-10-17, and candidate 2 as
   #548 on 2026-10-19. Each of the rest is
