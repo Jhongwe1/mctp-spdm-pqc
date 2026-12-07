@@ -1,0 +1,1900 @@
+spdm_dump version 0.1
+PcapFile: Magic - 'a1b2c3d4', version2.4, DataLink - 291 (MCTP), MaxPacketSize - 65536
+1 (1796666387) MCTP(5) REQ->RSP SPDM(10, 0x84) SPDM_GET_VERSION () 
+  SPDM Message:
+    0000: 10 84 00 00
+2 (1796666387) MCTP(5) RSP->REQ SPDM(10, 0x04) SPDM_VERSION (1.4.0.0) 
+  SPDM Message:
+    0000: 10 04 00 00 00 01 00 14
+3 (1796666387) MCTP(5) REQ->RSP SPDM(14, 0xe1) SPDM_GET_CAPABILITIES (Flags=0x8882f7c6, CTExponent=0x00, ExtFlags=0x0000, DataTransSize=0x00001200, MaxSpdmMsgSize=0x00028000) 
+  SPDM Message:
+    0000: 14 e1 00 00 00 00 00 00 c6 f7 82 88 00 12 00 00 00 80 02 00
+4 (1796666387) MCTP(5) RSP->REQ SPDM(14, 0x61) SPDM_CAPABILITIES (Flags=0xb99afbf7, CTExponent=0x00, ExtFlags=0x0000, DataTransSize=0x00001200, MaxSpdmMsgSize=0x00028000) 
+  SPDM Message:
+    0000: 14 61 00 00 00 00 00 00 f7 fb 9a b9 00 12 00 00 00 80 02 00
+5 (1796666387) MCTP(5) REQ->RSP SPDM(14, 0xe3) SPDM_NEGOTIATE_ALGORITHMS (MeasSpec=0x01(DMTF), OtherParam=0x02(OPAQUE_FMT_1), Hash=0x00000002(SHA_384), Asym=0x00000080(ECDSA_P384), PqcAsym=0x00000000(), MelSpec=0x01(DMTF), DHE=0x0010(SECP_384_R1), AEAD=0x0002(AES_256_GCM), ReqAsym=0x0080(ECDSA_P384), KeySchedule=0x0001(HMAC_HASH)) 
+  SPDM Message:
+    0000: 14 e3 04 00 30 00 01 02 80 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01
+    0020: 02 20 10 00 03 20 02 00 04 20 80 00 05 20 01 00
+6 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x63) SPDM_ALGORITHMS (MeasSpec=0x01(DMTF), OtherParam=0x02(OPAQUE_FMT_1), Hash=0x00000002(SHA_384), MeasHash=0x00000004(SHA_384), Asym=0x00000080(ECDSA_P384), PqcAsym=0x00(<Unknown>), MelSpec=0x01(DMTF), DHE=0x0010(SECP_384_R1), AEAD=0x0002(AES_256_GCM), ReqAsym=0x0080(ECDSA_P384), KeySchedule=0x0001(HMAC_HASH)) 
+  SPDM Message:
+    0000: 14 63 04 00 34 00 01 02 04 00 00 00 80 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01
+    0020: 00 00 00 00 02 20 10 00 03 20 02 00 04 20 80 00 05 20 01 00
+7 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x81) SPDM_GET_DIGESTS () 
+  SPDM Message:
+    0000: 14 81 00 00
+8 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x01) SPDM_DIGESTS (SupportedSlotMask=0x03, ProvisionedSlotMask=0x03) 
+  SPDM Message:
+    0000: 14 01 03 03 4c 3c 2c 4f c0 48 fc 50 7e 1c ff fb d0 32 92 78 74 c4 0b 6e 4f a3 82 1f db 9d b4 cc
+    0020: d0 ad 19 0e 10 03 4c 7f 95 d3 5e 12 58 d9 5c c3 14 08 8a 05 c2 4a 5b aa 9a 04 88 60 a3 9f f8 78
+    0040: ad d6 52 ad d5 9c 52 48 29 b4 bb d1 94 de a4 a7 96 e7 07 95 25 53 c1 7a f6 20 93 6c f8 69 15 5c
+    0060: e2 dd 16 d6
+9 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x82) SPDM_GET_CERTIFICATE (SlotID=0x00, LargeCert=0x80, Attr=0x00(), Offset=0x00000000, Length=0x00027ff0) 
+  SPDM Message:
+    0000: 14 82 80 00 00 00 00 00 00 00 00 00 f0 7f 02 00
+10 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x02) SPDM_CERTIFICATE (SlotID=0x00, LargeCert=0x80, Attr=0x00(NONE), PortLen=0x00000677, RemLen=0x00000000) 
+  SPDM Message:
+    0000: 14 02 80 00 00 00 00 00 77 06 00 00 00 00 00 00 77 06 00 00 ed 79 ce 9a 32 e4 ac 43 ae 6a d4 0d
+    0020: 50 6f 21 41 98 10 e5 4f 58 d8 c1 b7 08 ae e9 3f 9c 93 35 d6 31 0c f0 90 3d b8 9f f6 8f 9b 60 c4
+    0040: 42 cd f9 ce 30 82 01 d4 30 82 01 5a a0 03 02 01 02 02 14 4e 2c c9 29 56 cc 9f 61 ab b6 e0 9b 51
+    0060: db e6 6f 91 83 7a e9 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 21 31 1f 30 1d 06 03 55 04 03 0c 16
+    0080: 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 1e 17 0d 32 36 30 36 32 33
+    00a0: 30 32 35 38 33 39 5a 17 0d 33 36 30 36 32 30 30 32 35 38 33 39 5a 30 21 31 1f 30 1d 06 03 55 04
+    00c0: 03 0c 16 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 76 30 10 06 07 2a
+    00e0: 86 48 ce 3d 02 01 06 05 2b 81 04 00 22 03 62 00 04 08 14 c6 90 33 b3 ec f1 e3 c9 1c b1 07 fb e5
+    0100: 8f a2 86 23 c1 09 a9 d2 f6 05 a0 83 87 a4 3d f0 c0 fe ba 62 7a 05 14 7f e4 d6 5c 71 f1 c5 f2 31
+    0120: dd f4 f5 90 a9 84 5b 35 ce 4f e0 3f e9 be e6 bf 3e 7b b3 6f 6a c9 22 0f 74 ac ae c3 74 e3 ff 6c
+    0140: 1d 86 51 da f7 1a 71 4b 44 51 9b 99 36 02 55 a4 9f a3 53 30 51 30 1d 06 03 55 1d 0e 04 16 04 14
+    0160: 4d a0 a6 e8 be 96 0b 1b 82 6a 0d 19 69 22 eb 12 0e 8c 72 db 30 1f 06 03 55 1d 23 04 18 30 16 80
+    0180: 14 4d a0 a6 e8 be 96 0b 1b 82 6a 0d 19 69 22 eb 12 0e 8c 72 db 30 0f 06 03 55 1d 13 01 01 ff 04
+    01a0: 05 30 03 01 01 ff 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 68 00 30 65 02 31 00 a3 aa 37 07 8d 10
+    01c0: f9 42 64 22 6b 58 eb 8b 75 9a 97 29 e3 79 2f 63 20 67 37 f2 e3 d1 42 10 3d ff e8 c2 41 15 a0 b2
+    01e0: 23 09 09 fc 45 39 5a 60 22 49 02 30 4e 06 77 f4 5d b3 6a 86 b0 01 a5 f7 8d b1 1f 9f fb d2 7d 4d
+    0200: 27 2d 83 e5 60 ea e8 59 fe 5b b2 0e 43 71 38 4a ed 60 34 40 ac 7b d3 58 33 04 16 69 30 82 01 fc
+    0220: 30 82 01 82 a0 03 02 01 02 02 01 01 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 21 31 1f 30 1d 06 03
+    0240: 55 04 03 0c 16 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 1e 17 0d 32
+    0260: 36 30 36 32 33 30 32 35 38 33 39 5a 17 0d 33 36 30 36 32 30 30 32 35 38 33 39 5a 30 30 31 2e 30
+    0280: 2c 06 03 55 04 03 0c 25 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 69 6e 74 65
+    02a0: 72 6d 65 64 69 61 74 65 20 63 65 72 74 30 76 30 10 06 07 2a 86 48 ce 3d 02 01 06 05 2b 81 04 00
+    02c0: 22 03 62 00 04 41 48 eb 59 d9 00 94 60 16 14 65 06 df 8e 43 08 d5 aa 72 79 ed d3 79 0b fa 81 7c
+    02e0: 1b 13 3c e8 c7 e5 7c e0 d4 ea 14 29 a0 10 f4 03 8a 37 47 c6 bf 43 60 4c 1c f6 67 05 8e b4 9f c6
+    0300: c2 12 52 ac 0a 4f 25 38 1e f7 99 49 f6 6c 61 e8 ee 1a c5 4f dd 88 6d f1 b1 dc 59 ce 74 88 8d ed
+    0320: 6f fa da 72 3e a3 7f 30 7d 30 0c 06 03 55 1d 13 04 05 30 03 01 01 ff 30 0b 06 03 55 1d 0f 04 04
+    0340: 03 02 01 fe 30 1d 06 03 55 1d 0e 04 16 04 14 9f 29 c1 22 b9 85 2c d6 8a ad 63 1f 7f 20 95 b4 03
+    0360: 6e 5c 09 30 20 06 03 55 1d 25 01 01 ff 04 16 30 14 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06 01
+    0380: 05 05 07 03 02 30 1f 06 03 55 1d 23 04 18 30 16 80 14 4d a0 a6 e8 be 96 0b 1b 82 6a 0d 19 69 22
+    03a0: eb 12 0e 8c 72 db 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 68 00 30 65 02 30 17 63 16 8b 5a 2f 16
+    03c0: 19 44 72 60 6a 51 00 44 ad bd 8b 8f c7 7d ee ec 1a 48 3d 33 43 d7 10 57 51 cd 13 ca cb 5b 4f 39
+    03e0: 1a c8 02 cb dd 26 9f 5d 67 02 31 00 f3 f9 3b 80 f8 ae 86 fe b5 37 e4 04 e9 72 da bd 83 fb b0 32
+    0400: bb e3 76 71 3a 2e f6 85 be db 59 a1 92 d1 3c ff ca 7b ee df 5e 94 5c 7a 41 37 1a ca 30 82 02 67
+    0420: 30 82 01 ed a0 03 02 01 02 02 01 03 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 30 31 2e 30 2c 06 03
+    0440: 55 04 03 0c 25 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 69 6e 74 65 72 6d 65
+    0460: 64 69 61 74 65 20 63 65 72 74 30 1e 17 0d 32 36 30 36 32 33 30 32 35 38 33 39 5a 17 0d 33 36 30
+    0480: 36 32 30 30 32 35 38 33 39 5a 30 2d 31 2b 30 29 06 03 55 04 03 0c 22 44 4d 54 46 20 6c 69 62 73
+    04a0: 70 64 6d 20 45 43 50 33 38 34 20 72 65 73 70 6f 6e 64 65 72 20 63 65 72 74 30 76 30 10 06 07 2a
+    04c0: 86 48 ce 3d 02 01 06 05 2b 81 04 00 22 03 62 00 04 a7 fc 87 24 be 89 4b eb 29 13 d4 85 c9 68 bc
+    04e0: 46 5f 17 60 1f 5a f3 4e b8 94 dc cc 39 82 27 51 0f 68 83 9a e1 45 d1 9f ef 76 95 d3 00 cb 13 77
+    0500: 31 12 9c 33 d0 36 dc a2 61 9e af cb 19 36 1c c8 55 1f 53 b9 7f 33 60 8b 56 9d d6 2b 00 77 36 0c
+    0520: 72 c0 68 81 82 56 34 41 0e 12 26 ee a3 a4 e4 85 3d a3 81 dd 30 81 da 30 0c 06 03 55 1d 13 01 01
+    0540: ff 04 02 30 00 30 0b 06 03 55 1d 0f 04 04 03 02 05 e0 30 1d 06 03 55 1d 0e 04 16 04 14 ec aa 6a
+    0560: a1 85 9c a3 c2 4e bd 20 d8 96 cf 94 73 c5 80 51 9c 30 31 06 03 55 1d 11 04 2a 30 28 a0 26 06 0a
+    0580: 2b 06 01 04 01 83 1c 82 12 01 a0 18 0c 16 41 43 4d 45 3a 57 49 44 47 45 54 3a 31 32 33 34 35 36
+    05a0: 37 38 39 30 30 2a 06 03 55 1d 25 01 01 ff 04 20 30 1e 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06
+    05c0: 01 05 05 07 03 02 06 08 2b 06 01 05 05 07 03 09 30 1e 06 0a 2b 06 01 04 01 83 1c 82 12 06 04 10
+    05e0: 30 0e 30 0c 06 0a 2b 06 01 04 01 83 1c 82 12 02 30 1f 06 03 55 1d 23 04 18 30 16 80 14 9f 29 c1
+    0600: 22 b9 85 2c d6 8a ad 63 1f 7f 20 95 b4 03 6e 5c 09 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 68 00
+    0620: 30 65 02 31 00 99 f3 c4 66 ec db 65 42 85 d0 4b 4b a9 fe 88 cb f2 7a bd 4b ee dc a9 95 a6 7e 8b
+    0640: ce 36 c0 9f c0 03 06 d9 28 d9 e2 d6 30 8e 0b f9 87 03 94 ad e1 02 30 47 16 c3 38 22 fa b2 e1 68
+    0660: 0e 40 58 18 39 48 3c 92 35 10 bb ee 51 f7 aa 86 6a cd d2 60 33 66 be 30 3e ee 2b 55 1f d6 a8 94
+    0680: 09 35 44 9b fe 06 6d
+11 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x82) SPDM_GET_CERTIFICATE (SlotID=0x01, LargeCert=0x80, Attr=0x00(), Offset=0x00000000, Length=0x00027ff0) 
+  SPDM Message:
+    0000: 14 82 81 00 00 00 00 00 00 00 00 00 f0 7f 02 00
+12 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x02) SPDM_CERTIFICATE (SlotID=0x01, LargeCert=0x80, Attr=0x00(NONE), PortLen=0x0000067a, RemLen=0x00000000) 
+  SPDM Message:
+    0000: 14 02 81 00 00 00 00 00 7a 06 00 00 00 00 00 00 7a 06 00 00 e8 d6 68 ef aa 5e d0 75 9e ac 6d 09
+    0020: fd 42 ec b7 e9 c3 bc cc 18 26 38 28 86 89 32 c1 33 98 74 d4 dd 1a 22 27 40 c4 d9 f4 8b 9f 8d ec
+    0040: d0 43 ee 04 30 82 01 d5 30 82 01 5a a0 03 02 01 02 02 14 75 96 17 f6 a6 3b fd 2d 4a 91 cf d0 b8
+    0060: 6a 2d b4 15 7e a1 9d 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 21 31 1f 30 1d 06 03 55 04 03 0c 16
+    0080: 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 1e 17 0d 32 36 30 36 32 33
+    00a0: 30 32 35 39 30 37 5a 17 0d 33 36 30 36 32 30 30 32 35 39 30 37 5a 30 21 31 1f 30 1d 06 03 55 04
+    00c0: 03 0c 16 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 76 30 10 06 07 2a
+    00e0: 86 48 ce 3d 02 01 06 05 2b 81 04 00 22 03 62 00 04 1e 08 d2 b4 e3 0d 68 15 7a e9 da 1f 12 7a 9e
+    0100: 10 e0 48 59 ed 32 55 4d 03 38 8c 72 3d 90 77 90 f6 42 ef f3 5c b4 ae c5 d5 44 6e 51 96 f8 5b 0a
+    0120: 9d 7b fb fc 15 b0 5c 04 3c 9a b3 11 94 85 de e2 eb 0a e1 96 86 b1 d4 16 1f f1 c2 a1 37 f6 55 07
+    0140: 40 b0 10 54 f4 d7 5a ce 02 56 f1 7f 3c ac 85 a9 87 a3 53 30 51 30 1d 06 03 55 1d 0e 04 16 04 14
+    0160: 1c 28 76 16 99 48 3d 0f 0f 14 95 6f c7 41 43 47 e8 00 78 62 30 1f 06 03 55 1d 23 04 18 30 16 80
+    0180: 14 1c 28 76 16 99 48 3d 0f 0f 14 95 6f c7 41 43 47 e8 00 78 62 30 0f 06 03 55 1d 13 01 01 ff 04
+    01a0: 05 30 03 01 01 ff 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 69 00 30 66 02 31 00 ef 68 43 ec d5 bf
+    01c0: 6c c9 9e ad 20 29 69 94 41 ae 82 25 97 03 4d b5 59 b6 80 ba fd 38 eb dc 17 c7 2a 20 da 72 f5 3d
+    01e0: 24 39 77 f8 05 16 08 34 d8 d8 02 31 00 87 1e 25 7c 57 70 69 4c 9a 59 4d 4e 49 28 2a 1a e9 25 e1
+    0200: 9c ca d7 bf 72 55 94 5e 94 ab 10 ef 3e fd 53 ff bc 13 a1 a8 78 1a 48 18 90 50 36 1a 23 30 82 01
+    0220: fd 30 82 01 82 a0 03 02 01 02 02 01 01 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 21 31 1f 30 1d 06
+    0240: 03 55 04 03 0c 16 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 1e 17 0d
+    0260: 32 36 30 36 32 33 30 32 35 39 30 37 5a 17 0d 33 36 30 36 32 30 30 32 35 39 30 37 5a 30 30 31 2e
+    0280: 30 2c 06 03 55 04 03 0c 25 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 69 6e 74
+    02a0: 65 72 6d 65 64 69 61 74 65 20 63 65 72 74 30 76 30 10 06 07 2a 86 48 ce 3d 02 01 06 05 2b 81 04
+    02c0: 00 22 03 62 00 04 41 48 eb 59 d9 00 94 60 16 14 65 06 df 8e 43 08 d5 aa 72 79 ed d3 79 0b fa 81
+    02e0: 7c 1b 13 3c e8 c7 e5 7c e0 d4 ea 14 29 a0 10 f4 03 8a 37 47 c6 bf 43 60 4c 1c f6 67 05 8e b4 9f
+    0300: c6 c2 12 52 ac 0a 4f 25 38 1e f7 99 49 f6 6c 61 e8 ee 1a c5 4f dd 88 6d f1 b1 dc 59 ce 74 88 8d
+    0320: ed 6f fa da 72 3e a3 7f 30 7d 30 0c 06 03 55 1d 13 04 05 30 03 01 01 ff 30 0b 06 03 55 1d 0f 04
+    0340: 04 03 02 01 fe 30 1d 06 03 55 1d 0e 04 16 04 14 9f 29 c1 22 b9 85 2c d6 8a ad 63 1f 7f 20 95 b4
+    0360: 03 6e 5c 09 30 20 06 03 55 1d 25 01 01 ff 04 16 30 14 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06
+    0380: 01 05 05 07 03 02 30 1f 06 03 55 1d 23 04 18 30 16 80 14 1c 28 76 16 99 48 3d 0f 0f 14 95 6f c7
+    03a0: 41 43 47 e8 00 78 62 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 69 00 30 66 02 31 00 c4 8a dc b7 98
+    03c0: e8 71 f9 e2 94 53 48 9c 26 80 6e 83 70 52 db 65 35 f6 44 6b c5 e3 a7 88 16 07 88 18 81 a0 bd 36
+    03e0: 3d 6d 60 a1 29 7f 44 1d 92 1c 3b 02 31 00 c2 13 f5 37 36 2d b0 ee 56 a9 83 22 94 5f b7 fb 7e 27
+    0400: 0a f4 5d 37 83 7e c7 a6 96 83 f0 0f 07 5f 66 a2 9c de ce 9a 85 ea a7 82 82 12 5e 47 d0 a0 30 82
+    0420: 02 68 30 82 01 ed a0 03 02 01 02 02 01 03 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 30 31 2e 30 2c
+    0440: 06 03 55 04 03 0c 25 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 69 6e 74 65 72
+    0460: 6d 65 64 69 61 74 65 20 63 65 72 74 30 1e 17 0d 32 36 30 36 32 33 30 32 35 39 30 37 5a 17 0d 33
+    0480: 36 30 36 32 30 30 32 35 39 30 37 5a 30 2d 31 2b 30 29 06 03 55 04 03 0c 22 44 4d 54 46 20 6c 69
+    04a0: 62 73 70 64 6d 20 45 43 50 33 38 34 20 72 65 73 70 6f 6e 64 65 72 20 63 65 72 74 30 76 30 10 06
+    04c0: 07 2a 86 48 ce 3d 02 01 06 05 2b 81 04 00 22 03 62 00 04 a7 fc 87 24 be 89 4b eb 29 13 d4 85 c9
+    04e0: 68 bc 46 5f 17 60 1f 5a f3 4e b8 94 dc cc 39 82 27 51 0f 68 83 9a e1 45 d1 9f ef 76 95 d3 00 cb
+    0500: 13 77 31 12 9c 33 d0 36 dc a2 61 9e af cb 19 36 1c c8 55 1f 53 b9 7f 33 60 8b 56 9d d6 2b 00 77
+    0520: 36 0c 72 c0 68 81 82 56 34 41 0e 12 26 ee a3 a4 e4 85 3d a3 81 dd 30 81 da 30 0c 06 03 55 1d 13
+    0540: 01 01 ff 04 02 30 00 30 0b 06 03 55 1d 0f 04 04 03 02 05 e0 30 1d 06 03 55 1d 0e 04 16 04 14 ec
+    0560: aa 6a a1 85 9c a3 c2 4e bd 20 d8 96 cf 94 73 c5 80 51 9c 30 31 06 03 55 1d 11 04 2a 30 28 a0 26
+    0580: 06 0a 2b 06 01 04 01 83 1c 82 12 01 a0 18 0c 16 41 43 4d 45 3a 57 49 44 47 45 54 3a 31 32 33 34
+    05a0: 35 36 37 38 39 30 30 2a 06 03 55 1d 25 01 01 ff 04 20 30 1e 06 08 2b 06 01 05 05 07 03 01 06 08
+    05c0: 2b 06 01 05 05 07 03 02 06 08 2b 06 01 05 05 07 03 09 30 1e 06 0a 2b 06 01 04 01 83 1c 82 12 06
+    05e0: 04 10 30 0e 30 0c 06 0a 2b 06 01 04 01 83 1c 82 12 02 30 1f 06 03 55 1d 23 04 18 30 16 80 14 9f
+    0600: 29 c1 22 b9 85 2c d6 8a ad 63 1f 7f 20 95 b4 03 6e 5c 09 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03
+    0620: 69 00 30 66 02 31 00 a0 6d 35 cb 9a 29 35 78 e6 62 96 8d 7c 0c ed 45 34 e3 d8 39 a7 f2 85 be f9
+    0640: 3d 1a 58 eb 15 fa 5a 34 48 e3 ac 25 ca db c3 4b a8 12 e8 9e 53 bd 1e 02 31 00 ce 6a 1b 7e a4 e3
+    0660: 65 43 d0 4c 81 b8 db 09 1a 7d 4b 9e 0d a5 fe 98 83 2e 62 b9 b8 c9 da e7 8e 0c fc 6d 9f 07 64 b0
+    0680: 44 6a fd 86 4b 66 ef bd ca 70
+13 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x83) SPDM_CHALLENGE (SlotID=0x00, HashType=0xff(AllHash)) 
+  SPDM Message:
+    0000: 14 83 00 ff 06 ff 21 e0 96 34 08 62 9b db fc d5 47 60 c6 4c a7 33 5a 95 0c 85 88 30 78 9a 9c 77
+    0020: b8 ae 1a 37 11 22 33 44 55 66 77 88
+14 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x03) SPDM_CHALLENGE_AUTH (Attr=0x00(, SlotID=0x00), SlotMask=0x03) 
+  SPDM Message:
+    0000: 14 03 00 03 4c 3c 2c 4f c0 48 fc 50 7e 1c ff fb d0 32 92 78 74 c4 0b 6e 4f a3 82 1f db 9d b4 cc
+    0020: d0 ad 19 0e 10 03 4c 7f 95 d3 5e 12 58 d9 5c c3 14 08 8a 05 13 fd 65 ef c0 c6 31 57 18 16 ca 42
+    0040: 82 c6 24 0c 08 db 71 c1 86 d6 5e a8 ef f0 14 06 1e 60 a6 2b 3a ef 5b 27 5a 50 e3 74 46 b6 46 10
+    0060: a5 da 1d 53 75 5c 89 70 10 26 08 4a 79 6f 5a d8 7d ca 18 41 bd 2f 06 70 12 4e ff 55 41 c5 2d 87
+    0080: 19 ad 0e 80 00 00 11 22 33 44 55 66 77 88 94 bd 11 a5 ee 56 f2 6c 13 a0 84 23 79 e2 44 bc da 42
+    00a0: ff e9 5f d8 93 86 23 29 0b de b6 0a 27 01 f0 8b 23 cb 97 3e 91 a6 76 fd cb 53 28 8a c2 cf 82 77
+    00c0: 1e 4f bc 4d ea 08 62 61 bc ae cd 43 26 55 a5 bc d6 09 de 35 0e d0 e2 05 ce 0a b0 78 d2 6d b3 0f
+    00e0: 19 79 85 11 18 87 0b ce 7a 2a 20 65 58 df
+15 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x81) SPDM_GET_DIGESTS () 
+  SPDM Message:
+    0000: 14 81 00 00
+16 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x01) SPDM_DIGESTS (SupportedSlotMask=0x03, ProvisionedSlotMask=0x03) 
+  SPDM Message:
+    0000: 14 01 03 03 4c 3c 2c 4f c0 48 fc 50 7e 1c ff fb d0 32 92 78 74 c4 0b 6e 4f a3 82 1f db 9d b4 cc
+    0020: d0 ad 19 0e 10 03 4c 7f 95 d3 5e 12 58 d9 5c c3 14 08 8a 05 c2 4a 5b aa 9a 04 88 60 a3 9f f8 78
+    0040: ad d6 52 ad d5 9c 52 48 29 b4 bb d1 94 de a4 a7 96 e7 07 95 25 53 c1 7a f6 20 93 6c f8 69 15 5c
+    0060: e2 dd 16 d6
+17 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x82) SPDM_GET_CERTIFICATE (SlotID=0x00, LargeCert=0x80, Attr=0x00(), Offset=0x00000000, Length=0x00027ff0) 
+  SPDM Message:
+    0000: 14 82 80 00 00 00 00 00 00 00 00 00 f0 7f 02 00
+18 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x02) SPDM_CERTIFICATE (SlotID=0x00, LargeCert=0x80, Attr=0x00(NONE), PortLen=0x00000677, RemLen=0x00000000) 
+  SPDM Message:
+    0000: 14 02 80 00 00 00 00 00 77 06 00 00 00 00 00 00 77 06 00 00 ed 79 ce 9a 32 e4 ac 43 ae 6a d4 0d
+    0020: 50 6f 21 41 98 10 e5 4f 58 d8 c1 b7 08 ae e9 3f 9c 93 35 d6 31 0c f0 90 3d b8 9f f6 8f 9b 60 c4
+    0040: 42 cd f9 ce 30 82 01 d4 30 82 01 5a a0 03 02 01 02 02 14 4e 2c c9 29 56 cc 9f 61 ab b6 e0 9b 51
+    0060: db e6 6f 91 83 7a e9 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 21 31 1f 30 1d 06 03 55 04 03 0c 16
+    0080: 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 1e 17 0d 32 36 30 36 32 33
+    00a0: 30 32 35 38 33 39 5a 17 0d 33 36 30 36 32 30 30 32 35 38 33 39 5a 30 21 31 1f 30 1d 06 03 55 04
+    00c0: 03 0c 16 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 76 30 10 06 07 2a
+    00e0: 86 48 ce 3d 02 01 06 05 2b 81 04 00 22 03 62 00 04 08 14 c6 90 33 b3 ec f1 e3 c9 1c b1 07 fb e5
+    0100: 8f a2 86 23 c1 09 a9 d2 f6 05 a0 83 87 a4 3d f0 c0 fe ba 62 7a 05 14 7f e4 d6 5c 71 f1 c5 f2 31
+    0120: dd f4 f5 90 a9 84 5b 35 ce 4f e0 3f e9 be e6 bf 3e 7b b3 6f 6a c9 22 0f 74 ac ae c3 74 e3 ff 6c
+    0140: 1d 86 51 da f7 1a 71 4b 44 51 9b 99 36 02 55 a4 9f a3 53 30 51 30 1d 06 03 55 1d 0e 04 16 04 14
+    0160: 4d a0 a6 e8 be 96 0b 1b 82 6a 0d 19 69 22 eb 12 0e 8c 72 db 30 1f 06 03 55 1d 23 04 18 30 16 80
+    0180: 14 4d a0 a6 e8 be 96 0b 1b 82 6a 0d 19 69 22 eb 12 0e 8c 72 db 30 0f 06 03 55 1d 13 01 01 ff 04
+    01a0: 05 30 03 01 01 ff 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 68 00 30 65 02 31 00 a3 aa 37 07 8d 10
+    01c0: f9 42 64 22 6b 58 eb 8b 75 9a 97 29 e3 79 2f 63 20 67 37 f2 e3 d1 42 10 3d ff e8 c2 41 15 a0 b2
+    01e0: 23 09 09 fc 45 39 5a 60 22 49 02 30 4e 06 77 f4 5d b3 6a 86 b0 01 a5 f7 8d b1 1f 9f fb d2 7d 4d
+    0200: 27 2d 83 e5 60 ea e8 59 fe 5b b2 0e 43 71 38 4a ed 60 34 40 ac 7b d3 58 33 04 16 69 30 82 01 fc
+    0220: 30 82 01 82 a0 03 02 01 02 02 01 01 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 21 31 1f 30 1d 06 03
+    0240: 55 04 03 0c 16 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 43 41 30 1e 17 0d 32
+    0260: 36 30 36 32 33 30 32 35 38 33 39 5a 17 0d 33 36 30 36 32 30 30 32 35 38 33 39 5a 30 30 31 2e 30
+    0280: 2c 06 03 55 04 03 0c 25 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 69 6e 74 65
+    02a0: 72 6d 65 64 69 61 74 65 20 63 65 72 74 30 76 30 10 06 07 2a 86 48 ce 3d 02 01 06 05 2b 81 04 00
+    02c0: 22 03 62 00 04 41 48 eb 59 d9 00 94 60 16 14 65 06 df 8e 43 08 d5 aa 72 79 ed d3 79 0b fa 81 7c
+    02e0: 1b 13 3c e8 c7 e5 7c e0 d4 ea 14 29 a0 10 f4 03 8a 37 47 c6 bf 43 60 4c 1c f6 67 05 8e b4 9f c6
+    0300: c2 12 52 ac 0a 4f 25 38 1e f7 99 49 f6 6c 61 e8 ee 1a c5 4f dd 88 6d f1 b1 dc 59 ce 74 88 8d ed
+    0320: 6f fa da 72 3e a3 7f 30 7d 30 0c 06 03 55 1d 13 04 05 30 03 01 01 ff 30 0b 06 03 55 1d 0f 04 04
+    0340: 03 02 01 fe 30 1d 06 03 55 1d 0e 04 16 04 14 9f 29 c1 22 b9 85 2c d6 8a ad 63 1f 7f 20 95 b4 03
+    0360: 6e 5c 09 30 20 06 03 55 1d 25 01 01 ff 04 16 30 14 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06 01
+    0380: 05 05 07 03 02 30 1f 06 03 55 1d 23 04 18 30 16 80 14 4d a0 a6 e8 be 96 0b 1b 82 6a 0d 19 69 22
+    03a0: eb 12 0e 8c 72 db 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 68 00 30 65 02 30 17 63 16 8b 5a 2f 16
+    03c0: 19 44 72 60 6a 51 00 44 ad bd 8b 8f c7 7d ee ec 1a 48 3d 33 43 d7 10 57 51 cd 13 ca cb 5b 4f 39
+    03e0: 1a c8 02 cb dd 26 9f 5d 67 02 31 00 f3 f9 3b 80 f8 ae 86 fe b5 37 e4 04 e9 72 da bd 83 fb b0 32
+    0400: bb e3 76 71 3a 2e f6 85 be db 59 a1 92 d1 3c ff ca 7b ee df 5e 94 5c 7a 41 37 1a ca 30 82 02 67
+    0420: 30 82 01 ed a0 03 02 01 02 02 01 03 30 0a 06 08 2a 86 48 ce 3d 04 03 03 30 30 31 2e 30 2c 06 03
+    0440: 55 04 03 0c 25 44 4d 54 46 20 6c 69 62 73 70 64 6d 20 45 43 50 33 38 34 20 69 6e 74 65 72 6d 65
+    0460: 64 69 61 74 65 20 63 65 72 74 30 1e 17 0d 32 36 30 36 32 33 30 32 35 38 33 39 5a 17 0d 33 36 30
+    0480: 36 32 30 30 32 35 38 33 39 5a 30 2d 31 2b 30 29 06 03 55 04 03 0c 22 44 4d 54 46 20 6c 69 62 73
+    04a0: 70 64 6d 20 45 43 50 33 38 34 20 72 65 73 70 6f 6e 64 65 72 20 63 65 72 74 30 76 30 10 06 07 2a
+    04c0: 86 48 ce 3d 02 01 06 05 2b 81 04 00 22 03 62 00 04 a7 fc 87 24 be 89 4b eb 29 13 d4 85 c9 68 bc
+    04e0: 46 5f 17 60 1f 5a f3 4e b8 94 dc cc 39 82 27 51 0f 68 83 9a e1 45 d1 9f ef 76 95 d3 00 cb 13 77
+    0500: 31 12 9c 33 d0 36 dc a2 61 9e af cb 19 36 1c c8 55 1f 53 b9 7f 33 60 8b 56 9d d6 2b 00 77 36 0c
+    0520: 72 c0 68 81 82 56 34 41 0e 12 26 ee a3 a4 e4 85 3d a3 81 dd 30 81 da 30 0c 06 03 55 1d 13 01 01
+    0540: ff 04 02 30 00 30 0b 06 03 55 1d 0f 04 04 03 02 05 e0 30 1d 06 03 55 1d 0e 04 16 04 14 ec aa 6a
+    0560: a1 85 9c a3 c2 4e bd 20 d8 96 cf 94 73 c5 80 51 9c 30 31 06 03 55 1d 11 04 2a 30 28 a0 26 06 0a
+    0580: 2b 06 01 04 01 83 1c 82 12 01 a0 18 0c 16 41 43 4d 45 3a 57 49 44 47 45 54 3a 31 32 33 34 35 36
+    05a0: 37 38 39 30 30 2a 06 03 55 1d 25 01 01 ff 04 20 30 1e 06 08 2b 06 01 05 05 07 03 01 06 08 2b 06
+    05c0: 01 05 05 07 03 02 06 08 2b 06 01 05 05 07 03 09 30 1e 06 0a 2b 06 01 04 01 83 1c 82 12 06 04 10
+    05e0: 30 0e 30 0c 06 0a 2b 06 01 04 01 83 1c 82 12 02 30 1f 06 03 55 1d 23 04 18 30 16 80 14 9f 29 c1
+    0600: 22 b9 85 2c d6 8a ad 63 1f 7f 20 95 b4 03 6e 5c 09 30 0a 06 08 2a 86 48 ce 3d 04 03 03 03 68 00
+    0620: 30 65 02 31 00 99 f3 c4 66 ec db 65 42 85 d0 4b 4b a9 fe 88 cb f2 7a bd 4b ee dc a9 95 a6 7e 8b
+    0640: ce 36 c0 9f c0 03 06 d9 28 d9 e2 d6 30 8e 0b f9 87 03 94 ad e1 02 30 47 16 c3 38 22 fa b2 e1 68
+    0660: 0e 40 58 18 39 48 3c 92 35 10 bb ee 51 f7 aa 86 6a cd d2 60 33 66 be 30 3e ee 2b 55 1f d6 a8 94
+    0680: 09 35 44 9b fe 06 6d
+19 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0x81) SPDM_GET_DIGESTS () 
+  SPDM Message:
+    0000: 14 81 00 00
+20 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x01) SPDM_DIGESTS (SupportedSlotMask=0x03, ProvisionedSlotMask=0x03) 
+  SPDM Message:
+    0000: 14 01 03 03 4c 3c 2c 4f c0 48 fc 50 7e 1c ff fb d0 32 92 78 74 c4 0b 6e 4f a3 82 1f db 9d b4 cc
+    0020: d0 ad 19 0e 10 03 4c 7f 95 d3 5e 12 58 d9 5c c3 14 08 8a 05 c2 4a 5b aa 9a 04 88 60 a3 9f f8 78
+    0040: ad d6 52 ad d5 9c 52 48 29 b4 bb d1 94 de a4 a7 96 e7 07 95 25 53 c1 7a f6 20 93 6c f8 69 15 5c
+    0060: e2 dd 16 d6
+21 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x00(TotalNum)) 
+  SPDM Message:
+    0000: 14 e0 00 00 aa bb cc dd ee ff 00 00
+22 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (TotalMeasIndex=0x08) 
+  SPDM Message:
+    0000: 14 60 08 00 00 00 00 00 ad f5 53 51 59 27 fa 48 c6 7b 52 9b b5 ec e2 8d 54 99 fc e6 26 20 37 81
+    0020: c5 7f f4 c6 5f 24 24 fc 00 00 aa bb cc dd ee ff 00 00
+23 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x01) 
+  SPDM Message:
+    0000: 14 e0 00 01 aa bb cc dd ee ff 00 01
+24 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037) 
+  SPDM Message:
+    0000: 14 60 00 00 01 37 00 00 01 01 33 00 00 30 00 a1 d6 75 5d 00 a6 6c 12 e3 b5 f8 fe 51 44 41 59 4e
+    0020: d8 6e 8a 82 1d dc 55 b2 96 1f a7 1b 6d 8a 12 f8 f4 25 88 b7 c5 d8 36 2b 22 c6 dd 53 29 50 dc 54
+    0040: 12 4e c4 76 dd f3 ea ac b2 66 2e 57 cc a4 0f 5f 01 b6 6d 4b 58 6b f6 8c 24 ba 10 62 8e d1 94 00
+    0060: 00 aa bb cc dd ee ff 00 01
+25 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x02) 
+  SPDM Message:
+    0000: 14 e0 00 02 aa bb cc dd ee ff 00 02
+26 (1796666388) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037) 
+  SPDM Message:
+    0000: 14 60 00 00 01 37 00 00 02 01 33 00 01 30 00 54 2d d4 0a 5c 22 4d c4 e7 05 82 0d 38 4f 38 c0 d5
+    0020: 9b 79 e1 28 e6 2a 79 72 32 01 0b 55 42 58 78 17 2b ed f2 68 d7 4a 0c 68 9d 9d 7c be 33 cf 86 df
+    0040: 37 b4 6f e9 16 38 44 d7 14 e1 10 8c f9 0b ee c3 04 dc 3d 0a 93 7d af 3d 16 1a b0 9a e3 e9 e7 00
+    0060: 00 aa bb cc dd ee ff 00 02
+27 (1796666388) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x03) 
+  SPDM Message:
+    0000: 14 e0 00 03 aa bb cc dd ee ff 00 03
+28 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037) 
+  SPDM Message:
+    0000: 14 60 00 00 01 37 00 00 03 01 33 00 02 30 00 95 f8 56 71 91 2f 24 98 89 51 d8 1b b4 37 44 cf 8e
+    0020: c3 3b 0f 86 ca 9d 76 48 47 79 38 5a 82 2e 9d 81 f1 4f 4d 55 10 89 4b 44 24 2b 1b 83 a2 a2 c8 ca
+    0040: 46 48 df 80 e6 87 5f 96 d5 2a 3d 92 95 4a c1 1b 0b b4 77 c3 b2 e0 bc 8f ed b5 da e2 2c 8f 9f 00
+    0060: 00 aa bb cc dd ee ff 00 03
+29 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x04) 
+  SPDM Message:
+    0000: 14 e0 00 04 aa bb cc dd ee ff 00 04
+30 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037) 
+  SPDM Message:
+    0000: 14 60 00 00 01 37 00 00 04 01 33 00 03 30 00 cd 4d da 8e b0 5d 30 be 81 09 57 e9 4a 9e b0 3e 20
+    0020: 70 4b 88 76 6c 81 5e 97 2f d9 74 cf 3e f2 c2 89 ec 03 50 8b de 94 45 3f f0 1b 17 c2 69 8a 90 c7
+    0040: 28 5a 29 1c 9b 99 7b 14 61 53 fd 23 ad 71 7e 22 f3 36 f9 83 d6 b3 90 99 6a e3 ae 79 89 e7 01 00
+    0060: 00 aa bb cc dd ee ff 00 04
+31 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x05) 
+  SPDM Message:
+    0000: 14 e0 00 05 aa bb cc dd ee ff 00 05
+32 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+33 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x06) 
+  SPDM Message:
+    0000: 14 e0 00 06 aa bb cc dd ee ff 00 06
+34 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+35 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x07) 
+  SPDM Message:
+    0000: 14 e0 00 07 aa bb cc dd ee ff 00 07
+36 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+37 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x08) 
+  SPDM Message:
+    0000: 14 e0 00 08 aa bb cc dd ee ff 00 08
+38 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+39 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x09) 
+  SPDM Message:
+    0000: 14 e0 00 09 aa bb cc dd ee ff 00 09
+40 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+41 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x0a) 
+  SPDM Message:
+    0000: 14 e0 00 0a aa bb cc dd ee ff 00 0a
+42 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+43 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x0b) 
+  SPDM Message:
+    0000: 14 e0 00 0b aa bb cc dd ee ff 00 0b
+44 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+45 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x0c) 
+  SPDM Message:
+    0000: 14 e0 00 0c aa bb cc dd ee ff 00 0c
+46 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+47 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x0d) 
+  SPDM Message:
+    0000: 14 e0 00 0d aa bb cc dd ee ff 00 0d
+48 (1796666389) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+49 (1796666389) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x0e) 
+  SPDM Message:
+    0000: 14 e0 00 0e aa bb cc dd ee ff 00 0e
+50 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+51 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x0f) 
+  SPDM Message:
+    0000: 14 e0 00 0f aa bb cc dd ee ff 00 0f
+52 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+53 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x10) 
+  SPDM Message:
+    0000: 14 e0 00 10 aa bb cc dd ee ff 00 10
+54 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x0000000f) 
+  SPDM Message:
+    0000: 14 60 00 00 01 0f 00 00 10 01 0b 00 87 08 00 07 00 00 00 00 00 00 00 13 b5 03 ac 4c f4 0d f7 4e
+    0020: 1d 23 25 6e a9 7f c5 85 35 87 08 fa 8e 7a e0 d7 89 25 eb 2c 4e 49 e8 00 00 aa bb cc dd ee ff 00
+    0040: 10
+55 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x11) 
+  SPDM Message:
+    0000: 14 e0 00 11 aa bb cc dd ee ff 00 11
+56 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037) 
+  SPDM Message:
+    0000: 14 60 00 00 01 37 00 00 11 01 33 00 08 30 00 f0 a9 50 2b bd b0 57 b9 4c 26 e8 80 5c 50 7d 20 dc
+    0020: 7a 4a fc 4f 0f ff 25 f6 03 01 26 40 0c 18 0b 8f c0 41 a9 2f 12 69 0f ab f7 0d 56 15 96 6e 5b 56
+    0040: 5e 23 c9 20 a9 8c 75 52 ac 55 9f 31 63 6e 9f c7 79 92 9d 5a 0f 3a ac 76 0b 9a 51 b3 5d ab d9 00
+    0060: 00 aa bb cc dd ee ff 00 11
+57 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x12) 
+  SPDM Message:
+    0000: 14 e0 00 12 aa bb cc dd ee ff 00 12
+58 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+59 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x13) 
+  SPDM Message:
+    0000: 14 e0 00 13 aa bb cc dd ee ff 00 13
+60 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+61 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x14) 
+  SPDM Message:
+    0000: 14 e0 00 14 aa bb cc dd ee ff 00 14
+62 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+63 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x15) 
+  SPDM Message:
+    0000: 14 e0 00 15 aa bb cc dd ee ff 00 15
+64 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+65 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x16) 
+  SPDM Message:
+    0000: 14 e0 00 16 aa bb cc dd ee ff 00 16
+66 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+67 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x17) 
+  SPDM Message:
+    0000: 14 e0 00 17 aa bb cc dd ee ff 00 17
+68 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+69 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x18) 
+  SPDM Message:
+    0000: 14 e0 00 18 aa bb cc dd ee ff 00 18
+70 (1796666390) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+71 (1796666390) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x19) 
+  SPDM Message:
+    0000: 14 e0 00 19 aa bb cc dd ee ff 00 19
+72 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+73 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x1a) 
+  SPDM Message:
+    0000: 14 e0 00 1a aa bb cc dd ee ff 00 1a
+74 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+75 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x1b) 
+  SPDM Message:
+    0000: 14 e0 00 1b aa bb cc dd ee ff 00 1b
+76 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+77 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x1c) 
+  SPDM Message:
+    0000: 14 e0 00 1c aa bb cc dd ee ff 00 1c
+78 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+79 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x1d) 
+  SPDM Message:
+    0000: 14 e0 00 1d aa bb cc dd ee ff 00 1d
+80 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+81 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x1e) 
+  SPDM Message:
+    0000: 14 e0 00 1e aa bb cc dd ee ff 00 1e
+82 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+83 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x1f) 
+  SPDM Message:
+    0000: 14 e0 00 1f aa bb cc dd ee ff 00 1f
+84 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+85 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x20) 
+  SPDM Message:
+    0000: 14 e0 00 20 aa bb cc dd ee ff 00 20
+86 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+87 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x21) 
+  SPDM Message:
+    0000: 14 e0 00 21 aa bb cc dd ee ff 00 21
+88 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+89 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x22) 
+  SPDM Message:
+    0000: 14 e0 00 22 aa bb cc dd ee ff 00 22
+90 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+91 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x23) 
+  SPDM Message:
+    0000: 14 e0 00 23 aa bb cc dd ee ff 00 23
+92 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+93 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x24) 
+  SPDM Message:
+    0000: 14 e0 00 24 aa bb cc dd ee ff 00 24
+94 (1796666391) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+95 (1796666391) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x25) 
+  SPDM Message:
+    0000: 14 e0 00 25 aa bb cc dd ee ff 00 25
+96 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+97 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x26) 
+  SPDM Message:
+    0000: 14 e0 00 26 aa bb cc dd ee ff 00 26
+98 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+99 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x27) 
+  SPDM Message:
+    0000: 14 e0 00 27 aa bb cc dd ee ff 00 27
+100 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+101 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x28) 
+  SPDM Message:
+    0000: 14 e0 00 28 aa bb cc dd ee ff 00 28
+102 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+103 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x29) 
+  SPDM Message:
+    0000: 14 e0 00 29 aa bb cc dd ee ff 00 29
+104 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+105 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x2a) 
+  SPDM Message:
+    0000: 14 e0 00 2a aa bb cc dd ee ff 00 2a
+106 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+107 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x2b) 
+  SPDM Message:
+    0000: 14 e0 00 2b aa bb cc dd ee ff 00 2b
+108 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+109 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x2c) 
+  SPDM Message:
+    0000: 14 e0 00 2c aa bb cc dd ee ff 00 2c
+110 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+111 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x2d) 
+  SPDM Message:
+    0000: 14 e0 00 2d aa bb cc dd ee ff 00 2d
+112 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+113 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x2e) 
+  SPDM Message:
+    0000: 14 e0 00 2e aa bb cc dd ee ff 00 2e
+114 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+115 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x2f) 
+  SPDM Message:
+    0000: 14 e0 00 2f aa bb cc dd ee ff 00 2f
+116 (1796666392) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+117 (1796666392) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x30) 
+  SPDM Message:
+    0000: 14 e0 00 30 aa bb cc dd ee ff 00 30
+118 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+119 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x31) 
+  SPDM Message:
+    0000: 14 e0 00 31 aa bb cc dd ee ff 00 31
+120 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+121 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x32) 
+  SPDM Message:
+    0000: 14 e0 00 32 aa bb cc dd ee ff 00 32
+122 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+123 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x33) 
+  SPDM Message:
+    0000: 14 e0 00 33 aa bb cc dd ee ff 00 33
+124 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+125 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x34) 
+  SPDM Message:
+    0000: 14 e0 00 34 aa bb cc dd ee ff 00 34
+126 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+127 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x35) 
+  SPDM Message:
+    0000: 14 e0 00 35 aa bb cc dd ee ff 00 35
+128 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+129 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x36) 
+  SPDM Message:
+    0000: 14 e0 00 36 aa bb cc dd ee ff 00 36
+130 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+131 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x37) 
+  SPDM Message:
+    0000: 14 e0 00 37 aa bb cc dd ee ff 00 37
+132 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+133 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x38) 
+  SPDM Message:
+    0000: 14 e0 00 38 aa bb cc dd ee ff 00 38
+134 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+135 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x39) 
+  SPDM Message:
+    0000: 14 e0 00 39 aa bb cc dd ee ff 00 39
+136 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+137 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x3a) 
+  SPDM Message:
+    0000: 14 e0 00 3a aa bb cc dd ee ff 00 3a
+138 (1796666393) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+139 (1796666393) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x3b) 
+  SPDM Message:
+    0000: 14 e0 00 3b aa bb cc dd ee ff 00 3b
+140 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+141 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x3c) 
+  SPDM Message:
+    0000: 14 e0 00 3c aa bb cc dd ee ff 00 3c
+142 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+143 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x3d) 
+  SPDM Message:
+    0000: 14 e0 00 3d aa bb cc dd ee ff 00 3d
+144 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+145 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x3e) 
+  SPDM Message:
+    0000: 14 e0 00 3e aa bb cc dd ee ff 00 3e
+146 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+147 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x3f) 
+  SPDM Message:
+    0000: 14 e0 00 3f aa bb cc dd ee ff 00 3f
+148 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+149 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x40) 
+  SPDM Message:
+    0000: 14 e0 00 40 aa bb cc dd ee ff 00 40
+150 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+151 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x41) 
+  SPDM Message:
+    0000: 14 e0 00 41 aa bb cc dd ee ff 00 41
+152 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+153 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x42) 
+  SPDM Message:
+    0000: 14 e0 00 42 aa bb cc dd ee ff 00 42
+154 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+155 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x43) 
+  SPDM Message:
+    0000: 14 e0 00 43 aa bb cc dd ee ff 00 43
+156 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+157 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x44) 
+  SPDM Message:
+    0000: 14 e0 00 44 aa bb cc dd ee ff 00 44
+158 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+159 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x45) 
+  SPDM Message:
+    0000: 14 e0 00 45 aa bb cc dd ee ff 00 45
+160 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+161 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x46) 
+  SPDM Message:
+    0000: 14 e0 00 46 aa bb cc dd ee ff 00 46
+162 (1796666394) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+163 (1796666394) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x47) 
+  SPDM Message:
+    0000: 14 e0 00 47 aa bb cc dd ee ff 00 47
+164 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+165 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x48) 
+  SPDM Message:
+    0000: 14 e0 00 48 aa bb cc dd ee ff 00 48
+166 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+167 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x49) 
+  SPDM Message:
+    0000: 14 e0 00 49 aa bb cc dd ee ff 00 49
+168 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+169 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x4a) 
+  SPDM Message:
+    0000: 14 e0 00 4a aa bb cc dd ee ff 00 4a
+170 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+171 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x4b) 
+  SPDM Message:
+    0000: 14 e0 00 4b aa bb cc dd ee ff 00 4b
+172 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+173 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x4c) 
+  SPDM Message:
+    0000: 14 e0 00 4c aa bb cc dd ee ff 00 4c
+174 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+175 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x4d) 
+  SPDM Message:
+    0000: 14 e0 00 4d aa bb cc dd ee ff 00 4d
+176 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+177 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x4e) 
+  SPDM Message:
+    0000: 14 e0 00 4e aa bb cc dd ee ff 00 4e
+178 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+179 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x4f) 
+  SPDM Message:
+    0000: 14 e0 00 4f aa bb cc dd ee ff 00 4f
+180 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+181 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x50) 
+  SPDM Message:
+    0000: 14 e0 00 50 aa bb cc dd ee ff 00 50
+182 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+183 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x51) 
+  SPDM Message:
+    0000: 14 e0 00 51 aa bb cc dd ee ff 00 51
+184 (1796666395) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+185 (1796666395) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x52) 
+  SPDM Message:
+    0000: 14 e0 00 52 aa bb cc dd ee ff 00 52
+186 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+187 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x53) 
+  SPDM Message:
+    0000: 14 e0 00 53 aa bb cc dd ee ff 00 53
+188 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+189 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x54) 
+  SPDM Message:
+    0000: 14 e0 00 54 aa bb cc dd ee ff 00 54
+190 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+191 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x55) 
+  SPDM Message:
+    0000: 14 e0 00 55 aa bb cc dd ee ff 00 55
+192 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+193 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x56) 
+  SPDM Message:
+    0000: 14 e0 00 56 aa bb cc dd ee ff 00 56
+194 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+195 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x57) 
+  SPDM Message:
+    0000: 14 e0 00 57 aa bb cc dd ee ff 00 57
+196 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+197 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x58) 
+  SPDM Message:
+    0000: 14 e0 00 58 aa bb cc dd ee ff 00 58
+198 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+199 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x59) 
+  SPDM Message:
+    0000: 14 e0 00 59 aa bb cc dd ee ff 00 59
+200 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+201 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x5a) 
+  SPDM Message:
+    0000: 14 e0 00 5a aa bb cc dd ee ff 00 5a
+202 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+203 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x5b) 
+  SPDM Message:
+    0000: 14 e0 00 5b aa bb cc dd ee ff 00 5b
+204 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+205 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x5c) 
+  SPDM Message:
+    0000: 14 e0 00 5c aa bb cc dd ee ff 00 5c
+206 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+207 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x5d) 
+  SPDM Message:
+    0000: 14 e0 00 5d aa bb cc dd ee ff 00 5d
+208 (1796666396) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+209 (1796666396) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x5e) 
+  SPDM Message:
+    0000: 14 e0 00 5e aa bb cc dd ee ff 00 5e
+210 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+211 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x5f) 
+  SPDM Message:
+    0000: 14 e0 00 5f aa bb cc dd ee ff 00 5f
+212 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+213 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x60) 
+  SPDM Message:
+    0000: 14 e0 00 60 aa bb cc dd ee ff 00 60
+214 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+215 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x61) 
+  SPDM Message:
+    0000: 14 e0 00 61 aa bb cc dd ee ff 00 61
+216 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+217 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x62) 
+  SPDM Message:
+    0000: 14 e0 00 62 aa bb cc dd ee ff 00 62
+218 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+219 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x63) 
+  SPDM Message:
+    0000: 14 e0 00 63 aa bb cc dd ee ff 00 63
+220 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+221 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x64) 
+  SPDM Message:
+    0000: 14 e0 00 64 aa bb cc dd ee ff 00 64
+222 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+223 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x65) 
+  SPDM Message:
+    0000: 14 e0 00 65 aa bb cc dd ee ff 00 65
+224 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+225 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x66) 
+  SPDM Message:
+    0000: 14 e0 00 66 aa bb cc dd ee ff 00 66
+226 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+227 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x67) 
+  SPDM Message:
+    0000: 14 e0 00 67 aa bb cc dd ee ff 00 67
+228 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+229 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x68) 
+  SPDM Message:
+    0000: 14 e0 00 68 aa bb cc dd ee ff 00 68
+230 (1796666397) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+231 (1796666397) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x69) 
+  SPDM Message:
+    0000: 14 e0 00 69 aa bb cc dd ee ff 00 69
+232 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+233 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x6a) 
+  SPDM Message:
+    0000: 14 e0 00 6a aa bb cc dd ee ff 00 6a
+234 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+235 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x6b) 
+  SPDM Message:
+    0000: 14 e0 00 6b aa bb cc dd ee ff 00 6b
+236 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+237 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x6c) 
+  SPDM Message:
+    0000: 14 e0 00 6c aa bb cc dd ee ff 00 6c
+238 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+239 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x6d) 
+  SPDM Message:
+    0000: 14 e0 00 6d aa bb cc dd ee ff 00 6d
+240 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+241 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x6e) 
+  SPDM Message:
+    0000: 14 e0 00 6e aa bb cc dd ee ff 00 6e
+242 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+243 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x6f) 
+  SPDM Message:
+    0000: 14 e0 00 6f aa bb cc dd ee ff 00 6f
+244 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+245 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x70) 
+  SPDM Message:
+    0000: 14 e0 00 70 aa bb cc dd ee ff 00 70
+246 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+247 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x71) 
+  SPDM Message:
+    0000: 14 e0 00 71 aa bb cc dd ee ff 00 71
+248 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+249 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x72) 
+  SPDM Message:
+    0000: 14 e0 00 72 aa bb cc dd ee ff 00 72
+250 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+251 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x73) 
+  SPDM Message:
+    0000: 14 e0 00 73 aa bb cc dd ee ff 00 73
+252 (1796666398) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+253 (1796666398) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x74) 
+  SPDM Message:
+    0000: 14 e0 00 74 aa bb cc dd ee ff 00 74
+254 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+255 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x75) 
+  SPDM Message:
+    0000: 14 e0 00 75 aa bb cc dd ee ff 00 75
+256 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+257 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x76) 
+  SPDM Message:
+    0000: 14 e0 00 76 aa bb cc dd ee ff 00 76
+258 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+259 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x77) 
+  SPDM Message:
+    0000: 14 e0 00 77 aa bb cc dd ee ff 00 77
+260 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+261 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x78) 
+  SPDM Message:
+    0000: 14 e0 00 78 aa bb cc dd ee ff 00 78
+262 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+263 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x79) 
+  SPDM Message:
+    0000: 14 e0 00 79 aa bb cc dd ee ff 00 79
+264 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+265 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x7a) 
+  SPDM Message:
+    0000: 14 e0 00 7a aa bb cc dd ee ff 00 7a
+266 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+267 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x7b) 
+  SPDM Message:
+    0000: 14 e0 00 7b aa bb cc dd ee ff 00 7b
+268 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+269 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x7c) 
+  SPDM Message:
+    0000: 14 e0 00 7c aa bb cc dd ee ff 00 7c
+270 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+271 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x7d) 
+  SPDM Message:
+    0000: 14 e0 00 7d aa bb cc dd ee ff 00 7d
+272 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+273 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x7e) 
+  SPDM Message:
+    0000: 14 e0 00 7e aa bb cc dd ee ff 00 7e
+274 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+275 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x7f) 
+  SPDM Message:
+    0000: 14 e0 00 7f aa bb cc dd ee ff 00 7f
+276 (1796666399) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+277 (1796666399) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x80) 
+  SPDM Message:
+    0000: 14 e0 00 80 aa bb cc dd ee ff 00 80
+278 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+279 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x81) 
+  SPDM Message:
+    0000: 14 e0 00 81 aa bb cc dd ee ff 00 81
+280 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+281 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x82) 
+  SPDM Message:
+    0000: 14 e0 00 82 aa bb cc dd ee ff 00 82
+282 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+283 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x83) 
+  SPDM Message:
+    0000: 14 e0 00 83 aa bb cc dd ee ff 00 83
+284 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+285 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x84) 
+  SPDM Message:
+    0000: 14 e0 00 84 aa bb cc dd ee ff 00 84
+286 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+287 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x85) 
+  SPDM Message:
+    0000: 14 e0 00 85 aa bb cc dd ee ff 00 85
+288 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+289 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x86) 
+  SPDM Message:
+    0000: 14 e0 00 86 aa bb cc dd ee ff 00 86
+290 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+291 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x87) 
+  SPDM Message:
+    0000: 14 e0 00 87 aa bb cc dd ee ff 00 87
+292 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+293 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x88) 
+  SPDM Message:
+    0000: 14 e0 00 88 aa bb cc dd ee ff 00 88
+294 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+295 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x89) 
+  SPDM Message:
+    0000: 14 e0 00 89 aa bb cc dd ee ff 00 89
+296 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+297 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x8a) 
+  SPDM Message:
+    0000: 14 e0 00 8a aa bb cc dd ee ff 00 8a
+298 (1796666400) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+299 (1796666400) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x8b) 
+  SPDM Message:
+    0000: 14 e0 00 8b aa bb cc dd ee ff 00 8b
+300 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+301 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x8c) 
+  SPDM Message:
+    0000: 14 e0 00 8c aa bb cc dd ee ff 00 8c
+302 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+303 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x8d) 
+  SPDM Message:
+    0000: 14 e0 00 8d aa bb cc dd ee ff 00 8d
+304 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+305 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x8e) 
+  SPDM Message:
+    0000: 14 e0 00 8e aa bb cc dd ee ff 00 8e
+306 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+307 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x8f) 
+  SPDM Message:
+    0000: 14 e0 00 8f aa bb cc dd ee ff 00 8f
+308 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+309 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x90) 
+  SPDM Message:
+    0000: 14 e0 00 90 aa bb cc dd ee ff 00 90
+310 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+311 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x91) 
+  SPDM Message:
+    0000: 14 e0 00 91 aa bb cc dd ee ff 00 91
+312 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+313 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x92) 
+  SPDM Message:
+    0000: 14 e0 00 92 aa bb cc dd ee ff 00 92
+314 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+315 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x93) 
+  SPDM Message:
+    0000: 14 e0 00 93 aa bb cc dd ee ff 00 93
+316 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+317 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x94) 
+  SPDM Message:
+    0000: 14 e0 00 94 aa bb cc dd ee ff 00 94
+318 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+319 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x95) 
+  SPDM Message:
+    0000: 14 e0 00 95 aa bb cc dd ee ff 00 95
+320 (1796666401) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+321 (1796666401) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x96) 
+  SPDM Message:
+    0000: 14 e0 00 96 aa bb cc dd ee ff 00 96
+322 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+323 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x97) 
+  SPDM Message:
+    0000: 14 e0 00 97 aa bb cc dd ee ff 00 97
+324 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+325 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x98) 
+  SPDM Message:
+    0000: 14 e0 00 98 aa bb cc dd ee ff 00 98
+326 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+327 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x99) 
+  SPDM Message:
+    0000: 14 e0 00 99 aa bb cc dd ee ff 00 99
+328 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+329 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x9a) 
+  SPDM Message:
+    0000: 14 e0 00 9a aa bb cc dd ee ff 00 9a
+330 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+331 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x9b) 
+  SPDM Message:
+    0000: 14 e0 00 9b aa bb cc dd ee ff 00 9b
+332 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+333 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x9c) 
+  SPDM Message:
+    0000: 14 e0 00 9c aa bb cc dd ee ff 00 9c
+334 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+335 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x9d) 
+  SPDM Message:
+    0000: 14 e0 00 9d aa bb cc dd ee ff 00 9d
+336 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+337 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x9e) 
+  SPDM Message:
+    0000: 14 e0 00 9e aa bb cc dd ee ff 00 9e
+338 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+339 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0x9f) 
+  SPDM Message:
+    0000: 14 e0 00 9f aa bb cc dd ee ff 00 9f
+340 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+341 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa0) 
+  SPDM Message:
+    0000: 14 e0 00 a0 aa bb cc dd ee ff 00 a0
+342 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+343 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa1) 
+  SPDM Message:
+    0000: 14 e0 00 a1 aa bb cc dd ee ff 00 a1
+344 (1796666402) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+345 (1796666402) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa2) 
+  SPDM Message:
+    0000: 14 e0 00 a2 aa bb cc dd ee ff 00 a2
+346 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+347 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa3) 
+  SPDM Message:
+    0000: 14 e0 00 a3 aa bb cc dd ee ff 00 a3
+348 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+349 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa4) 
+  SPDM Message:
+    0000: 14 e0 00 a4 aa bb cc dd ee ff 00 a4
+350 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+351 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa5) 
+  SPDM Message:
+    0000: 14 e0 00 a5 aa bb cc dd ee ff 00 a5
+352 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+353 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa6) 
+  SPDM Message:
+    0000: 14 e0 00 a6 aa bb cc dd ee ff 00 a6
+354 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+355 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa7) 
+  SPDM Message:
+    0000: 14 e0 00 a7 aa bb cc dd ee ff 00 a7
+356 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+357 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa8) 
+  SPDM Message:
+    0000: 14 e0 00 a8 aa bb cc dd ee ff 00 a8
+358 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+359 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xa9) 
+  SPDM Message:
+    0000: 14 e0 00 a9 aa bb cc dd ee ff 00 a9
+360 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+361 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xaa) 
+  SPDM Message:
+    0000: 14 e0 00 aa aa bb cc dd ee ff 00 aa
+362 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+363 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xab) 
+  SPDM Message:
+    0000: 14 e0 00 ab aa bb cc dd ee ff 00 ab
+364 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+365 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xac) 
+  SPDM Message:
+    0000: 14 e0 00 ac aa bb cc dd ee ff 00 ac
+366 (1796666403) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+367 (1796666403) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xad) 
+  SPDM Message:
+    0000: 14 e0 00 ad aa bb cc dd ee ff 00 ad
+368 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+369 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xae) 
+  SPDM Message:
+    0000: 14 e0 00 ae aa bb cc dd ee ff 00 ae
+370 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+371 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xaf) 
+  SPDM Message:
+    0000: 14 e0 00 af aa bb cc dd ee ff 00 af
+372 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+373 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb0) 
+  SPDM Message:
+    0000: 14 e0 00 b0 aa bb cc dd ee ff 00 b0
+374 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+375 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb1) 
+  SPDM Message:
+    0000: 14 e0 00 b1 aa bb cc dd ee ff 00 b1
+376 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+377 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb2) 
+  SPDM Message:
+    0000: 14 e0 00 b2 aa bb cc dd ee ff 00 b2
+378 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+379 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb3) 
+  SPDM Message:
+    0000: 14 e0 00 b3 aa bb cc dd ee ff 00 b3
+380 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+381 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb4) 
+  SPDM Message:
+    0000: 14 e0 00 b4 aa bb cc dd ee ff 00 b4
+382 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+383 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb5) 
+  SPDM Message:
+    0000: 14 e0 00 b5 aa bb cc dd ee ff 00 b5
+384 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+385 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb6) 
+  SPDM Message:
+    0000: 14 e0 00 b6 aa bb cc dd ee ff 00 b6
+386 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+387 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb7) 
+  SPDM Message:
+    0000: 14 e0 00 b7 aa bb cc dd ee ff 00 b7
+388 (1796666404) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+389 (1796666404) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb8) 
+  SPDM Message:
+    0000: 14 e0 00 b8 aa bb cc dd ee ff 00 b8
+390 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+391 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xb9) 
+  SPDM Message:
+    0000: 14 e0 00 b9 aa bb cc dd ee ff 00 b9
+392 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+393 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xba) 
+  SPDM Message:
+    0000: 14 e0 00 ba aa bb cc dd ee ff 00 ba
+394 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+395 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xbb) 
+  SPDM Message:
+    0000: 14 e0 00 bb aa bb cc dd ee ff 00 bb
+396 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+397 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xbc) 
+  SPDM Message:
+    0000: 14 e0 00 bc aa bb cc dd ee ff 00 bc
+398 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+399 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xbd) 
+  SPDM Message:
+    0000: 14 e0 00 bd aa bb cc dd ee ff 00 bd
+400 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+401 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xbe) 
+  SPDM Message:
+    0000: 14 e0 00 be aa bb cc dd ee ff 00 be
+402 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+403 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xbf) 
+  SPDM Message:
+    0000: 14 e0 00 bf aa bb cc dd ee ff 00 bf
+404 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+405 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc0) 
+  SPDM Message:
+    0000: 14 e0 00 c0 aa bb cc dd ee ff 00 c0
+406 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+407 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc1) 
+  SPDM Message:
+    0000: 14 e0 00 c1 aa bb cc dd ee ff 00 c1
+408 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+409 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc2) 
+  SPDM Message:
+    0000: 14 e0 00 c2 aa bb cc dd ee ff 00 c2
+410 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+411 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc3) 
+  SPDM Message:
+    0000: 14 e0 00 c3 aa bb cc dd ee ff 00 c3
+412 (1796666405) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+413 (1796666405) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc4) 
+  SPDM Message:
+    0000: 14 e0 00 c4 aa bb cc dd ee ff 00 c4
+414 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+415 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc5) 
+  SPDM Message:
+    0000: 14 e0 00 c5 aa bb cc dd ee ff 00 c5
+416 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+417 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc6) 
+  SPDM Message:
+    0000: 14 e0 00 c6 aa bb cc dd ee ff 00 c6
+418 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+419 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc7) 
+  SPDM Message:
+    0000: 14 e0 00 c7 aa bb cc dd ee ff 00 c7
+420 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+421 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc8) 
+  SPDM Message:
+    0000: 14 e0 00 c8 aa bb cc dd ee ff 00 c8
+422 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+423 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xc9) 
+  SPDM Message:
+    0000: 14 e0 00 c9 aa bb cc dd ee ff 00 c9
+424 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+425 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xca) 
+  SPDM Message:
+    0000: 14 e0 00 ca aa bb cc dd ee ff 00 ca
+426 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+427 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xcb) 
+  SPDM Message:
+    0000: 14 e0 00 cb aa bb cc dd ee ff 00 cb
+428 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+429 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xcc) 
+  SPDM Message:
+    0000: 14 e0 00 cc aa bb cc dd ee ff 00 cc
+430 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+431 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xcd) 
+  SPDM Message:
+    0000: 14 e0 00 cd aa bb cc dd ee ff 00 cd
+432 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+433 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xce) 
+  SPDM Message:
+    0000: 14 e0 00 ce aa bb cc dd ee ff 00 ce
+434 (1796666406) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+435 (1796666406) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xcf) 
+  SPDM Message:
+    0000: 14 e0 00 cf aa bb cc dd ee ff 00 cf
+436 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+437 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd0) 
+  SPDM Message:
+    0000: 14 e0 00 d0 aa bb cc dd ee ff 00 d0
+438 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+439 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd1) 
+  SPDM Message:
+    0000: 14 e0 00 d1 aa bb cc dd ee ff 00 d1
+440 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+441 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd2) 
+  SPDM Message:
+    0000: 14 e0 00 d2 aa bb cc dd ee ff 00 d2
+442 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+443 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd3) 
+  SPDM Message:
+    0000: 14 e0 00 d3 aa bb cc dd ee ff 00 d3
+444 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+445 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd4) 
+  SPDM Message:
+    0000: 14 e0 00 d4 aa bb cc dd ee ff 00 d4
+446 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+447 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd5) 
+  SPDM Message:
+    0000: 14 e0 00 d5 aa bb cc dd ee ff 00 d5
+448 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+449 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd6) 
+  SPDM Message:
+    0000: 14 e0 00 d6 aa bb cc dd ee ff 00 d6
+450 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+451 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd7) 
+  SPDM Message:
+    0000: 14 e0 00 d7 aa bb cc dd ee ff 00 d7
+452 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+453 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd8) 
+  SPDM Message:
+    0000: 14 e0 00 d8 aa bb cc dd ee ff 00 d8
+454 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+455 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xd9) 
+  SPDM Message:
+    0000: 14 e0 00 d9 aa bb cc dd ee ff 00 d9
+456 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+457 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xda) 
+  SPDM Message:
+    0000: 14 e0 00 da aa bb cc dd ee ff 00 da
+458 (1796666407) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+459 (1796666407) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xdb) 
+  SPDM Message:
+    0000: 14 e0 00 db aa bb cc dd ee ff 00 db
+460 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+461 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xdc) 
+  SPDM Message:
+    0000: 14 e0 00 dc aa bb cc dd ee ff 00 dc
+462 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+463 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xdd) 
+  SPDM Message:
+    0000: 14 e0 00 dd aa bb cc dd ee ff 00 dd
+464 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+465 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xde) 
+  SPDM Message:
+    0000: 14 e0 00 de aa bb cc dd ee ff 00 de
+466 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+467 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xdf) 
+  SPDM Message:
+    0000: 14 e0 00 df aa bb cc dd ee ff 00 df
+468 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+469 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe0) 
+  SPDM Message:
+    0000: 14 e0 00 e0 aa bb cc dd ee ff 00 e0
+470 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+471 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe1) 
+  SPDM Message:
+    0000: 14 e0 00 e1 aa bb cc dd ee ff 00 e1
+472 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+473 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe2) 
+  SPDM Message:
+    0000: 14 e0 00 e2 aa bb cc dd ee ff 00 e2
+474 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+475 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe3) 
+  SPDM Message:
+    0000: 14 e0 00 e3 aa bb cc dd ee ff 00 e3
+476 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+477 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe4) 
+  SPDM Message:
+    0000: 14 e0 00 e4 aa bb cc dd ee ff 00 e4
+478 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+479 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe5) 
+  SPDM Message:
+    0000: 14 e0 00 e5 aa bb cc dd ee ff 00 e5
+480 (1796666408) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+481 (1796666408) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe6) 
+  SPDM Message:
+    0000: 14 e0 00 e6 aa bb cc dd ee ff 00 e6
+482 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+483 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe7) 
+  SPDM Message:
+    0000: 14 e0 00 e7 aa bb cc dd ee ff 00 e7
+484 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+485 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe8) 
+  SPDM Message:
+    0000: 14 e0 00 e8 aa bb cc dd ee ff 00 e8
+486 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+487 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xe9) 
+  SPDM Message:
+    0000: 14 e0 00 e9 aa bb cc dd ee ff 00 e9
+488 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+489 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xea) 
+  SPDM Message:
+    0000: 14 e0 00 ea aa bb cc dd ee ff 00 ea
+490 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+491 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xeb) 
+  SPDM Message:
+    0000: 14 e0 00 eb aa bb cc dd ee ff 00 eb
+492 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+493 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xec) 
+  SPDM Message:
+    0000: 14 e0 00 ec aa bb cc dd ee ff 00 ec
+494 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+495 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xed) 
+  SPDM Message:
+    0000: 14 e0 00 ed aa bb cc dd ee ff 00 ed
+496 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+497 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xee) 
+  SPDM Message:
+    0000: 14 e0 00 ee aa bb cc dd ee ff 00 ee
+498 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+499 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xef) 
+  SPDM Message:
+    0000: 14 e0 00 ef aa bb cc dd ee ff 00 ef
+500 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+501 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf0) 
+  SPDM Message:
+    0000: 14 e0 00 f0 aa bb cc dd ee ff 00 f0
+502 (1796666409) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+503 (1796666409) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf1) 
+  SPDM Message:
+    0000: 14 e0 00 f1 aa bb cc dd ee ff 00 f1
+504 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+505 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf2) 
+  SPDM Message:
+    0000: 14 e0 00 f2 aa bb cc dd ee ff 00 f2
+506 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+507 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf3) 
+  SPDM Message:
+    0000: 14 e0 00 f3 aa bb cc dd ee ff 00 f3
+508 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+509 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf4) 
+  SPDM Message:
+    0000: 14 e0 00 f4 aa bb cc dd ee ff 00 f4
+510 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+511 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf5) 
+  SPDM Message:
+    0000: 14 e0 00 f5 aa bb cc dd ee ff 00 f5
+512 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+513 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf6) 
+  SPDM Message:
+    0000: 14 e0 00 f6 aa bb cc dd ee ff 00 f6
+514 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+515 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf7) 
+  SPDM Message:
+    0000: 14 e0 00 f7 aa bb cc dd ee ff 00 f7
+516 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+517 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf8) 
+  SPDM Message:
+    0000: 14 e0 00 f8 aa bb cc dd ee ff 00 f8
+518 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+519 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xf9) 
+  SPDM Message:
+    0000: 14 e0 00 f9 aa bb cc dd ee ff 00 f9
+520 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+521 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xfa) 
+  SPDM Message:
+    0000: 14 e0 00 fa aa bb cc dd ee ff 00 fa
+522 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+523 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xfb) 
+  SPDM Message:
+    0000: 14 e0 00 fb aa bb cc dd ee ff 00 fb
+524 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+525 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xfc) 
+  SPDM Message:
+    0000: 14 e0 00 fc aa bb cc dd ee ff 00 fc
+526 (1796666410) MCTP(5) RSP->REQ SPDM(14, 0x7f) SPDM_ERROR (ErrCode=0x01(InvalidRequset), ErrData=0x00) 
+  SPDM Message:
+    0000: 14 7f 01 00
+527 (1796666410) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x00(), MeasOp=0xfd) 
+  SPDM Message:
+    0000: 14 e0 00 fd aa bb cc dd ee ff 00 fd
+528 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000087) 
+  SPDM Message:
+    0000: 14 60 00 00 01 87 00 00 fd 01 83 00 84 80 00 fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0020: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0040: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0060: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd 08 0a 98 09 9f 06 60 45 2c 6d 82 83 0e c1 33 63 af
+    00a0: 6f ce c6 b4 c7 19 1d 17 e3 da a3 67 88 76 12 00 00 aa bb cc dd ee ff 00 fd
+529 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0xfe, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 fe 2d c6 bc 9b 9e 72 90 37 fa af 3a 1f 01 b6 a4 59 9d b6 91 d6 76 33 22 d6 97 dd 7a 7d
+    0020: d0 7f 34 61 00 aa bb cc dd ee ff 00 fe
+530 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000017, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 17 00 00 fe 01 13 00 85 10 00 3f 00 00 00 04 00 00 00 1f 00 00 00 11 00 00 00 1c
+    0020: 46 3d 1e f0 db 90 62 e0 7a bf 58 0f 50 d1 81 d7 2b 1a 2d 73 9a 47 cd 66 ae 39 6e 37 0f 24 88 00
+    0040: 00 aa bb cc dd ee ff 00 fe 3a 5f ba d8 65 b9 b3 07 49 3a 20 ff 76 eb 8b 18 33 16 42 5b a0 cd 1e
+    0060: d9 45 fc 9b 47 82 76 6d e3 b3 10 a8 b3 de 85 c0 77 58 a0 5f d6 b6 23 50 23 c3 d3 dd 95 dd 3d 3d
+    0080: 7b 5b 3c 19 15 1d 9c d1 75 6a 64 52 79 de 5d 3c e2 bd d7 fa 08 eb 36 4f fe f3 4e 21 62 c6 01 19
+    00a0: cd f9 85 ac c2 86 3e b4 e6
+531 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0x01, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 01 0c d6 1c 2d 1c 70 78 87 23 83 e6 28 c9 2a c1 5c 63 06 cd 12 ec a6 97 93 15 3d eb d9
+    0020: 97 60 55 42 00 aa bb cc dd ee ff 00 01
+532 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 37 00 00 01 01 33 00 00 30 00 a1 d6 75 5d 00 a6 6c 12 e3 b5 f8 fe 51 44 41 59 4e
+    0020: d8 6e 8a 82 1d dc 55 b2 96 1f a7 1b 6d 8a 12 f8 f4 25 88 b7 c5 d8 36 2b 22 c6 dd 53 29 50 dc af
+    0040: 16 40 43 9c a8 63 f1 ac 68 88 df 7a 74 49 74 6c 32 02 a3 21 34 bb 7c ce 67 91 dd ba 75 6b c3 00
+    0060: 00 aa bb cc dd ee ff 00 01 6f 86 57 ef dd c8 f0 06 ff 59 ad 81 e5 97 81 6e 76 b4 76 52 a7 1e 7c
+    0080: 9b e1 f7 d3 55 32 60 92 8b 2f bc 88 fe 4a cb 03 81 ec e2 86 03 80 03 e6 f1 c7 e9 83 4b 85 28 68
+    00a0: db e7 bc 27 cc 02 aa d7 9a a1 b6 4e 1d a5 e8 d9 38 48 6b 52 58 21 b1 d1 3b ff 8d b0 c2 c1 af fb
+    00c0: 26 36 f6 ab 66 fa f4 0d 4d
+533 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0x02, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 02 a7 a7 02 97 58 57 71 c2 79 1a c1 62 9e 64 02 66 49 f8 18 92 b0 f2 2e c0 46 d9 d7 29
+    0020: 5a a5 2d 7e 00 aa bb cc dd ee ff 00 02
+534 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 37 00 00 02 01 33 00 01 30 00 54 2d d4 0a 5c 22 4d c4 e7 05 82 0d 38 4f 38 c0 d5
+    0020: 9b 79 e1 28 e6 2a 79 72 32 01 0b 55 42 58 78 17 2b ed f2 68 d7 4a 0c 68 9d 9d 7c be 33 cf 86 d6
+    0040: 67 c7 7e df ea 5c 3b 76 7d 80 7b 71 82 b5 9a 0b e3 91 b2 12 56 6a 49 98 7d 7d 80 39 20 50 65 00
+    0060: 00 aa bb cc dd ee ff 00 02 db d1 3d 7d fa 07 17 97 bf 70 5b 5c 30 70 02 44 0f 0d 08 9b 6f a3 39
+    0080: 19 46 e6 fe 05 bf da a8 bc ab b4 84 88 c3 f6 8c fa 9c 99 49 1a 92 3d 79 e0 09 79 da 49 81 6f 84
+    00a0: 28 d1 6a 2e 99 84 31 37 2a e5 09 18 c8 e2 32 a2 31 19 0f 46 06 3b b8 4c 91 5e 2f 88 fa 22 4a c5
+    00c0: 9b 49 ef 63 0e 9b c9 32 37
+535 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0x03, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 03 4b d0 92 50 c4 00 f6 88 81 92 88 85 d6 3d 90 06 4d db 8b 09 17 1c c0 dc e7 d2 73 50
+    0020: ac 2d 28 c1 00 aa bb cc dd ee ff 00 03
+536 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 37 00 00 03 01 33 00 02 30 00 95 f8 56 71 91 2f 24 98 89 51 d8 1b b4 37 44 cf 8e
+    0020: c3 3b 0f 86 ca 9d 76 48 47 79 38 5a 82 2e 9d 81 f1 4f 4d 55 10 89 4b 44 24 2b 1b 83 a2 a2 c8 9d
+    0040: 07 8a cd 54 5d eb f5 3f 8d 75 ed 67 fd 3d 95 d6 2e d5 ce 61 cd d3 50 12 9d dc e9 0c f4 07 fc 00
+    0060: 00 aa bb cc dd ee ff 00 03 1b c3 70 40 70 99 ad 83 d0 45 1d c5 17 87 e7 9f a0 ca 5f 4a 8c 15 8e
+    0080: 6e ab cb 0c d5 88 7f c7 3e 70 52 5c 94 52 5e 57 89 13 99 9c b8 44 45 41 8d 7d 63 f5 bd a3 d0 f3
+    00a0: ed a3 ad e0 fe de da a6 22 b0 b4 af 93 f9 a0 a6 b8 8d ab 65 0b bd dc 24 5d d7 d3 e5 b6 bd 84 c7
+    00c0: e2 ca 19 fc 7b 30 4e 6c 53
+537 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0x04, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 04 4c 2d 40 fa 14 d7 34 12 3a 3d 21 62 a1 c8 78 be 04 90 47 5e 54 6c 8d 75 57 36 6e a6
+    0020: e5 b2 05 33 00 aa bb cc dd ee ff 00 04
+538 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 37 00 00 04 01 33 00 03 30 00 cd 4d da 8e b0 5d 30 be 81 09 57 e9 4a 9e b0 3e 20
+    0020: 70 4b 88 76 6c 81 5e 97 2f d9 74 cf 3e f2 c2 89 ec 03 50 8b de 94 45 3f f0 1b 17 c2 69 8a 90 16
+    0040: d4 a6 2e 15 bd bd f4 17 78 f3 4e 7f 7e 51 3f 57 ec e8 ed f1 67 16 12 40 37 cc 08 95 a3 16 65 00
+    0060: 00 aa bb cc dd ee ff 00 04 18 9a b3 10 11 f1 9b 48 0f 5b b7 0a e0 24 58 d7 65 1e 2a 07 98 9d e0
+    0080: f1 d9 53 5e 64 59 51 b7 fb 60 70 f0 ca a5 ec 81 75 43 c3 4b 3f 79 ed f6 c7 26 45 6a 5d 73 ab eb
+    00a0: fb 8e 7b 94 52 3a f5 46 64 dc 51 e3 5d dd 53 e6 50 d6 18 c7 96 75 9d 47 89 92 0e 57 7b 7e d3 ff
+    00c0: f4 80 2a 9e 87 78 d0 ca 97
+539 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0x10, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 10 9b 82 20 77 15 e0 0f 8f ca 6a fa bf 08 0f 58 f5 4f e9 5e 34 ad 1c 40 6b b9 7d 6c cd
+    0020: 77 89 f7 41 00 aa bb cc dd ee ff 00 10
+540 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x0000000f, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 0f 00 00 10 01 0b 00 87 08 00 07 00 00 00 00 00 00 00 77 05 2b 18 91 20 54 41 c9
+    0020: 99 06 bb 40 30 60 b2 8d b4 61 4a 14 89 27 97 1e 05 2a 84 5b 43 0f ec 00 00 aa bb cc dd ee ff 00
+    0040: 10 be 1e 82 9b 72 5c 55 a5 88 7e 1d 4c 0b 4c 1b 39 aa 41 c2 48 26 45 8f 48 2b 47 2e 00 95 91 d7
+    0060: aa ea 14 e0 12 77 88 7a 03 56 7b 76 8e 2b cc 66 ae e7 0d d7 e0 51 c5 c8 c0 9e 96 cd f9 7a 6d fc
+    0080: 59 1d 21 aa 0c b6 f4 c8 cf 21 60 85 f5 79 f1 77 94 85 df 8f 0d 61 c3 68 78 09 27 7d 55 69 55 29
+    00a0: 33
+541 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0x11, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 11 94 4c 95 71 5b 9f b6 1d 50 07 a5 e2 f5 de 8b b8 86 c9 be 17 6c 1d f0 ed bd f6 94 9c
+    0020: a7 cb 4b b9 00 aa bb cc dd ee ff 00 11
+542 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000037, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 37 00 00 11 01 33 00 08 30 00 f0 a9 50 2b bd b0 57 b9 4c 26 e8 80 5c 50 7d 20 dc
+    0020: 7a 4a fc 4f 0f ff 25 f6 03 01 26 40 0c 18 0b 8f c0 41 a9 2f 12 69 0f ab f7 0d 56 15 96 6e 5b 2c
+    0040: ec 79 f9 cd 6f aa e7 b4 35 bb f3 4f c0 e5 f7 c1 ee 22 c6 f1 f9 45 21 5f 88 8e 73 e8 c0 b7 9c 00
+    0060: 00 aa bb cc dd ee ff 00 11 fc 50 37 74 7f fc 6a e8 bf 14 85 ae 81 e9 e2 f0 68 58 e3 f1 be a9 9c
+    0080: a1 f3 b7 7d da db ec 32 1b f4 9d e5 69 71 26 f0 f6 76 c5 13 77 26 54 1e 0f a2 ef 3a 39 3c 0a e8
+    00a0: 00 04 d1 3c 95 a4 06 7e 2a 4f 61 65 47 bc 1f c9 83 8e c5 31 b4 87 58 4e 45 d7 58 22 59 42 87 9b
+    00c0: b7 46 df 62 66 4a 1f 4b 7f
+543 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0xfd, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 fd d6 53 8d ac e1 91 8e 0a 78 35 77 24 ca 17 db 66 6e b6 27 ef 88 c8 5b 1b 36 77 16 81
+    0020: 68 17 8e 0e 00 aa bb cc dd ee ff 00 fd
+544 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000087, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 87 00 00 fd 01 83 00 84 80 00 fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0020: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0040: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0060: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+    0080: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd 9b 81 16 0d 88 52 98 33 39 e6 7f fa 10 80 2d 69 b1
+    00a0: 03 00 95 2a 9b 56 ba 0a fc b8 15 5e 19 dd f3 00 00 aa bb cc dd ee ff 00 fd 0a 2f 72 2b 05 4b af
+    00c0: 5f c3 6c 8a 39 91 2a 34 fe d6 71 a2 d9 58 cb 4a 0b 30 5b a5 8d b2 0b 48 ac 58 9d 1e 9b fc 99 ea
+    00e0: 80 e5 b3 b9 f4 ab 4a c3 4d 43 e2 00 b4 13 9f 0c 38 34 b9 1b bb 50 57 a7 14 8e 10 f2 f7 ab df e4
+    0100: fd 95 36 09 ae fc 33 d4 5f 31 3c 21 20 e3 81 86 8c f6 19 8d 0f 37 7b 08 cc
+545 (1796666411) MCTP(5) REQ->RSP SPDM(14, 0xe0) SPDM_GET_MEASUREMENTS (Attr=0x01(GenSig), MeasOp=0xfe, SlotID=0x00) 
+  SPDM Message:
+    0000: 14 e0 01 fe de e2 dc 7c 3d a8 cf e9 bf 31 52 1e 83 07 fd c6 b2 70 0d d5 36 a9 27 3c b3 73 18 b3
+    0020: a1 b6 3a 71 00 aa bb cc dd ee ff 00 fe
+546 (1796666411) MCTP(5) RSP->REQ SPDM(14, 0x60) SPDM_MEASUREMENTS (NumOfBlocks=0x01, MeasRecordLen=0x00000017, ContentChange=0x20(NoChange), SlotID=0x00) 
+  SPDM Message:
+    0000: 14 60 00 20 01 17 00 00 fe 01 13 00 85 10 00 3f 00 00 00 04 00 00 00 1f 00 00 00 11 00 00 00 3e
+    0020: 45 21 98 94 ad 2c 16 3c c4 55 b3 90 87 43 be 45 09 17 37 4d b0 05 8d 25 1f af ab 57 1d 56 f8 00
+    0040: 00 aa bb cc dd ee ff 00 fe 2f 08 61 da c0 c4 d5 7b 2e 23 49 ae 7c 48 0b b7 58 1d ab 1e fc 1b c5
+    0060: bd fa 50 32 0d fb 83 88 a8 2e dc 44 34 19 97 28 a9 9b 80 d8 03 be b4 d6 79 92 fe 78 36 be ed dd
+    0080: 55 0f 48 85 5f 2a 89 a6 08 76 33 f5 69 f5 54 05 b7 29 c1 ea 7a d8 64 97 f4 e1 15 f3 50 c1 dc d2
+    00a0: d1 70 e0 82 ac 23 68 40 2a

@@ -1,0 +1,249 @@
+{
+  "schema": "mctp-spdm-pqc/provenance/v1",
+  "run": {
+    "run_id": "w14-rc-ab-20261207T175944Z",
+    "name": "w14-rc-ab",
+    "flavor": "pqc",
+    "started_at": "2026-12-07T17:59:44Z",
+    "host_os": "Ubuntu 24.04.4 LTS",
+    "host_kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "host_arch": "x86_64",
+    "host_nproc": "8",
+    "gcc": "13.3.0",
+    "python": "3.12.3",
+    "openssl_cli": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "repo_commit": "2f7599304338481e036f0eedd405698b05cfe236",
+    "repo_dirty": "false",
+    "device_patch_applied": "yes",
+    "crypto_backend": "openssl (vendored by libspdm, statically linked)",
+    "crypto_openssl_version": "3.5.5",
+    "crypto_openssl_commit": "67b5686b4419b4cb8caa502711c41815f5279751",
+    "controlled_flags": "--ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST,CERT,CHAL,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE",
+    "arm_sets": "ab",
+    "arm_A0_all_verdict": "as-declared",
+    "arm_A0_obo_verdict": "as-declared",
+    "arm_P2_all_verdict": "as-declared",
+    "arm_P2_obo_verdict": "as-declared",
+    "finished_at": "2026-12-07T18:00:41Z"
+  },
+  "upstream": {
+    "flavor": "pqc",
+    "spdm_emu": "5f01d2f38931e7c75388a43932d6569b4743b7b8",
+    "spdm_emu_short": "5f01d2f",
+    "spdm_emu_ref": "4.0.0-rc",
+    "libspdm": "8a92317f9510543b1a31d849c80cadbc23a5593d",
+    "libspdm_short": "8a92317",
+    "libspdm_ref": "4.0.0-rc",
+    "libspdm_pinned_by": "spdm-emu submodule pointer",
+    "libspdm_version": "libspdm version 4.0.0 (release candidate)",
+    "crypto": "openssl",
+    "crypto_openssl_vendored": "67b5686b4419b4cb8caa502711c41815f5279751",
+    "crypto_openssl_version": "3.5.5",
+    "arch": "x64",
+    "target": "Release",
+    "toolchain": "GCC",
+    "cflags": "",
+    "cc": "13.3.0",
+    "cmake": "3.28.3",
+    "host": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "built_at": "2026-08-11T05:18:34Z",
+    "device_patch_patch": "device/meas-from-file.patch",
+    "device_patch_patch_sha256": "6c5d8519397c59e848fb2e376c3f6fe589f6bf144515c8ee148b7c1f965aba85",
+    "device_patch_module_c_sha256": "a36353f06a39b46aedfeb277b0155366bcc64a4383664fb0e4aa54c9eb07617d",
+    "device_patch_module_h_sha256": "3d7740a01269f6ab6a8c560a0f23964e85c4e721316945385edcbf06b0012651",
+    "device_patch_meas_c_pre_sha256": "74d38f39bed2e12ac03977ce09da8984ad182081b48e37144a0ea981bcac9304",
+    "device_patch_meas_c_post_sha256": "390b83f7f558056beb5aba9ef925cbc381f6253b770ec1c491ce3cc27c8dfaac",
+    "device_patch_libspdm": "8a92317f9510543b1a31d849c80cadbc23a5593d",
+    "device_patch_env_var": "SPDM_MEASUREMENTS_FILE",
+    "device_patch_applied_at": "2026-09-01T05:43:56Z",
+    "spdm_dump_tool": "spdm-dump",
+    "spdm_dump_spdm_dump": "9d91f21e21ad56f842affa30361b2807ea9c8e22",
+    "spdm_dump_spdm_dump_short": "9d91f21",
+    "spdm_dump_libspdm": "8a92317f9510543b1a31d849c80cadbc23a5593d",
+    "spdm_dump_libspdm_version": "libspdm version 4.0.0 (release candidate)",
+    "spdm_dump_built_at": "2026-08-11T05:46:07Z"
+  },
+  "commands": [
+    "./spdm_responder_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ALL --asym ECDSA_P384 --dhe SECP_384_R1 --pqc_asym NONE --kem NONE",
+    "./spdm_requester_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ALL --asym ECDSA_P384 --dhe SECP_384_R1 --pqc_asym NONE --kem NONE --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/A0-all.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/A0-all.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/A0-all.pcap -x",
+    "./spdm_responder_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ONE_BY_ONE --asym ECDSA_P384 --dhe SECP_384_R1 --pqc_asym NONE --kem NONE",
+    "./spdm_requester_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ONE_BY_ONE --asym ECDSA_P384 --dhe SECP_384_R1 --pqc_asym NONE --kem NONE --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/A0-obo.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/A0-obo.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/A0-obo.pcap -x",
+    "./spdm_responder_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ALL --asym NONE --dhe NONE --pqc_asym ML_DSA_65 --kem ML_KEM_768 --pqc_first TRUE",
+    "./spdm_requester_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ALL --asym NONE --dhe NONE --pqc_asym ML_DSA_65 --kem ML_KEM_768 --pqc_first TRUE --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/P2-all.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/P2-all.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/P2-all.pcap -x",
+    "./spdm_responder_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ONE_BY_ONE --asym NONE --dhe NONE --pqc_asym ML_DSA_65 --kem ML_KEM_768 --pqc_first TRUE",
+    "./spdm_requester_emu --ver 1.4 --sec_ver 1.2 --hash SHA_384 --meas_hash SHA_384 --aead AES_256_GCM --other_param OPAQUE_FMT_1 --key_schedule HMAC_HASH --meas_att HASH --meas_sum ALL --slot_id 0 --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --basic_mut_auth NO --mut_auth NO --req_asym ECDSA_P384 --req_pqc_asym NONE --meas_op ONE_BY_ONE --asym NONE --dhe NONE --pqc_asym ML_DSA_65 --kem ML_KEM_768 --pqc_first TRUE --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/P2-obo.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/P2-obo.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-rc-ab-20261207T175944Z/P2-obo.pcap -x"
+  ],
+  "artifacts": [
+    {
+      "path": "A0-all.cmdline.txt",
+      "bytes": 1422,
+      "sha256": "e727948c572b3d1cb46da33ff7d3b1b0c7bffc862f6b9eebd0921b8e0597798d"
+    },
+    {
+      "path": "A0-all.decode.txt",
+      "bytes": 3229,
+      "sha256": "2a831f3e7467a00c19c8c1ac104600282612d8914e8b0f4b7e4623c7644b9c2a"
+    },
+    {
+      "path": "A0-all.fields.json",
+      "bytes": 17879,
+      "sha256": "867c33238a2c1099221a9ebdabb6f0053f75d975a98c82509bd0452f8b347535"
+    },
+    {
+      "path": "A0-all.hex.txt",
+      "bytes": 25088,
+      "sha256": "42a04db7e7adc52048b36e07a0a24c6ce2bdcba1d377fc0945e47243e61afe6e"
+    },
+    {
+      "path": "A0-all.pcap",
+      "bytes": 6935,
+      "sha256": "103a41760e8fc38225b5c547ed3310a517e6b05935cb4c043b1ad80493126a81"
+    },
+    {
+      "path": "A0-all.req.log",
+      "bytes": 417,
+      "sha256": "455a4c2dca9783a07ff77e3cc4f7ccf02e8ad56b2c3129beb13c1e21cffd23ef"
+    },
+    {
+      "path": "A0-all.rsp.log",
+      "bytes": 415,
+      "sha256": "521004182a47e2684923818d8fc86e6b13c7aaa5781c51210655452198753a20"
+    },
+    {
+      "path": "A0-obo.cmdline.txt",
+      "bytes": 1436,
+      "sha256": "74d8c7c88144163fb99bc1b78896d7687a713796d5837906db7a29efdc65e07c"
+    },
+    {
+      "path": "A0-obo.decode.txt",
+      "bytes": 57452,
+      "sha256": "7d609a4baabd863a305d98e6d915383e063f604d9bfa05a7dcbbfdcbf8e46469"
+    },
+    {
+      "path": "A0-obo.fields.json",
+      "bytes": 26059,
+      "sha256": "825ec811130a754e5f032fb7283ce49dd5fe884651ddcf23f5ed66e58db0b806"
+    },
+    {
+      "path": "A0-obo.hex.txt",
+      "bytes": 112819,
+      "sha256": "ded9f6ce46356d7a5299478acca9b29397b3b13853184563d1742dd27caf693d"
+    },
+    {
+      "path": "A0-obo.pcap",
+      "bytes": 24347,
+      "sha256": "32727ffc652d1e1a6f0a6797230c072693094b5500b6a4eff603c1a702234db7"
+    },
+    {
+      "path": "A0-obo.req.log",
+      "bytes": 417,
+      "sha256": "f9bead075a298a091814fdbc403b252bc4631831e7a82451f5ac14d930eeb8c2"
+    },
+    {
+      "path": "A0-obo.rsp.log",
+      "bytes": 415,
+      "sha256": "070387b796fd4bea3b6820e69912ebdb6c676847166cf2f4f350ddf95bc8bf74"
+    },
+    {
+      "path": "BUILD_PIN.spdm-dump.txt",
+      "bytes": 227,
+      "sha256": "215d83f718731633df540ab58a5938a159d12b23519c0fb7855c6e7d978e3bfa"
+    },
+    {
+      "path": "BUILD_PIN.txt",
+      "bytes": 573,
+      "sha256": "adbb98c93c57d87b75e10cfd28f717efde375ef6f2e1ab74a8ae8f355c16bd84"
+    },
+    {
+      "path": "DEVICE_PATCH.txt",
+      "bytes": 612,
+      "sha256": "2a99e12ba3671325b1cea603acbc1d7eecf7eee946e7fddbd43c15fb4521856e"
+    },
+    {
+      "path": "P2-all.cmdline.txt",
+      "bytes": 1450,
+      "sha256": "119533d8d45814098fe83bf4903d74021db472a2a0f13c700ae52ba1f98781cd"
+    },
+    {
+      "path": "P2-all.decode.txt",
+      "bytes": 2924,
+      "sha256": "a76ca395e8df9df29c0ce16e81bf649c51fd2b6ef039f7ebb866a33db0818074"
+    },
+    {
+      "path": "P2-all.fields.json",
+      "bytes": 7494,
+      "sha256": "b022c96358a10f5ddd54d6454b51e308a844d5143967d1b6e31145e3c9bdf6b5"
+    },
+    {
+      "path": "P2-all.hex.txt",
+      "bytes": 47561,
+      "sha256": "66e456726af9927f2c3bec49ab716a2581dc196ebc8296fd242d8f87ba3430cb"
+    },
+    {
+      "path": "P2-all.pcap",
+      "bytes": 59726,
+      "sha256": "d663debf50260357bacbd9b69b69898111ddcb71ce3fad3336ad12ee8ba89758"
+    },
+    {
+      "path": "P2-all.req.log",
+      "bytes": 434,
+      "sha256": "35d8f7b15ea5d0236afe73ecc1cbeb68806206985beb07de8fc006feaaea0a6d"
+    },
+    {
+      "path": "P2-all.rsp.log",
+      "bytes": 432,
+      "sha256": "c69f52101e3fe24b23e6a69f0723111f66af3768b79fe094ac63c48980e19053"
+    },
+    {
+      "path": "P2-obo.cmdline.txt",
+      "bytes": 1464,
+      "sha256": "75a38329a5168881efea107e72f1011c602858c05713ea51f832ef5bb2048f83"
+    },
+    {
+      "path": "P2-obo.decode.txt",
+      "bytes": 2924,
+      "sha256": "2d8dd88f9d2ed396f19caa7d6365b3fc1e8ba7da16f5f0936949b20506e581f2"
+    },
+    {
+      "path": "P2-obo.fields.json",
+      "bytes": 7494,
+      "sha256": "cb9d491565d0155b763586252fce161f280c690c44fcd9d0eddccfae79aa1a66"
+    },
+    {
+      "path": "P2-obo.hex.txt",
+      "bytes": 47561,
+      "sha256": "e61010c2246f8a33e3516284f026901054e601a4ba59d245f35c88fca6a936a7"
+    },
+    {
+      "path": "P2-obo.pcap",
+      "bytes": 102842,
+      "sha256": "047212d7e8debd7a0ad36f310e3a4ca229ea41e8a8031d7c405ac5a8805b3028"
+    },
+    {
+      "path": "P2-obo.req.log",
+      "bytes": 434,
+      "sha256": "c5c5520cd467c772631fe17c3bfaa7dca91d3d08f9deb0af97ded5577a1fd0a4"
+    },
+    {
+      "path": "P2-obo.rsp.log",
+      "bytes": 432,
+      "sha256": "ab65c23679731a7ef775f95f262068ba84addca9e6f2ffb9ead44c578e7f1578"
+    },
+    {
+      "path": "arms.tsv",
+      "bytes": 972,
+      "sha256": "927a2ebeef4255f5502847a6c34fe0c2061558c38ef8decf7b2bf5de1a1016be"
+    }
+  ],
+  "artifact_count": 32,
+  "artifact_bytes": 563886
+}
