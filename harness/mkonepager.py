@@ -285,10 +285,15 @@ def render() -> str:
                for side in ("SENDER", "RECEIVER")):
         raise Missing(f"{sweep.name}/manifest.json does not raise both buffer sizes; "
                       "the footer says it does")
-    pin = (REPO / "third_party" / f"spdm-emu-{bt['flavor']}.pin").read_text(encoding="utf-8")
-    openssl = re.search(r"^crypto-openssl-version=(\S+)", pin, re.M)
-    if not openssl:
-        raise Missing(f"third_party/spdm-emu-{bt['flavor']}.pin names no OpenSSL version")
+    # The OpenSSL the page names is the one its numbers were computed with: the
+    # matrix run's own record, which the footer already ties to Table 1's build.
+    # Until 2026-12-08 this was read from the pin of the day, and the two
+    # agreed; at the 4.0.0 pin the page named the rc's libspdm beside the
+    # release's OpenSSL, a pair that never existed (docs/decisions/0013).
+    run_meta = json.loads((matrix / "manifest.json").read_text(encoding="utf-8")).get("run") or {}
+    openssl_version = run_meta.get("crypto_openssl_version")
+    if not openssl_version:
+        raise Missing(f"{matrix.name}/manifest.json names no OpenSSL version")
 
     # Sentences below state these as facts; if the data stops supporting one,
     # the page refuses to render rather than print it.
@@ -389,7 +394,7 @@ def render() -> str:
          "我做的：tamper harness 與在傳輸中改一個位元組的 proxy、pcap 分析器（pcapstat、fields、"
          "pcapcount）、RATS 流水線（COSE 簽署的 CoRIM 參考值 → OPA 政策 → 判定）、把三類 2026 "
          "advisory 寫成會失敗的負面測試、上游變更。不是我做的：SPDM 協定、chunking、後量子演算法"
-         f"（libspdm {bt['libspdm_ref']} 與 OpenSSL {openssl.group(1)}）、DMTF 的一致性測試套件。"),
+         f"（libspdm {bt['libspdm_ref']} 與 OpenSSL {openssl_version}）、DMTF 的一致性測試套件。"),
         ("最難的一題",
          "拿到量測值之後要跟什麼比？那不在 SPDM 的範圍，是 RATS（RFC 9334）。我把範例政策的 SVN "
          "檢查從「相等」改成「不低於參考值」：合法升級通過、降到參考值以下被拒。代價寫在旁邊：沒有"

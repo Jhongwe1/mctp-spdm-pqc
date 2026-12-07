@@ -218,7 +218,7 @@ CHECKS = [
     # label, why it matters, how, baseline
     ("libspdm release", "is there a final 4.0.0 to re-pin to", libspdm_release,
      "newest 4.0.0-rc2, newest non-prerelease 3.8.3"),
-    ("spdm-emu newest tag", "the pqc flavor is pinned to 4.0.0-rc = 5f01d2f", emu_tag,
+    ("spdm-emu newest tag", "on the baseline date the pqc flavor was pinned to 4.0.0-rc = 5f01d2f", emu_tag,
      "4.0.0-rc2 = eff07cf"),
     ("spdm-emu main", "#526/#527 are based on it; a move may need a rebase", lambda: head("emu_main"),
      "eff07cf"),

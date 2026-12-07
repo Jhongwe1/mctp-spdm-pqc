@@ -1,0 +1,58 @@
+{
+  "_what_this_is": [
+    "Each published run beside the run that repeated it, and each capture or",
+    "case of the pair that is EXPECTED to differ, with the reason.",
+    "",
+    "python3 harness/compare_runs.py --check   compares every pair, message by",
+    "message (tamper runs by verdict), and fails on a difference not listed",
+    "here AND on a listed difference that has gone. verify_repo.sh runs it.",
+    "",
+    "The published runs stay what the published numbers are derived from;",
+    "their pin was 4.0.0-rc. Why the numbers keep that version, and what the",
+    "4.0.0 pin changed and why: docs/decisions/0013."
+  ],
+  "adr": "docs/decisions/0013-the-pin-moves-to-the-release.md",
+  "pairs": [
+    {
+      "what": "--slot_count 1 is inert in the ab set: the same build, without the flag",
+      "published": "bench/data/w7-pqc-ab-20260914T073732Z",
+      "remeasured": "bench/data/w14-rc-ab-20261207T175944Z",
+      "differ": {}
+    },
+    {
+      "what": "--slot_count 1 is inert in the matrix, vca and nochunk sets: the same build, without the flag",
+      "published": "bench/data/w8-pqc-matrix-20260914T131557Z",
+      "remeasured": "bench/data/w14-rc-matrix-20261207T180041Z",
+      "differ": {}
+    },
+    {
+      "what": "Table 2's A/B arms at the 4.0.0 pin",
+      "published": "bench/data/w7-pqc-ab-20260914T073732Z",
+      "remeasured": "bench/data/w14-pqc-ab-20261207T210259Z",
+      "differ": {}
+    },
+    {
+      "what": "the matrix at the 4.0.0 pin",
+      "published": "bench/data/w8-pqc-matrix-20260914T131557Z",
+      "remeasured": "bench/data/w14-pqc-matrix-20261207T210357Z",
+      "differ": {
+        "S1-all": "SLH-DSA completes at 4.0.0: libspdm #4268 (b068d55) stopped the sample from signing with slot 4's key; with it reverted, S1 stops after the same 42 messages as at the rc",
+        "S1-obo": "the same change as S1-all",
+        "P2-nochunk": "ERROR(ResponseTooLarge) to GET_CERTIFICATE since libspdm #4103 (34b108c): the responder sizes the portion by its buffer, not by what it can send (libspdm #3754); candidate 49"
+      }
+    },
+    {
+      "what": "the DataTransferSize sweep: the retired pqc-dts flavor's patch, then upstream's --data_transfer_size on the plain 4.0.0 build",
+      "published": "bench/data/w8-dts-sweep-20260929T142215Z",
+      "remeasured": "bench/data/w14-dts-sweep-20261207T210708Z",
+      "differ": {}
+    },
+    {
+      "what": "Table 1's verdicts at the 4.0.0 pin",
+      "published": "bench/data/w5-tamper-20260910T092621Z",
+      "remeasured": "bench/data/w14-tamper-20261207T210741Z",
+      "mode": "verdicts",
+      "differ": {}
+    }
+  ]
+}

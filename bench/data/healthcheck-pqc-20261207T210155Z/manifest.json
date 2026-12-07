@@ -1,0 +1,137 @@
+{
+  "schema": "mctp-spdm-pqc/provenance/v1",
+  "run": {
+    "run_id": "healthcheck-pqc-20261207T210155Z",
+    "name": "healthcheck-pqc",
+    "flavor": "pqc",
+    "started_at": "2026-12-07T21:01:55Z",
+    "host_os": "Ubuntu 24.04.4 LTS",
+    "host_kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "host_arch": "x86_64",
+    "host_nproc": "8",
+    "gcc": "13.3.0",
+    "python": "3.12.3",
+    "openssl_cli": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "repo_commit": "30dad37aba72401b5566ee0f24bac11d48c2fddc",
+    "repo_dirty": "true",
+    "device_patch_applied": "yes",
+    "crypto_backend": "openssl (vendored by libspdm, statically linked)",
+    "crypto_openssl_version": "3.5.9",
+    "crypto_openssl_commit": "45e844fa2a14ec92d146bd8f5778ac130b6625fb",
+    "minimal_packets": "554",
+    "minimal_bytes": "20549",
+    "minimal_chunk_get_count": "0",
+    "minimal_spdm_error_count": "246",
+    "minimal_decode_truncated": "false",
+    "pqc_chunk_get_count": "12",
+    "pqc_spdm_error_count": "249",
+    "pqc_decode_truncated": "false",
+    "gate0_handshake": "pass",
+    "gate0_pqc": "pass",
+    "finished_at": "2026-12-07T21:02:59Z"
+  },
+  "upstream": {
+    "flavor": "pqc",
+    "spdm_emu": "0fbe55a1d59c3a07779acdf49ac52ad5e577f9cb",
+    "spdm_emu_short": "0fbe55a",
+    "spdm_emu_ref": "4.0.0",
+    "libspdm": "2a44d71c982ac08a50ab682290c9c88ca2a52230",
+    "libspdm_short": "2a44d71c",
+    "libspdm_ref": "4.0.0",
+    "libspdm_pinned_by": "spdm-emu submodule pointer",
+    "libspdm_version": "libspdm version 4.0.0",
+    "crypto": "openssl",
+    "crypto_openssl_vendored": "45e844fa2a14ec92d146bd8f5778ac130b6625fb",
+    "crypto_openssl_version": "3.5.9",
+    "arch": "x64",
+    "target": "Release",
+    "toolchain": "GCC",
+    "cflags": "",
+    "cc": "13.3.0",
+    "cmake": "3.28.3",
+    "host": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "built_at": "2026-12-07T18:30:02Z",
+    "device_patch_patch": "device/meas-from-file.patch",
+    "device_patch_patch_sha256": "6c5d8519397c59e848fb2e376c3f6fe589f6bf144515c8ee148b7c1f965aba85",
+    "device_patch_module_c_sha256": "a36353f06a39b46aedfeb277b0155366bcc64a4383664fb0e4aa54c9eb07617d",
+    "device_patch_module_h_sha256": "3d7740a01269f6ab6a8c560a0f23964e85c4e721316945385edcbf06b0012651",
+    "device_patch_meas_c_pre_sha256": "6d6cc472ea70b17132e37331539ee8de1bae9b49acdfe46051bd20e45aa1eba3",
+    "device_patch_meas_c_post_sha256": "8dff63cccc79b9da3edd5a38463ab4512b190724633bec0c04edb355f1dafb00",
+    "device_patch_libspdm": "2a44d71c982ac08a50ab682290c9c88ca2a52230",
+    "device_patch_env_var": "SPDM_MEASUREMENTS_FILE",
+    "device_patch_applied_at": "2026-12-07T21:01:45Z"
+  },
+  "commands": [
+    "./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/healthcheck-pqc-20261207T210155Z/minimal.pcap",
+    "./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --asym NONE --dhe NONE --pqc_asym ML_DSA_65 --req_pqc_asym ML_DSA_65 --kem ML_KEM_768 --pqc_first TRUE",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --asym NONE --dhe NONE --pqc_asym ML_DSA_65 --req_pqc_asym ML_DSA_65 --kem ML_KEM_768 --pqc_first TRUE --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/healthcheck-pqc-20261207T210155Z/pqc.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/healthcheck-pqc-20261207T210155Z/minimal.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/healthcheck-pqc-20261207T210155Z/pqc.pcap"
+  ],
+  "artifacts": [
+    {
+      "path": "BUILD_PIN.txt",
+      "bytes": 548,
+      "sha256": "04cc1a13ddedb87d32f7df517526749eef233a9d03192652898827fcd1e9262a"
+    },
+    {
+      "path": "DEVICE_PATCH.txt",
+      "bytes": 612,
+      "sha256": "16188c5061d5eaf3505798662e5952155509d83ba33d8b9ff1d9ca9ca17cef1d"
+    },
+    {
+      "path": "healthcheck.txt",
+      "bytes": 8418,
+      "sha256": "36e9a4cbb23f03b0c4c8be0062e99e01a82ad2ef1f463353c978416147290d96"
+    },
+    {
+      "path": "minimal.decode.txt",
+      "bytes": 59875,
+      "sha256": "c1baed81191077bc5879defb34c71d586f765ad64a609cc20960e178a167df1e"
+    },
+    {
+      "path": "minimal.pcap",
+      "bytes": 29437,
+      "sha256": "cc55582b15a573f41c33b2d271e76a4ceabf2647187cd2d0c53775dbdcb10496"
+    },
+    {
+      "path": "minimal.req.log",
+      "bytes": 79,
+      "sha256": "362352ed73303ce31d9262c7486aab312bdfb0c76ff3ac3238a405a0b5ba8a91"
+    },
+    {
+      "path": "minimal.rsp.log",
+      "bytes": 77,
+      "sha256": "dd4794a9a868f489f19baf4a9388d8fbe91b966b25702baca822eb884f2dfe43"
+    },
+    {
+      "path": "pqc.decode.txt",
+      "bytes": 63941,
+      "sha256": "8fa749a345591d96684eb713d09ca985a6683d5a5d2f9d13c78adae8d0474d0d"
+    },
+    {
+      "path": "pqc.pcap",
+      "bytes": 124119,
+      "sha256": "9a3e6c62522919e8332c9330a3516a6550a3704a171eb7468aeec48ddd9b4f8c"
+    },
+    {
+      "path": "pqc.req.log",
+      "bytes": 192,
+      "sha256": "ce33c87782746763c113124e55606d20015a5a5348f0a72a8f782b6526eb9a1e"
+    },
+    {
+      "path": "pqc.rsp.log",
+      "bytes": 190,
+      "sha256": "2b5fea3a158387dd6e34c99f96970d6bf01ddd1856e998acfcca05c8a428e088"
+    },
+    {
+      "path": "verdicts.tsv",
+      "bytes": 910,
+      "sha256": "6168e6bef63cdd7028c866bede025f78675b28df398d6b154519776bb08a9d05"
+    }
+  ],
+  "artifact_count": 12,
+  "artifact_bytes": 288398
+}

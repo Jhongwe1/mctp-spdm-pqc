@@ -5,7 +5,7 @@
 #
 #     bash harness/run_pair.sh                        # the week-8 matrix, ~6 min
 #     bash harness/run_pair.sh --set ab               # the original four arms
-#     bash harness/run_pair.sh --set dts --flavor pqc-dts
+#     bash harness/run_pair.sh --set dts              # the DataTransferSize sweep
 #     bash harness/run_pair.sh --only P2-all
 #     bash harness/run_pair.sh --list                 # what each set contains
 #

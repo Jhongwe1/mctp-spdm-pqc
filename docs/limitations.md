@@ -94,7 +94,8 @@ support"*.
   makes one parameter settable in a separate build flavor. Everything else is
   analysis around unmodified binaries.
 - **Not done. Any cryptographic primitive.** ML-DSA, ML-KEM, SLH-DSA and ECDSA
-  are OpenSSL 3.5.5's, vendored and statically linked by `libspdm`.
+  are the OpenSSL that `libspdm` vendors and links statically: 3.5.5 at
+  4.0.0-rc, where the published numbers were measured, and 3.5.9 at 4.0.0.
 - **Limit. The measurement values are fixtures.** The sample device library's
   measurements are not a hash of anything that was executed, and `device/`
   replaces where they come from, not what they mean
@@ -127,9 +128,11 @@ work:
   published sample keys for the requester and for responder slot 4, and this
   project's own for responder slot 0, generated locally and not committed
   ([`threat-scope.md`](threat-scope.md), assumption 4).
-- **Limit. Three build flavors, and no others** (`third_party/spdm-emu-*.pin`,
-  ADR 0001 and ADR 0009). `stable` is libspdm 3.8.0, `pqc` is 4.0.0-rc, and
-  `pqc-dts` is `pqc` with larger buffers and one patch. Nothing here says anything
+- **Limit. Two build flavors, and no others** (`third_party/spdm-emu-*.pin`,
+  ADR 0001 and ADR 0013). `stable` is libspdm 3.8.0 and `pqc` is 4.0.0; the
+  published numbers were measured at 4.0.0-rc and taken again at 4.0.0, and
+  `pqc-dts`, `pqc` with larger buffers and one patch, was retired when the patch
+  became spdm-emu's own option. Nothing here says anything
   about any other version — ★ including that `stable` is **AFFECTED** by
   DMTF-2026-0002, which is a fact about a deliberately pinned old build and not
   about libspdm today ([`advisories.md`](advisories.md) §3).

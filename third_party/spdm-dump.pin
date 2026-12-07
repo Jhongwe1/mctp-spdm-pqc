@@ -1,12 +1,13 @@
 tool=spdm-dump
-spdm-dump=9d91f21e21ad56f842affa30361b2807ea9c8e22
-spdm-dump-short=9d91f21
-libspdm=8a92317f9510543b1a31d849c80cadbc23a5593d
-libspdm-version=libspdm version 4.0.0 (release candidate)
-built-at=2026-08-11T05:46:07Z
-# max-cert-chain-size is MEASURED, not read from a header: spdm_dump rejects a
-# --rsp_cert_chain file larger than LIBSPDM_MAX_CERT_CHAIN_SIZE before parsing
-# it, so a bisection on file size reads the constant out of the compiled
-# binary. Measured 2026-08-17 in 20 probes; see harness/build_spdm_dump.sh.
-max-cert-chain-size=0x1000
-max-cert-chain-size-measured-at=2026-08-17T00:00:00Z
+spdm-dump=61a557d5841e6e707fcd355f40e295d5aa02c3d6
+spdm-dump-short=61a557d
+spdm-dump-ref=4.0.0
+libspdm=2a44d71c982ac08a50ab682290c9c88ca2a52230
+libspdm-version=libspdm version 4.0.0
+built-at=2026-12-07T18:38:29Z
+# max-cert-chain-size is MEASURED, not read from a header: spdm_dump
+# rejects a --rsp_cert_chain file larger than LIBSPDM_MAX_CERT_CHAIN_SIZE
+# before parsing it, so a bisection on file size reads the constant out
+# of the compiled binary. See the comment in harness/build_spdm_dump.sh.
+max-cert-chain-size=0x40000
+max-cert-chain-size-measured-at=2026-12-07T18:39:39Z

@@ -10,7 +10,7 @@ sweep, and two figures. Reproduce all of it with:
 
 ```bash
 bash harness/run_pair.sh                              # 20 arms, ~3 minutes
-bash harness/run_pair.sh --set dts --flavor pqc-dts   # the sweep, 12 arms
+bash harness/run_pair.sh --set dts                    # the sweep, 12 arms
 python3 harness/check_claims.py                       # every ratio, re-derived
 python3 bench/exp04_fragmentation.py --validate bench/data/w8-dts-sweep-*
 python3 harness/mkfigures.py --check                  # the figures, from the data
@@ -52,7 +52,8 @@ answer neither question.
 
 Run [`bench/data/w8-pqc-matrix-20260914T131557Z`](../bench/data/w8-pqc-matrix-20260914T131557Z),
 2026-09-14. Flavor `pqc`: `spdm-emu` 4.0.0-rc `5f01d2f` / libspdm `8a92317`,
-**OpenSSL 3.5.5 vendored and statically linked** (`third_party/spdm-emu-pqc.pin`),
+**OpenSSL 3.5.5 vendored and statically linked** (the pin until 2026-12-08;
+what 4.0.0 changed is in [ADR 0013](decisions/0013-the-pin-moves-to-the-release.md)),
 SPDM 1.4, `--meas_op ALL`, eighteen control variables pinned, twelve negotiated
 algorithm groups read back off the wire and asserted per arm. Every cell comes
 from `bench/pcapstat.py` reading the capture named in the run directory, and
@@ -493,6 +494,14 @@ computed while the MCTP numbers in [`fragmentation.md`](fragmentation.md) are.**
 
 ## 10. ★ Turning chunking off made it cheaper, which is the opposite of what was expected
 
+> **At 4.0.0** (2026-12-08) this arm no longer completes: the responder
+> answers the first `GET_CERTIFICATE` with `ERROR(ResponseTooLarge)` and the
+> requester exits 1 after 10 messages. libspdm #4103 made a response too large
+> to send without chunking an error, and `GET_CERTIFICATE` still sizes its
+> portion by the responder's buffer rather than by what it may send
+> (libspdm #3754). Candidate 49 in [`upstream/`](upstream/README.md); the
+> section below is the 4.0.0-rc measurement it was written from.
+
 `CHUNK_CAP` is optional in DSP0274 and it is in **both** of spdm-emu's default
 capability sets, which is how the post-quantum chain gets delivered at all.
 `plan/W08` §2.3 says the opposite — that `CHUNK` is absent from the defaults and
@@ -603,6 +612,11 @@ that table except the two measured ones is reasoning, and is marked as such.
 ---
 
 ## 12. SLH-DSA: the certificates work and the signatures do not
+
+> **At 4.0.0** (2026-12-08) the signatures work too: S1 completes, in 66
+> messages with `--meas_op ALL`. The cause found below became libspdm #4268,
+> this project's change; reverted on the 4.0.0 tree, S1 stops after the same
+> 42 messages as here. The section is the 4.0.0-rc measurement.
 
 S1's run is a partial handshake, and where it stops is worth more than a working
 row would have been. Six `--exe_conn` values, same flags otherwise, ML-DSA-44 as

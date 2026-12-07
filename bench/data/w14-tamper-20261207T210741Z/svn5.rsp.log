@@ -1,0 +1,5 @@
+exe_conn - 0x0000001e
+exe_session - 0x00000004
+meas_op - 0xff
+measurement_source: loaded /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn5.measurements.bin (336 bytes, 4 blocks, svn=5)
+SPDM Responder server stopped

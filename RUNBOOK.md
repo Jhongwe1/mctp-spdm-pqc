@@ -155,8 +155,8 @@ Responder 回你一個 measurement,比如 `a3f9...`。**然後呢?**
 >
 > 所以一次 clone 會把 OpenSSL 抓兩遍。單一 flavor 的原始碼樹約 2.5 GB,
 > 編譯後約 6~8 GB,兩個 flavor 就接近 20 GB,**三個接近 30 GB**。
-> (第三個 `pqc-dts` 用 `--seed-from pqc` 複製原始碼樹,所以只多付編譯,
-> 不用再下載一次。)
+> (第三個 `pqc-dts` 曾用 `--seed-from pqc` 複製原始碼樹;它在 2026-12-08
+> 退役了,見 ADR 0013。)
 >
 > **這是正常的,不是你做錯了。**
 
@@ -358,8 +358,8 @@ bash harness/build_spdm_emu.sh stable --seed-from pqc
 | flavor | spdm-emu | libspdm | 差別 | 用途 |
 |---|---|---|---|---|
 | `stable` | 3.8.0 | 3.8.0 | — | 所有 baseline 量測 |
-| `pqc` | 4.0.0-rc | 4.0.0-rc | — | **每一個比較臂**,古典與後量子都是 |
-| `pqc-dts` | 4.0.0-rc | 4.0.0-rc | buffer 調大 ＋ `transport/data-transfer-size.patch` | **只跑 DataTransferSize 掃描**(W08 加的) |
+| `pqc` | 4.0.0 | 4.0.0 | 2026-12-08 以前是 4.0.0-rc | **每一個比較臂**,古典與後量子都是 |
+| `pqc-dts` | (退役) | (退役) | 4.0.0-rc 時:buffer 調大 ＋ `transport/data-transfer-size.patch` | 4.0.0-rc 的 DataTransferSize 掃描;4.0.0 起 `pqc` 自己就能掃(ADR 0013) |
 
 ★ 第三份不是「把 `pqc` 重編」,因為 `pqc` 是所有已發表數字的來源。
 重編它會讓未來每一份 capture 的 DataTransferSize 都變掉,「clone 下來、照 pin 重建、得到同樣的數字」這句話就不成立了。
@@ -1579,11 +1579,12 @@ CHUNK_GET(1)     ──▶  CHUNK_RESPONSE(1)               ← 又一次
 #### 做法:一個 patch,一個新 flavor,一次重建
 
 ```bash
-# 1) 建第三個 flavor。--seed-from 會複製 pqc 的原始碼樹,不用再下載幾 GB
-bash harness/build_spdm_emu.sh pqc-dts --seed-from pqc
+# 1) 4.0.0 起不用第三個 flavor:--data_transfer_size 已經是 spdm-emu 自己的
+#    選項(#527,就是這個 repo 的 patch 送上去的),pqc 直接就能掃。
+#    4.0.0-rc 時才要另建 pqc-dts;它在 2026-12-08 退役(ADR 0013)。
 
 # 2) 掃描。十二臂,一個 build,約兩分鐘
-bash harness/run_pair.sh --set dts --flavor pqc-dts --name w8-dts-sweep
+bash harness/run_pair.sh --set dts --name w8-dts-sweep
 
 # 3) 模型要對得上量測,對不上就不准發表
 python3 bench/exp04_fragmentation.py --validate bench/data/w8-dts-sweep-*
@@ -2343,8 +2344,7 @@ cd verify
 bash harness/doctor.sh
 bash harness/build_spdm_emu.sh pqc
 bash harness/build_spdm_emu.sh stable --seed-from pqc
-# 只有要重跑 DataTransferSize 掃描才需要第三份:
-bash harness/build_spdm_emu.sh pqc-dts --seed-from pqc
+# DataTransferSize 掃描不再需要第三份 build(2026-12-08 起,ADR 0013)
 bash harness/healthcheck.sh pqc --write-baseline
 
 # 4. 對照:新的 BUILD_PIN 應該跟 repo 裡釘的一樣
@@ -2393,7 +2393,7 @@ make -C c-drills
 bash harness/doctor.sh                        # 只檢查,不動任何東西
 
 # ── 建置 ────────────────────────────────────────────────
-bash harness/build_spdm_emu.sh pqc            # libspdm 4.0.0-rc
+bash harness/build_spdm_emu.sh pqc            # libspdm 4.0.0
 bash harness/build_spdm_emu.sh stable --seed-from pqc   # 3.8.0,不重新下載
 bash harness/build_spdm_emu.sh pqc --force    # 砍掉重建
 bash harness/build_spdm_dump.sh               # 離線封包解析器
@@ -2422,8 +2422,7 @@ bash harness/run_doe.sh                       # ★ 一則 SPDM 穿過真的 PCI
 python3 bench/exp04_fragmentation.py --observed bench/data/w9-afmctp-*/P2.link.pcap
 
 # ── ★ DataTransferSize 掃描(W08,見 §11.7)─────────────
-bash harness/build_spdm_emu.sh pqc-dts --seed-from pqc   # 第三個 flavor,一次
-bash harness/run_pair.sh --set dts --flavor pqc-dts --name w8-dts-sweep
+bash harness/run_pair.sh --set dts --name w8-dts-sweep   # 4.0.0 起 pqc 直接掃
 python3 bench/exp04_fragmentation.py --validate bench/data/w8-dts-sweep-*
 python3 bench/exp04_fragmentation.py bench/data/w8-pqc-matrix-*/P2-all.pcap --mtu 64 128 256
 
@@ -2596,5 +2595,5 @@ SPDM_EMU_PORT=2400         # 換 port(預設 2323)
 | **libspdm** | DMTF 的 SPDM 參考實作(C 語言) |
 | **spdm-emu** | 用 libspdm 做的 requester/responder 模擬器,兩個行程透過 TCP 對話 |
 | **spdm-dump** | 把 pcap 逐欄位解開的工具 |
-| **flavor** | 本專案的術語:一份釘死版本的 build。目前有 `stable`(spdm-emu 3.8.0)和 `pqc`(spdm-emu 4.0.0-rc);libspdm 跟著各自的 submodule 指標走 |
+| **flavor** | 本專案的術語:一份釘死版本的 build。目前有 `stable`(spdm-emu 3.8.0)和 `pqc`(spdm-emu 4.0.0,2026-12-08 以前是 4.0.0-rc);libspdm 跟著各自的 submodule 指標走 |
 | **provenance / manifest** | 出處紀錄。每次實驗自動產生的 `manifest.json`,含上游 hash、完整指令列、每個檔案的 SHA-256 |

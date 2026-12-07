@@ -42,6 +42,16 @@ differs is named in the row and nothing else.
 | **3** | a certificate the **device serves** | before it is sent | **the device itself** | no `CERTIFICATE` was ever sent | `8001000a` `ERROR_PEER` |
 | 3b | *whose* chain it is, not its bytes | before it is sent | the requester's authority check | **handshake completed** | none — it is a **warning** |
 
+> **At 4.0.0** (taken again 2026-12-08, `bench/remeasure.json`): the ten
+> verdicts are the same. Row 3's responder now refuses to serve without its
+> slot 0 chain, "Slot 0: certificate chain not loaded; CERT_CAP requires
+> one" (spdm-emu #550), and row 3b's requester prints
+> `LIBSPDM_STATUS_VERIF_NO_AUTHORITY` and continues (spdm-emu #537): both are
+> this project's changes, sent from these two rows. Every other case's
+> capture is 104 bytes longer, in the requester's encapsulated `DIGESTS`,
+> because `--slot_count` is gone; row 3 has none, its responder having
+> refused. [ADR 0013](decisions/0013-the-pin-moves-to-the-release.md).
+
 **Caption.** Flavor `pqc`: `spdm-emu` `5f01d2f` / `libspdm` `8a92317`
 (`4.0.0-rc`), plus [`device/meas-from-file.patch`](../device/meas-from-file.patch);
 SPDM **1.4**; <!--claim algorithms.negotiated.Asym=ECDSA_P384-->`ECDSA_ECC_NIST_P384`

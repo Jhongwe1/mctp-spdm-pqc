@@ -2,13 +2,13 @@
 #
 # harness/build_spdm_emu.sh — build one flavor of DMTF spdm-emu + libspdm.
 #
-#   bash harness/build_spdm_emu.sh pqc     # spdm-emu 4.0.0-rc -> libspdm 4.0.0-rc
+#   bash harness/build_spdm_emu.sh pqc     # spdm-emu 4.0.0    -> libspdm 4.0.0
 #   bash harness/build_spdm_emu.sh stable  # spdm-emu 3.8.0    -> libspdm 3.8.0
 #   bash harness/build_spdm_emu.sh pqc --force        # wipe and rebuild
 #   JOBS=4 bash harness/build_spdm_emu.sh pqc         # cap parallelism
 #   LAB_DIR=/tmp/lab bash harness/build_spdm_emu.sh pqc
 #
-#   bash harness/build_spdm_emu.sh pqc-dts --seed-from pqc   # the third flavor
+#   (--seed-from FLAVOR copies that flavor's source tree instead of cloning)
 #   bash harness/build_spdm_emu.sh pqc --pin-only            # rewrite the pin only
 #
 # --pin-only exists because BUILD_PIN.txt is the provenance root and it can be
@@ -61,7 +61,7 @@ while [ $# -gt 0 ]; do
 done
 
 [ -n "$FLAVOR" ] || die \
-"usage: $0 <stable|pqc|pqc-dts> [--force] [--pin-only] [--seed-from FLAVOR]
+"usage: $0 <stable|pqc> [--force] [--pin-only] [--seed-from FLAVOR]
           [--emu-ref REF] [--libspdm-ref REF]
 
   --pin-only         rewrite BUILD_PIN.txt from the tree as it stands, and do
@@ -234,9 +234,11 @@ ok "libspdm at $(git -C libspdm describe --tags --always 2>/dev/null || echo unk
 
 # ------------------------------------------------- 3. the flavor's patch ------
 #
-# A flavor may be defined by more than a commit. pqc-dts is the pqc pair plus
-# transport/data-transfer-size.patch, which adds a --data_transfer_size flag so
-# one build can sweep the parameter instead of one build per point.
+# A flavor may be defined by more than a commit. pqc-dts was the pqc pair plus
+# transport/data-transfer-size.patch, which added a --data_transfer_size flag so
+# one build could sweep the parameter instead of one build per point. No flavor
+# carries a patch since it was retired (2026-12-08, ADR 0013); the step stays
+# for the next one that must.
 #
 # ★ Applied here rather than by harness/apply_device_patch.sh because the two
 # are different kinds of thing. The device patch is an OVERLAY that any flavor

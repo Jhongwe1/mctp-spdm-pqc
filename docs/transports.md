@@ -453,7 +453,7 @@ it is the order the evidence should always end in.
 
 ---
 
-*Verified against `spdm-emu` 4.0.0-rc (`third_party/spdm-emu-pqc.pin`), first
+*Verified against `spdm-emu` 4.0.0-rc (the `pqc` pin until 2026-12-08), first
 against the captures in `bench/data/w2-baseline-20260828T110130Z/` and since
 2026-09-01 against `bench/data/w4-baseline-20260901T054208Z/`, where the same
 five bytes of framing per record are what makes `harness/verify_repo.sh`'s

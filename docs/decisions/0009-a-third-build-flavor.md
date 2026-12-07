@@ -1,6 +1,9 @@
 # 0009 — A third build flavor for one compile-time constant, not a rebuild of the second
 
-**Status:** accepted, 2026-09-14 · **Gate:** G4
+**Status:** accepted, 2026-09-14; **retired 2026-12-08** by
+[0013](0013-the-pin-moves-to-the-release.md), when the patch had become
+spdm-emu's own option and the sweep gave the same 12 captures on the plain
+4.0.0 build · **Gate:** G4
 **Amends [0001](0001-two-build-flavors.md), which says two flavors, and
 [0006](0006-patching-the-pinned-tree.md), which says a patch is an overlay on a
 flavor rather than part of one.**

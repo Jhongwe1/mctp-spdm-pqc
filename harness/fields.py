@@ -40,7 +40,8 @@ first-class field, not a footnote.
 
 The capability-bit tables below are transcribed from
 `libspdm/include/industry_standard/spdm.h` at the commit pinned in
-`third_party/spdm-emu-pqc.pin` (libspdm 4.0.0-rc, 8a92317). They are
+`third_party/spdm-emu-pqc.pin` (libspdm 4.0.0, 2a44d71, since 2026-12-08;
+8a92317 before). They are
 transcribed rather than parsed because a header parser is a third thing to keep
 correct; the trade is stated here so a reader knows to re-check them against the
 header after a version bump. `--check` will not catch that: a bit name that

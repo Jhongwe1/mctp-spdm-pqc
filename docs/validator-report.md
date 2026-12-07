@@ -20,6 +20,7 @@ responder, four times.
 | device under test | `spdm_responder_emu` from the same pair, `libspdm` `4.0.0-rc`, vendored OpenSSL 3.5.5 |
 | algorithms | whatever each test case negotiates; the responder is **not** pinned with `--ver`, and §1.3 says why |
 | run | [`bench/data/w10-validator-20260919T184429Z`](../bench/data/w10-validator-20260919T184429Z), four arms, one `manifest.json` |
+| at 4.0.0 | an observation, not a committed run: the suite moved to `b30b76a`, and in a scratch clone it recorded 2,723 PASS, 0 FAIL and 0 NOT_TESTED against the 4.0.0 responder, while the flipped signature of §4 changed no assertion. With its calibration failing the run would re-assert nothing, so this report stays at 4.0.0-rc; candidate 52 and [ADR 0013](decisions/0013-the-pin-moves-to-the-release.md) |
 | harness | [`harness/run_validator.sh`](../harness/run_validator.sh), [`harness/validator_report.py`](../harness/validator_report.py) |
 
 ---

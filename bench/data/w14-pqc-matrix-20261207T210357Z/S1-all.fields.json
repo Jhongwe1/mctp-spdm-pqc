@@ -1,0 +1,418 @@
+{
+  "source": {
+    "decode_file": "/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-pqc-matrix-20261207T210357Z/S1-all.decode.txt",
+    "sha256": "fb95778dcf14fd04be69f7ca7c4257616541e25a58cfc0500c737c63ec624d76",
+    "tool": "spdm_dump version 0.1",
+    "decode_truncated": false,
+    "truncation_reason": null
+  },
+  "transport": {
+    "link_type": "MCTP",
+    "pcap_datalink": 291
+  },
+  "messages": {
+    "decoded": 66,
+    "encapsulating": 0,
+    "by_type": {
+      "SPDM_CHUNK_GET": 22,
+      "SPDM_CHUNK_RESPONSE": 22,
+      "SPDM_ERROR": 5,
+      "SPDM_DIGESTS": 3,
+      "SPDM_GET_CERTIFICATE": 3,
+      "SPDM_GET_DIGESTS": 3,
+      "SPDM_ALGORITHMS": 1,
+      "SPDM_CAPABILITIES": 1,
+      "SPDM_CHALLENGE": 1,
+      "SPDM_GET_CAPABILITIES": 1,
+      "SPDM_GET_MEASUREMENTS": 1,
+      "SPDM_GET_VERSION": 1,
+      "SPDM_NEGOTIATE_ALGORITHMS": 1,
+      "SPDM_VERSION": 1
+    },
+    "encapsulated_by_type": {}
+  },
+  "version": {
+    "offered": [
+      "1.4.0.0"
+    ],
+    "offered_count": 1,
+    "get_version_header": "1.0",
+    "post_negotiation_header": "1.4"
+  },
+  "capabilities": {
+    "requester": {
+      "flags_raw": "0x8882f7c6",
+      "flags": [
+        "CERT_CAP",
+        "CHAL_CAP",
+        "ENCRYPT_CAP",
+        "MAC_CAP",
+        "MUT_AUTH_CAP",
+        "KEY_EX_CAP",
+        "PSK_CAP_REQUESTER",
+        "ENCAP_CAP",
+        "HBEAT_CAP",
+        "KEY_UPD_CAP",
+        "HANDSHAKE_IN_THE_CLEAR_CAP",
+        "CHUNK_CAP",
+        "EP_INFO_CAP_SIG",
+        "MULTI_KEY_CAP_NEG",
+        "LARGE_RESP_CAP"
+      ],
+      "flags_unrecognised": [],
+      "ct_exponent": 0,
+      "data_transfer_size": 4608,
+      "max_spdm_msg_size": 163840
+    },
+    "responder": {
+      "flags_raw": "0xb99afbf7",
+      "flags": [
+        "CACHE_CAP",
+        "CERT_CAP",
+        "CHAL_CAP",
+        "MEAS_CAP_SIG",
+        "MEAS_FRESH_CAP",
+        "ENCRYPT_CAP",
+        "MAC_CAP",
+        "MUT_AUTH_CAP",
+        "KEY_EX_CAP",
+        "PSK_CAP_RESPONDER_WITH_CONTEXT",
+        "ENCAP_CAP",
+        "HBEAT_CAP",
+        "KEY_UPD_CAP",
+        "HANDSHAKE_IN_THE_CLEAR_CAP",
+        "CHUNK_CAP",
+        "SET_CERT_CAP",
+        "CSR_CAP",
+        "EP_INFO_CAP_SIG",
+        "MEL_CAP",
+        "MULTI_KEY_CAP_NEG",
+        "GET_KEY_PAIR_INFO_CAP",
+        "SET_KEY_PAIR_INFO_CAP",
+        "LARGE_RESP_CAP"
+      ],
+      "flags_unrecognised": [],
+      "ct_exponent": 0,
+      "data_transfer_size": 4608,
+      "max_spdm_msg_size": 163840
+    },
+    "common": [
+      "CERT_CAP",
+      "CHAL_CAP",
+      "CHUNK_CAP",
+      "ENCAP_CAP",
+      "ENCRYPT_CAP",
+      "EP_INFO_CAP_SIG",
+      "HANDSHAKE_IN_THE_CLEAR_CAP",
+      "HBEAT_CAP",
+      "KEY_EX_CAP",
+      "KEY_UPD_CAP",
+      "LARGE_RESP_CAP",
+      "MAC_CAP",
+      "MULTI_KEY_CAP_NEG",
+      "MUT_AUTH_CAP"
+    ]
+  },
+  "algorithms": {
+    "offered": {
+      "Hash": [
+        "SHA_384"
+      ],
+      "MeasHash": null,
+      "Asym": [],
+      "PqcAsym": [
+        "SLH_DSA_SHA2_128S"
+      ],
+      "DHE": null,
+      "KEM": [
+        "ML_KEM_512"
+      ],
+      "AEAD": [
+        "AES_256_GCM"
+      ],
+      "ReqAsym": [
+        "ECDSA_P384"
+      ],
+      "ReqPqcAsym": null,
+      "KeySchedule": [
+        "HMAC_HASH"
+      ],
+      "MeasSpec": [
+        "DMTF"
+      ],
+      "OtherParam": [
+        "OPAQUE_FMT_1"
+      ]
+    },
+    "offered_counts": {
+      "Hash": 1,
+      "MeasHash": null,
+      "Asym": 0,
+      "PqcAsym": 1,
+      "DHE": null,
+      "KEM": 1,
+      "AEAD": 1,
+      "ReqAsym": 1,
+      "ReqPqcAsym": null,
+      "KeySchedule": 1,
+      "MeasSpec": 1,
+      "OtherParam": 1
+    },
+    "negotiated": {
+      "Hash": [
+        "SHA_384"
+      ],
+      "MeasHash": [
+        "SHA_384"
+      ],
+      "Asym": [],
+      "PqcAsym": [
+        "SLH_DSA_SHA2_128S"
+      ],
+      "DHE": null,
+      "KEM": [
+        "ML_KEM_512"
+      ],
+      "AEAD": [
+        "AES_256_GCM"
+      ],
+      "ReqAsym": [
+        "ECDSA_P384"
+      ],
+      "ReqPqcAsym": null,
+      "KeySchedule": [
+        "HMAC_HASH"
+      ],
+      "MeasSpec": [
+        "DMTF"
+      ],
+      "OtherParam": [
+        "OPAQUE_FMT_1"
+      ]
+    }
+  },
+  "certificate": {
+    "get_certificate_count": 3,
+    "get_certificate_encapsulated": 0,
+    "requested_length": 163824,
+    "responder_chains": {
+      "0": {
+        "bytes": 24782,
+        "portions": 1,
+        "fetches": 2,
+        "bytes_per_fetch": [
+          24782,
+          24782
+        ],
+        "portions_per_fetch": [
+          1,
+          1
+        ],
+        "consistent": true
+      },
+      "1": {
+        "bytes": 24785,
+        "portions": 1,
+        "fetches": 1,
+        "bytes_per_fetch": [
+          24785
+        ],
+        "portions_per_fetch": [
+          1
+        ],
+        "consistent": true
+      }
+    },
+    "responder_slot0_bytes": 24782,
+    "responder_slot0_portions": 1,
+    "responder_slot0_fetches": 2,
+    "requester_chains": {},
+    "requester_slot0_bytes": null,
+    "requester_slot0_portions": null,
+    "requester_slot0_fetches": null,
+    "all_chains_consistent": true
+  },
+  "mutual_auth": {
+    "encapsulated_exchange": false,
+    "encapsulated_message_count": 0,
+    "encapsulated_by_type": {},
+    "requester_chain_bytes": null,
+    "challenge_auth_attr": null,
+    "challenge_auth_attr_meaning": null
+  },
+  "chunking": {
+    "chunk_get_count": 22,
+    "chunk_response_count": 22,
+    "large_response_errors": 5,
+    "large_msg_size": 24798
+  },
+  "measurements": {
+    "blocks_reported": null,
+    "total_index_reported": null,
+    "num_of_blocks": null,
+    "measurement_record_bytes": null,
+    "get_measurements_count": 1,
+    "measurements_count": 0,
+    "invalid_request_errors": 0,
+    "existing_indices": [],
+    "existing_indices_hex": [],
+    "record_bytes_by_index": {},
+    "record_bytes_sum": null,
+    "operation": "ALL"
+  },
+  "errors": {
+    "total": 5,
+    "by_code": {
+      "LargeResponse": 5
+    }
+  },
+  "message_bytes": {
+    "source": "S1-all.hex.txt",
+    "total": 91835,
+    "consistent": true,
+    "carried_total": 90749,
+    "carried_verified_inside_carrier": 0,
+    "carried_not_inside_carrier": [
+      "packet 22: SPDM_CERTIFICATE is not a substring of its carrier",
+      "packet 36: SPDM_CERTIFICATE is not a substring of its carrier",
+      "packet 42: SPDM_CHALLENGE_AUTH is not a substring of its carrier",
+      "packet 58: SPDM_CERTIFICATE is not a substring of its carrier",
+      "packet 66: SPDM_MEASUREMENTS is not a substring of its carrier"
+    ],
+    "unpaired": [],
+    "first_by_type": {
+      "SPDM_ALGORITHMS": 52,
+      "SPDM_CAPABILITIES": 20,
+      "SPDM_CHALLENGE": 44,
+      "SPDM_CHUNK_GET": 8,
+      "SPDM_CHUNK_RESPONSE": 4352,
+      "SPDM_DIGESTS": 100,
+      "SPDM_ERROR": 5,
+      "SPDM_GET_CAPABILITIES": 20,
+      "SPDM_GET_CERTIFICATE": 16,
+      "SPDM_GET_DIGESTS": 4,
+      "SPDM_GET_MEASUREMENTS": 45,
+      "SPDM_GET_VERSION": 4,
+      "SPDM_NEGOTIATE_ALGORITHMS": 48,
+      "SPDM_VERSION": 8
+    },
+    "total_by_type": {
+      "SPDM_CHUNK_RESPONSE": 91033,
+      "SPDM_DIGESTS": 300,
+      "SPDM_CHUNK_GET": 176,
+      "SPDM_ALGORITHMS": 52,
+      "SPDM_NEGOTIATE_ALGORITHMS": 48,
+      "SPDM_GET_CERTIFICATE": 48,
+      "SPDM_GET_MEASUREMENTS": 45,
+      "SPDM_CHALLENGE": 44,
+      "SPDM_ERROR": 25,
+      "SPDM_GET_CAPABILITIES": 20,
+      "SPDM_CAPABILITIES": 20,
+      "SPDM_GET_DIGESTS": 12,
+      "SPDM_VERSION": 8,
+      "SPDM_GET_VERSION": 4
+    },
+    "carried_by_type": {
+      "SPDM_CERTIFICATE": 74397,
+      "SPDM_MEASUREMENTS": 8354,
+      "SPDM_CHALLENGE_AUTH": 7998
+    }
+  },
+  "layout": {
+    "hash_name": "SHA_384",
+    "hash_bytes": 48,
+    "measurement_hash_bytes": 48,
+    "responder_signature_bytes": null,
+    "requester_signature_bytes": 96,
+    "attempted": 6,
+    "closed": 6,
+    "unexplained": [
+      "packet 42: no single signature algorithm was negotiated for the responder",
+      "packet 66: no single signature algorithm was negotiated for the responder"
+    ],
+    "challenge_auth": null,
+    "challenge_auth_requester": null,
+    "measurements": null,
+    "measurements_unsigned": null,
+    "certificate": {
+      "packet": 22,
+      "request_packet": 9,
+      "request_bytes": 16,
+      "slot": 0,
+      "cert_model": 0,
+      "large_form": true,
+      "total_bytes": 24798,
+      "portion_length_offset": 8,
+      "remainder_length_offset": 12,
+      "reserved_16bit_pair": "00 00 00 00",
+      "portion_length": 24782,
+      "remainder_length": 0,
+      "chain_offset": 16,
+      "offset_requested": 0,
+      "first_portion": true,
+      "chain_length": 24782,
+      "chain_length_offset": 16,
+      "root_hash_offset": 20,
+      "root_hash": "5023a940bdf4c2bcc7ddadc3e4b1c644f5c992a970c102a9a7812ab2028757e68f752d6498f8c3e3e22861606ba2be8e",
+      "certificates_offset": 68,
+      "certificates": 3,
+      "certificate_bytes": [
+        8181,
+        8221,
+        8328
+      ],
+      "certificates_bytes_total": 24730,
+      "root_hash_matches_first_certificate": true,
+      "length_fields_agree": true,
+      "closes": true,
+      "header_present": true,
+      "first_certificate_digest": "5023a940bdf4c2bcc7ddadc3e4b1c644f5c992a970c102a9a7812ab2028757e68f752d6498f8c3e3e22861606ba2be8e"
+    },
+    "certificate_requester": null,
+    "digests": {
+      "packet": 8,
+      "supported_slot_mask": "0x03",
+      "provisioned_slot_mask": "0x03",
+      "slots": 2,
+      "digest_bytes": 48,
+      "per_slot_bytes": 48,
+      "per_slot_extra": 0,
+      "per_slot_extra_is": "digests only",
+      "total_bytes": 100,
+      "closes": true
+    },
+    "digests_requester": null,
+    "chains": [
+      {
+        "packet": 22,
+        "direction": "RSP->REQ",
+        "slot": 0,
+        "chain_length": 24782,
+        "certificates": 3,
+        "root_hash": "5023a940bdf4c2bcc7ddadc3e4b1c644f5c992a970c102a9a7812ab2028757e68f752d6498f8c3e3e22861606ba2be8e",
+        "root_hash_matches_first_certificate": true
+      },
+      {
+        "packet": 36,
+        "direction": "RSP->REQ",
+        "slot": 1,
+        "chain_length": 24785,
+        "certificates": 3,
+        "root_hash": "ffcc4833cc72f1e9dbc1c7f2d6e363adadfeb623894f1c3782fc5407fcddda2e3fbddc0c7a64aad7603b5b6ff970e13f",
+        "root_hash_matches_first_certificate": true
+      },
+      {
+        "packet": 58,
+        "direction": "RSP->REQ",
+        "slot": 0,
+        "chain_length": 24782,
+        "certificates": 3,
+        "root_hash": "5023a940bdf4c2bcc7ddadc3e4b1c644f5c992a970c102a9a7812ab2028757e68f752d6498f8c3e3e22861606ba2be8e",
+        "root_hash_matches_first_certificate": true
+      }
+    ],
+    "distinct_root_hashes": 2,
+    "measurement_record": null,
+    "measurement_records": []
+  }
+}

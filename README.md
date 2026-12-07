@@ -157,7 +157,10 @@ design, which is why the verifier exists. SPDM 1.4,
 The `pqc` flavor, `spdm-emu` `5f01d2f` and `libspdm` `8a92317` (4.0.0-rc), with
 this project's measurement-source patch. Captures, and every command line in
 the run's manifest:
-[`bench/data/w5-tamper-20260910T092621Z/`](bench/data/w5-tamper-20260910T092621Z/)._
+[`bench/data/w5-tamper-20260910T092621Z/`](bench/data/w5-tamper-20260910T092621Z/).
+Taken again at the 4.0.0 pin, the ten verdicts are the same; rows 3 and 3b
+print differently there, because of two changes this project sent upstream
+from those rows ([ADR 0013](docs/decisions/0013-the-pin-moves-to-the-release.md))._
 
 ## Check it in five minutes
 
@@ -339,21 +342,31 @@ commits, and `harness/build_spdm_emu.sh` rebuilds from them.
 | flavor | `spdm-emu` / `libspdm` | used for |
 |---|---|---|
 | `stable` | 3.8.0 / 3.8.0 | the released-pair control |
-| `pqc` | 4.0.0-rc (`5f01d2f` / `8a92317`) | every comparison arm, classical and post-quantum |
-| `pqc-dts` | 4.0.0-rc, larger buffers and a 55-line patch | the DataTransferSize sweep only |
+| `pqc` | 4.0.0 (`0fbe55a` / `2a44d71`); 4.0.0-rc (`5f01d2f` / `8a92317`) until 2026-12-08 | every comparison arm, classical and post-quantum |
+| `pqc-dts` | retired 2026-12-08 | the DataTransferSize sweep at 4.0.0-rc; its patch is now spdm-emu's own option |
 
 Every arm of a comparison comes from one build, so the algorithm is the only
-variable. The vendored OpenSSL is 3.5.5, and it is the one that computes every
-signature; the host's own is 3.0.13 and has no ML-DSA.
-[ADR 0001](docs/decisions/0001-two-build-flavors.md) and
+variable. The vendored OpenSSL is 3.5.9 at 4.0.0 and was 3.5.5 at 4.0.0-rc,
+and it is the one that computes every signature; the host's own is 3.0.13
+and has no ML-DSA. [ADR 0001](docs/decisions/0001-two-build-flavors.md) and
 [ADR 0009](docs/decisions/0009-a-third-build-flavor.md) have the reasoning.
+
+★ Every number on this page was measured at 4.0.0-rc, and each table says so.
+On 2026-12-08 the pin moved to the 4.0.0 release and every run behind a
+published table was taken again; `harness/compare_runs.py --check` compares
+the two message by message, in CI, against
+[`bench/remeasure.json`](bench/remeasure.json). Of 36 captures and 10
+verdicts, three captures differ, each for a cause that file names, and three
+of the findings that moved moved because of changes this project sent
+upstream. [ADR 0013](docs/decisions/0013-the-pin-moves-to-the-release.md) has the table, and why the numbers keep their
+version rather than being replaced.
 
 ## 4. What I did, and what I did not
 
 | mine | upstream's |
 |---|---|
 | the tamper harness and the in-flight proxy that changes one byte | the SPDM handshake, chunking, the transcript |
-| the analysers: `pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py` | the post-quantum algorithms (`libspdm` 4.0, OpenSSL 3.5.5) |
+| the analysers: `pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py` | the post-quantum algorithms (`libspdm` 4.0 and the OpenSSL it vendors) |
 | the RATS pipeline: reference values, policy, verdict (`rats/`) | the responder validator and the fuzz targets |
 | the negative suite: three advisory classes, 21 deliberately wrong implementations | `libspdm`, `spdm-emu` and `spdm-dump` themselves |
 | the CI that goes red when a tampered measurement is accepted | |
@@ -392,7 +405,10 @@ algorithm read back from the capture of every arm:
 | NIST category 5: ML-DSA-87 ÷ ECDSA P-521 | <!--xclaim pqc_handshake_ratio_level5_meas_op_all=10.91-->10.91× | <!--xclaim pqc_handshake_ratio_level5_meas_op_one_by_one=7.55-->7.55× |
 
 _Table 2. The `pqc` flavor, `spdm-emu` `5f01d2f` and `libspdm` `8a92317`
-(4.0.0-rc), one build for every arm; SPDM 1.4; each arm's algorithms read back
+(4.0.0-rc), one build for every arm; taken again at the 4.0.0 pin, every arm
+the same message for message except S1, whose handshake completes there
+(libspdm #4268, this project's) with a signature of the same length; SPDM
+1.4; each arm's algorithms read back
 from `ALGORITHMS`. Every arm's full command line is its `<arm>.cmdline.txt` in
 [`bench/data/w8-pqc-matrix-20260914T131557Z/`](bench/data/w8-pqc-matrix-20260914T131557Z/)._
 
@@ -556,9 +572,10 @@ SLH-DSA signature sizes the wire is checked against; FIPS 203 only for ML-KEM's
 security category, because no ML-KEM key exchange ever reached the wire. The
 two sessions that did were ECDHE P-384.
 
-**Upstream code**, by commit: `spdm-emu` `5f01d2f` and `libspdm` `8a92317`
-(4.0.0-rc); the `stable`, `pqc-dts`, `spdm-dump`, QEMU, Linux and OPA pins are
-beside them in `third_party/`.
+**Upstream code**, by commit: `spdm-emu` `0fbe55a` and `libspdm` `2a44d71`
+(4.0.0); the numbers above were measured at `5f01d2f` and `8a92317`
+(4.0.0-rc) and taken again at these. The `stable`, `spdm-dump`, QEMU, Linux
+and OPA pins are beside them in `third_party/`, with the retired `pqc-dts`.
 
 **Advisories** against `libspdm`, each pinned at the repository advisory URL
 that resolves (the global advisory database has none of them):

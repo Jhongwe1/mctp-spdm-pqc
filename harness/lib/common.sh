@@ -80,8 +80,9 @@ jobs_default() {
 
 # ------------------------------------------------------------- flavors ------
 #
-# Three build flavors. See docs/decisions/0001-two-build-flavors.md for why this
-# project carries the first two, and 0009 for the third.
+# Two build flavors. See docs/decisions/0001-two-build-flavors.md for why this
+# project carries them. A third, pqc-dts (0009), was retired on 2026-12-08,
+# when its patch had become an option of every spdm-emu 4.0.0 build (0013).
 #
 # What is pinned is the SPDM-EMU tag, and libspdm follows that tag's submodule
 # pointer. This is the opposite of the obvious approach — pin libspdm, take
@@ -92,6 +93,7 @@ jobs_default() {
 #     spdm-emu 3.7.0     -> libspdm 3.7.0      (2025-04-03)
 #     spdm-emu 3.8.0     -> libspdm 3.8.0      (2025-07-10)
 #     spdm-emu 4.0.0-rc  -> libspdm 4.0.0-rc   (2026-08-04)
+#     spdm-emu 4.0.0     -> libspdm 4.0.0      (2026-12-03)
 #
 # Checking out libspdm 3.8.2 underneath a current spdm-emu fails to compile:
 # libspdm changed the signature of libspdm_vendor_send_request_receive_response
@@ -102,13 +104,21 @@ jobs_default() {
 flavor_emu_ref() {
     case "$1" in
         stable)  echo "3.8.0"   ;;  # released pair; the baseline for every table
-        pqc)     echo "4.0.0-rc";;  # 2026-08-04 RC; the only pair with ML-DSA/ML-KEM
-        pqc-dts) echo "4.0.0-rc";;  # the SAME pair as pqc — see flavor_cflags
-        *)       die "unknown flavor '$1' (expected: stable | pqc | pqc-dts)" ;;
+        pqc)     echo "4.0.0"   ;;  # the 2026-12-03 release; 4.0.0-rc until then (ADR 0013)
+        *)       die "unknown flavor '$1' (expected: stable | pqc; pqc-dts was retired on 2026-12-08)" ;;
     esac
 }
 
-# ── the third flavor, and why it is a flavor rather than a rebuild ───────────
+# ── the third flavor, retired ──────────────────────────────────────────────
+#
+# What follows was true from 2026-09-14 to 2026-12-08, and the pqc-dts sweep
+# committed in bench/data was made that way. spdm-emu then took the flag
+# upstream from this project's patch (fd75485, #527) and raised it (c1bdbe0),
+# so at 4.0.0 every build has it; the sweep on the plain pqc build gives the
+# same 12 captures, message for message (bench/remeasure.json). The flavor's
+# pin and its patch stay, as the record of how the published sweep was made.
+# ADR 0013.
+#
 #
 # DataTransferSize is the single most consequential transport parameter for
 # post-quantum SPDM: it decides whether a certificate chain arrives in one
@@ -133,9 +143,8 @@ flavor_emu_ref() {
 # instead, which makes the patch's inertness a measurement rather than a claim.
 flavor_cflags() {
     case "$1" in
-        # 0x8080 - 0x80 of transport header+tail = 0x8000 exactly, so the
-        # ceiling this build can advertise is a round 32768 bytes.
-        pqc-dts) echo "-DLIBSPDM_SENDER_BUFFER_SIZE=0x8080 -DLIBSPDM_RECEIVER_BUFFER_SIZE=0x8080" ;;
+        # pqc-dts gave -DLIBSPDM_SENDER_BUFFER_SIZE=0x8080 and the same for the
+        # receiver, 0x8000 of payload, until it was retired.
         *)       echo "" ;;
     esac
 }
@@ -144,7 +153,7 @@ flavor_cflags() {
 # means the tree is upstream's.
 flavor_patch() {
     case "$1" in
-        pqc-dts) echo "transport/data-transfer-size.patch" ;;
+        # pqc-dts named transport/data-transfer-size.patch until it was retired.
         *)       echo "" ;;
     esac
 }
@@ -154,7 +163,7 @@ flavor_patch() {
 # decoder's libspdm. Until 2026-12-08 harness/build_spdm_dump.sh cloned `main`
 # and recorded whatever it got, so third_party/spdm-dump.pin named a commit
 # that no step of the build ever checked out.
-spdm_dump_ref() { echo "4.0.0-rc"; }
+spdm_dump_ref() { echo "4.0.0"; }
 
 flavor_dir()      { echo "${WORK_DIR}/spdm-emu-$1"; }
 flavor_bin()      { echo "$(flavor_dir "$1")/build/bin"; }

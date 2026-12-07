@@ -1,0 +1,510 @@
+{
+  "schema": "mctp-spdm-pqc/provenance/v1",
+  "run": {
+    "run_id": "w14-tamper-20261207T210741Z",
+    "name": "w14-tamper",
+    "flavor": "pqc",
+    "started_at": "2026-12-07T21:07:41Z",
+    "host_os": "Ubuntu 24.04.4 LTS",
+    "host_kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "host_arch": "x86_64",
+    "host_nproc": "8",
+    "gcc": "13.3.0",
+    "python": "3.12.3",
+    "openssl_cli": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "repo_commit": "30dad37aba72401b5566ee0f24bac11d48c2fddc",
+    "repo_dirty": "true",
+    "device_patch_applied": "yes",
+    "crypto_backend": "openssl (vendored by libspdm, statically linked)",
+    "crypto_openssl_version": "3.5.9",
+    "crypto_openssl_commit": "45e844fa2a14ec92d146bd8f5778ac130b6625fb",
+    "control_capture": "bench/data/w4-baseline-20260901T054208Z/selfsigned.decode.txt",
+    "control_record_sha256": "f2a14684e8fae9ff0e3ebff2a380f435c0fee5b0c8199d3fdfed31b2252f51d8",
+    "chain_sandbox": "/home/key/spdm-lab/work/selfsigned-pqc",
+    "chain_sha256": "af8e6645e0f1cd6f755364e61f76cdf618833ea3cdad451ca296e231bbe3fe2b",
+    "cert_flip_offset": "1053",
+    "cert_flip_meaning": "byte 24 of the 48-byte ECDSA s value in the certificate's own signature",
+    "cert_flip_sha256": "54de97fdfc3bbd87cd2048b78310e36d3da7608c622bd7f46ff8299b308ef285",
+    "foreign_chain_sha256": "488a5015bc5174f01a1314ee641c049f6ed41a3f7d5616e91192951dce794c78",
+    "foreign_anchor_sha256": "94b614dd86b4c697edeb2cae35a12ee30767ff2b434cabbb8cedccd678a95293",
+    "finished_at": "2026-12-07T21:08:02Z"
+  },
+  "upstream": {
+    "flavor": "pqc",
+    "spdm_emu": "0fbe55a1d59c3a07779acdf49ac52ad5e577f9cb",
+    "spdm_emu_short": "0fbe55a",
+    "spdm_emu_ref": "4.0.0",
+    "libspdm": "2a44d71c982ac08a50ab682290c9c88ca2a52230",
+    "libspdm_short": "2a44d71c",
+    "libspdm_ref": "4.0.0",
+    "libspdm_pinned_by": "spdm-emu submodule pointer",
+    "libspdm_version": "libspdm version 4.0.0",
+    "crypto": "openssl",
+    "crypto_openssl_vendored": "45e844fa2a14ec92d146bd8f5778ac130b6625fb",
+    "crypto_openssl_version": "3.5.9",
+    "arch": "x64",
+    "target": "Release",
+    "toolchain": "GCC",
+    "cflags": "",
+    "cc": "13.3.0",
+    "cmake": "3.28.3",
+    "host": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "built_at": "2026-12-07T18:30:02Z",
+    "device_patch_patch": "device/meas-from-file.patch",
+    "device_patch_patch_sha256": "6c5d8519397c59e848fb2e376c3f6fe589f6bf144515c8ee148b7c1f965aba85",
+    "device_patch_module_c_sha256": "a36353f06a39b46aedfeb277b0155366bcc64a4383664fb0e4aa54c9eb07617d",
+    "device_patch_module_h_sha256": "3d7740a01269f6ab6a8c560a0f23964e85c4e721316945385edcbf06b0012651",
+    "device_patch_meas_c_pre_sha256": "6d6cc472ea70b17132e37331539ee8de1bae9b49acdfe46051bd20e45aa1eba3",
+    "device_patch_meas_c_post_sha256": "8dff63cccc79b9da3edd5a38463ab4512b190724633bec0c04edb355f1dafb00",
+    "device_patch_libspdm": "2a44d71c982ac08a50ab682290c9c88ca2a52230",
+    "device_patch_env_var": "SPDM_MEASUREMENTS_FILE",
+    "device_patch_applied_at": "2026-12-07T21:01:45Z",
+    "spdm_dump_tool": "spdm-dump",
+    "spdm_dump_spdm_dump": "61a557d5841e6e707fcd355f40e295d5aa02c3d6",
+    "spdm_dump_spdm_dump_short": "61a557d",
+    "spdm_dump_spdm_dump_ref": "4.0.0",
+    "spdm_dump_libspdm": "2a44d71c982ac08a50ab682290c9c88ca2a52230",
+    "spdm_dump_libspdm_version": "libspdm version 4.0.0",
+    "spdm_dump_built_at": "2026-12-07T18:38:29Z",
+    "spdm_dump_max_cert_chain_size": "0x40000",
+    "spdm_dump_max_cert_chain_size_measured_at": "2026-12-07T18:39:39Z"
+  },
+  "commands": [
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/certs/check_chain.py /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/certs/out --locate --json",
+    "./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_none.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_none.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_none.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/device/gen_measurements.py --out /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/device/gen_measurements.py --out /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t1_meas.measurements.bin --flip-block 1 --flip-offset 36",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t1_meas.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t1_meas.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t1_meas.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t1_meas.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/harness/tamper_proxy.py --listen 2324 --forward 2323 --passthrough --report /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_proxy.proxy.json --once",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --port 2324 --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_proxy.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_proxy.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_proxy.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/harness/tamper_proxy.py --listen 2324 --forward 2323 --flip-record 1:36 --report /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2a_record.proxy.json --once",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --port 2324 --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2a_record.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2a_record.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2a_record.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/harness/tamper_proxy.py --listen 2324 --forward 2323 --flip-signature -1 --report /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2b_sig.proxy.json --once",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --port 2324 --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2b_sig.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2b_sig.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t2b_sig.pcap -x",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t3_cert.pcap",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t0_clean.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t3b_foreign.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t3b_foreign.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/t3b_foreign.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/device/gen_measurements.py --out /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn5.measurements.bin --svn 5",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn5.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn5.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn5.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn5.pcap -x",
+    "python3 /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/device/gen_measurements.py --out /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn9.measurements.bin --svn 9",
+    "env SPDM_MEASUREMENTS_FILE=/mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn9.measurements.bin ./spdm_responder_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL",
+    "./spdm_requester_emu --exe_conn DIGEST\\,CERT\\,CHAL\\,MEAS --exe_session NO_END --meas_op ALL --pcap /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn9.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn9.pcap",
+    "/home/key/spdm-lab/work/spdm-dump/build/bin/spdm_dump -r /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/w14-tamper-20261207T210741Z/svn9.pcap -x"
+  ],
+  "artifacts": [
+    {
+      "path": "BUILD_PIN.spdm-dump.txt",
+      "bytes": 596,
+      "sha256": "3d97884edeecdcd782494c3719dce825fafff5aaa4a7128c50ac57a08a96c424"
+    },
+    {
+      "path": "BUILD_PIN.txt",
+      "bytes": 548,
+      "sha256": "04cc1a13ddedb87d32f7df517526749eef233a9d03192652898827fcd1e9262a"
+    },
+    {
+      "path": "DEVICE_PATCH.txt",
+      "bytes": 612,
+      "sha256": "16188c5061d5eaf3505798662e5952155509d83ba33d8b9ff1d9ca9ca17cef1d"
+    },
+    {
+      "path": "cases.tsv",
+      "bytes": 893,
+      "sha256": "4d75ff131232c242f48cd1a1d44f7457cf384b13ced4aeb321f2f0e4ce596d89"
+    },
+    {
+      "path": "chain-locate.json",
+      "bytes": 1504,
+      "sha256": "517e17447b75a42dadef9cc3f902b3fb7d80d70dd841bf8222799103f168a01d"
+    },
+    {
+      "path": "svn5.decode.txt",
+      "bytes": 5644,
+      "sha256": "efcc9cdcabfcf5c1db5322cd1612ac678f7b4ae0bf8f5d4cd46c1b967129f949"
+    },
+    {
+      "path": "svn5.fields.json",
+      "bytes": 22428,
+      "sha256": "a14c85400a963269a634043b4ef8f26d34626062b385d83cd09a3b65b31f3880"
+    },
+    {
+      "path": "svn5.fixture.txt",
+      "bytes": 618,
+      "sha256": "ab93cfa135200efa54ad88cdce349ac023a735fbb3bea7797113ee03f70e090f"
+    },
+    {
+      "path": "svn5.hex.txt",
+      "bytes": 60439,
+      "sha256": "73ae4f1875f1e6b8a2543d88da180ef272326d33ef090d36036ab8b163319df7"
+    },
+    {
+      "path": "svn5.measurements.bin",
+      "bytes": 336,
+      "sha256": "1badbab7bc4a43e2040e02c63a140a1d23a611e3badc130dc577c9fbbd6d326d"
+    },
+    {
+      "path": "svn5.pcap",
+      "bytes": 12429,
+      "sha256": "87b8a57a7dfc7f96c99dba47924c8b6002c38160c7af9eb866e466a891d6fd3e"
+    },
+    {
+      "path": "svn5.req.log",
+      "bytes": 196,
+      "sha256": "4bef75da9e13c6f6ab47bbc67dce96352dcbe15136709a506f249623de676a3e"
+    },
+    {
+      "path": "svn5.rsp.log",
+      "bytes": 250,
+      "sha256": "cd6674ff4b65e98df5dd3d75442bfc0b5a177542a9e357542866b2df74c45ccf"
+    },
+    {
+      "path": "svn9.decode.txt",
+      "bytes": 5644,
+      "sha256": "89e3564468339b4ab12ba5034de2477923c1588d20dbee2110b93c607978b6fb"
+    },
+    {
+      "path": "svn9.fields.json",
+      "bytes": 22428,
+      "sha256": "e7af6a3acc581deebe060cc63d3e17649824efa034b2416d995ef20fce14ea94"
+    },
+    {
+      "path": "svn9.fixture.txt",
+      "bytes": 618,
+      "sha256": "ae4843d1381f0044ac2fd1c2186fa940a46664789aaf8e1ecc411ea6a379db70"
+    },
+    {
+      "path": "svn9.hex.txt",
+      "bytes": 60439,
+      "sha256": "d5d2451411c21c444dc66a16319bf05c263fadcaa676062f421bb4894fce7d90"
+    },
+    {
+      "path": "svn9.measurements.bin",
+      "bytes": 336,
+      "sha256": "0667facc882d70f612eb33b1bc7906aca6f6adceece83daa43a78f28a2562933"
+    },
+    {
+      "path": "svn9.pcap",
+      "bytes": 12429,
+      "sha256": "7b29186154ece7538e4ffdc66646388f1f438fbc3c9b01ce0e5171c00a58e2d6"
+    },
+    {
+      "path": "svn9.req.log",
+      "bytes": 196,
+      "sha256": "4bef75da9e13c6f6ab47bbc67dce96352dcbe15136709a506f249623de676a3e"
+    },
+    {
+      "path": "svn9.rsp.log",
+      "bytes": 250,
+      "sha256": "c7f2e8d782b59b26977446ec4009ecae6d8d20c7c0eb3f0a30c37eb770ee5a20"
+    },
+    {
+      "path": "t0_clean.decode.txt",
+      "bytes": 5644,
+      "sha256": "e5654484858243d312e67a3e28ebf6c1cff345532abaf66dffe08761f37f60e3"
+    },
+    {
+      "path": "t0_clean.fields.json",
+      "bytes": 22436,
+      "sha256": "1df19254e19f29d44f7cd1e776d6659718f65710e9c8fd31b2e0e5c983230b3d"
+    },
+    {
+      "path": "t0_clean.fixture.txt",
+      "bytes": 622,
+      "sha256": "dab63d8342c5e25453502adbd8ac99cf32617a9e49cbb3a5f44cf729e1676342"
+    },
+    {
+      "path": "t0_clean.hex.txt",
+      "bytes": 60439,
+      "sha256": "f460bbf54f699d17cc320bb222da36f1a95695263951ff5dc3f5b91fd066b1b0"
+    },
+    {
+      "path": "t0_clean.measurements.bin",
+      "bytes": 336,
+      "sha256": "8844b46e183e7635f90df3407da6b9f68ddac2a78cc765ffa74cb281ced7dff2"
+    },
+    {
+      "path": "t0_clean.pcap",
+      "bytes": 12429,
+      "sha256": "409a8a5cb18c73f43f7dd0a44caf5ad2381585bfb9ac8defa0bc77c37f6b7d62"
+    },
+    {
+      "path": "t0_clean.req.log",
+      "bytes": 196,
+      "sha256": "4bef75da9e13c6f6ab47bbc67dce96352dcbe15136709a506f249623de676a3e"
+    },
+    {
+      "path": "t0_clean.rsp.log",
+      "bytes": 254,
+      "sha256": "2d82efdafec3774b19247a8754a7bdd4531f73d6c3a0ade1864ea3bdea8d99ea"
+    },
+    {
+      "path": "t0_none.decode.txt",
+      "bytes": 5644,
+      "sha256": "056a5732e81b2ee0be9cd0aaf4b36181f17e83cb38e5fc4d8689c0ade1e31a41"
+    },
+    {
+      "path": "t0_none.fields.json",
+      "bytes": 22434,
+      "sha256": "44ccccc70d8ca6cae8a5041cfe6a0daf45e88cdf12686c2fdbd10a483255986e"
+    },
+    {
+      "path": "t0_none.hex.txt",
+      "bytes": 60439,
+      "sha256": "cac4531177dd799c61fe94573f7f5bd9ad349138baa0cc4b38230bf99657434b"
+    },
+    {
+      "path": "t0_none.pcap",
+      "bytes": 12429,
+      "sha256": "ebacb7c8803b37d3445310aef90409937c6280251018252ed092a1857917db74"
+    },
+    {
+      "path": "t0_none.req.log",
+      "bytes": 196,
+      "sha256": "4bef75da9e13c6f6ab47bbc67dce96352dcbe15136709a506f249623de676a3e"
+    },
+    {
+      "path": "t0_none.rsp.log",
+      "bytes": 92,
+      "sha256": "1869c9d9045fa2c8e527844a01ab2ee91e7c1d0eb6001fbcd67a0ce19f0be16d"
+    },
+    {
+      "path": "t0_proxy.decode.txt",
+      "bytes": 5644,
+      "sha256": "427d7790a8f04108a5b3790306c8feaa578db8ce2227b15bc3eadf42cd7dfdd2"
+    },
+    {
+      "path": "t0_proxy.fields.json",
+      "bytes": 22436,
+      "sha256": "52ffc51b9ea543529374e663ef9df66bc704a0d701cac4a4a368f425dd73be1c"
+    },
+    {
+      "path": "t0_proxy.hex.txt",
+      "bytes": 60439,
+      "sha256": "1a04d21be52e6691a495856b46c7274d6546173f40fe980879c52842ed2ef3b0"
+    },
+    {
+      "path": "t0_proxy.pcap",
+      "bytes": 12429,
+      "sha256": "bd1ae5f4d490673b395eab560d97775059d37220ae5914131d294d24e8097fb7"
+    },
+    {
+      "path": "t0_proxy.proxy.json",
+      "bytes": 2924,
+      "sha256": "dd7b79277da245a483c9198244c6697f436b046e8ebfe7da042528b1bb4d61dc"
+    },
+    {
+      "path": "t0_proxy.proxy.log",
+      "bytes": 359,
+      "sha256": "3bdf935e486cc189f055b4077a9a7f143f8098d9f8dda11ae06c73a5ae55860b"
+    },
+    {
+      "path": "t0_proxy.req.log",
+      "bytes": 208,
+      "sha256": "d9d2625af04ce9b29f0e0a26f7bd9c624a2a8956ab74d02e8440864e79aba28f"
+    },
+    {
+      "path": "t0_proxy.rsp.log",
+      "bytes": 254,
+      "sha256": "2d82efdafec3774b19247a8754a7bdd4531f73d6c3a0ade1864ea3bdea8d99ea"
+    },
+    {
+      "path": "t1_meas.decode.txt",
+      "bytes": 5644,
+      "sha256": "02637c7d8808d1593534afc59a683255dab16e3c104731af2b4b30341c8ac029"
+    },
+    {
+      "path": "t1_meas.fields.json",
+      "bytes": 22434,
+      "sha256": "b1545f52b0e45b2ab75ac9b4417f664d4310ee03e11e8a090fa50543f02cf7b4"
+    },
+    {
+      "path": "t1_meas.fixture.txt",
+      "bytes": 770,
+      "sha256": "13f7db978af05e9e6dac29e97c94822cc3c04a99e26c9f965983c2c64a5e14e1"
+    },
+    {
+      "path": "t1_meas.hex.txt",
+      "bytes": 60439,
+      "sha256": "30a9846f12c2e0939a21a6d344707b836df49b93a4037a21e8c86a3aa2544cda"
+    },
+    {
+      "path": "t1_meas.measurements.bin",
+      "bytes": 336,
+      "sha256": "04c0f6ddf83508fc1cd4ced13a2dbe7af8215e322ed24932bdf6dd812bfe9305"
+    },
+    {
+      "path": "t1_meas.pcap",
+      "bytes": 12429,
+      "sha256": "3dd3ee4b637571d85b08504f73187ce4417d1389f2345a064dbd2af9df278eaf"
+    },
+    {
+      "path": "t1_meas.req.log",
+      "bytes": 196,
+      "sha256": "4bef75da9e13c6f6ab47bbc67dce96352dcbe15136709a506f249623de676a3e"
+    },
+    {
+      "path": "t1_meas.rsp.log",
+      "bytes": 253,
+      "sha256": "2096225e4e3a09b6bc802d10e0dacc0a75d301e961b52eb3c22a6f0c9e9a3106"
+    },
+    {
+      "path": "t2a_record.decode.txt",
+      "bytes": 5644,
+      "sha256": "f56815b24bd515d819e1d9cb2147f383a1a50b3e51247613827aab138192ad2f"
+    },
+    {
+      "path": "t2a_record.fields.json",
+      "bytes": 22440,
+      "sha256": "34807d83488f04b18c2eaba0c4d25a78b9f8bfe036bd04bb7853b5368ba7c6be"
+    },
+    {
+      "path": "t2a_record.hex.txt",
+      "bytes": 60439,
+      "sha256": "55b29e695bd77c6736dfb3f6aea422f1ae011b1eec2094ac2ff202d722b8b061"
+    },
+    {
+      "path": "t2a_record.pcap",
+      "bytes": 12429,
+      "sha256": "8b3775335d0b93be152ebbbd3652827928c4cfe0dcf2206a6dae8bcd11c01055"
+    },
+    {
+      "path": "t2a_record.proxy.json",
+      "bytes": 3359,
+      "sha256": "497b69b89370cc9f0cd8c8df3f058670a336df4ffd06ea0de10c43960ed482b4"
+    },
+    {
+      "path": "t2a_record.proxy.log",
+      "bytes": 483,
+      "sha256": "aea5fb9e5daf4013847394a2729dad6f182673e7f8d3fa44d861b801e0f7d917"
+    },
+    {
+      "path": "t2a_record.req.log",
+      "bytes": 250,
+      "sha256": "3a81977f7031ee9638c17933abeead65c84e39a5db7cb03c1af345cb1242e4d5"
+    },
+    {
+      "path": "t2a_record.rsp.log",
+      "bytes": 254,
+      "sha256": "2d82efdafec3774b19247a8754a7bdd4531f73d6c3a0ade1864ea3bdea8d99ea"
+    },
+    {
+      "path": "t2b_sig.decode.txt",
+      "bytes": 5644,
+      "sha256": "c9a6dcffdb22423bc67766a3f78f0e0e8dbac6325943a3dd53ab2af3fbdd60bc"
+    },
+    {
+      "path": "t2b_sig.fields.json",
+      "bytes": 22434,
+      "sha256": "2d9f08ec808bb8e4a4bb4e5d260ffd2d8ee85d39424613d9a07b704f85e91219"
+    },
+    {
+      "path": "t2b_sig.hex.txt",
+      "bytes": 60439,
+      "sha256": "8d216e87a545898d1458f0a24fefc0987bd8ad689e299c706b8606c3decc5b4d"
+    },
+    {
+      "path": "t2b_sig.pcap",
+      "bytes": 12429,
+      "sha256": "801b8f144a963fff69130e5e94cad841c12625d5029c413460a72c647ec6f249"
+    },
+    {
+      "path": "t2b_sig.proxy.json",
+      "bytes": 3346,
+      "sha256": "973cac23255176a3be7f74e29baa77e9766ff1b8862ba433df586f946fcb7d92"
+    },
+    {
+      "path": "t2b_sig.proxy.log",
+      "bytes": 467,
+      "sha256": "807610f60289bdee5b928b95062143d2aa05a4550bf29ed3ac580df52772a1bb"
+    },
+    {
+      "path": "t2b_sig.req.log",
+      "bytes": 250,
+      "sha256": "3a81977f7031ee9638c17933abeead65c84e39a5db7cb03c1af345cb1242e4d5"
+    },
+    {
+      "path": "t2b_sig.rsp.log",
+      "bytes": 254,
+      "sha256": "2d82efdafec3774b19247a8754a7bdd4531f73d6c3a0ade1864ea3bdea8d99ea"
+    },
+    {
+      "path": "t3_cert.bundle_responder.certchain.der",
+      "bytes": 1845,
+      "sha256": "54de97fdfc3bbd87cd2048b78310e36d3da7608c622bd7f46ff8299b308ef285"
+    },
+    {
+      "path": "t3_cert.pcap",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "t3_cert.req.log",
+      "bytes": 162,
+      "sha256": "7762da413770f59e3e3811e04d3715de427fb0def9056c7badcef1ad2d674321"
+    },
+    {
+      "path": "t3_cert.rsp.log",
+      "bytes": 129,
+      "sha256": "ed42b4f07e617705ca4fa4136498596e609afa2fb7fa994ebcad0946a8f1015e"
+    },
+    {
+      "path": "t3b_foreign.decode.txt",
+      "bytes": 5644,
+      "sha256": "3266b9ba999210abcff32abcef812e82c24c3dfb1b4e0fba9225218f28f66659"
+    },
+    {
+      "path": "t3b_foreign.fields.json",
+      "bytes": 22442,
+      "sha256": "f88f97b9d24be9867d988402c89e679318131728c8666ca86cac4438f980b79d"
+    },
+    {
+      "path": "t3b_foreign.hex.txt",
+      "bytes": 58847,
+      "sha256": "5dde890ca5c750cd64fb0bf715b8f289d6afc5747913e192e5e89e9041163887"
+    },
+    {
+      "path": "t3b_foreign.pcap",
+      "bytes": 11945,
+      "sha256": "6f61cc3954e71dfc9cc06699a5a2a2c602becdfacca97f3ad9349f48b0256d7e"
+    },
+    {
+      "path": "t3b_foreign.req.log",
+      "bytes": 400,
+      "sha256": "a2591348d4d1fd55f5503b01542dee2b64cb162e4c0f65ec13ac00054113c44d"
+    },
+    {
+      "path": "t3b_foreign.rsp.log",
+      "bytes": 254,
+      "sha256": "2d82efdafec3774b19247a8754a7bdd4531f73d6c3a0ade1864ea3bdea8d99ea"
+    }
+  ],
+  "artifact_count": 77,
+  "artifact_bytes": 931846
+}

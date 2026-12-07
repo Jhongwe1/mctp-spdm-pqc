@@ -6,6 +6,9 @@ third flavor, `pqc-dts`. It pins the same upstream pair as `pqc` and differs
 by one compile-time constant and one patch, so the reasoning below about
 pinning by `spdm-emu` tag is unchanged — but "two flavors" in the title is
 the decision as it was taken, not the count today.**
+**Amended 2026-12-08 by [0013](0013-the-pin-moves-to-the-release.md): `pqc` is
+now the 4.0.0 release, `0fbe55a` / `2a44d71`, and `pqc-dts` is retired, so
+there are two flavors again. The tables below are the pins as decided.**
 
 ## Context
 

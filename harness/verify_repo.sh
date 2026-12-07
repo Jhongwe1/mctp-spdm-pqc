@@ -664,13 +664,18 @@ else
     #                   requester's own slots, and no arm runs an
     #                   encapsulated exchange, which is also why the AF_MCTP
     #                   runs, not repeated, are accepted on that evidence.
+    #                   The runs are w14-rc-ab and w14-rc-matrix; the next
+    #                   step repeats the comparison. docs/decisions/0013.
     removed_flag=" --slot_count 1"
     arms_checked=0
     arms_before=0
     arms_fail=0
     for m in bench/data/w7-pqc-ab-*/manifest.json \
              bench/data/w8-pqc-matrix-*/manifest.json \
-             bench/data/w9-afmctp-2*/manifest.json; do
+             bench/data/w9-afmctp-2*/manifest.json \
+             bench/data/w14-*-ab-*/manifest.json \
+             bench/data/w14-*-matrix-*/manifest.json \
+             bench/data/w14-dts-sweep-*/manifest.json; do
         [ -f "$m" ] || continue
         rec="$(python3 -c '
 import json, sys
@@ -693,6 +698,22 @@ print(json.load(open(sys.argv[1]))["run"].get("controlled_flags", ""))' "$m")"
     else
         bad "harness/lib/arms.sh has drifted from the captures it produced"
     fi
+fi
+
+step "the runs taken again at the 4.0.0 pin agree with the published ones, or differ as written"
+# docs/decisions/0013. The published numbers keep the version they were
+# measured at, 4.0.0-rc. Every run behind a published table was taken again
+# at the 4.0.0 pin, and bench/remeasure.json pairs each with its published
+# run and names every capture or verdict expected to differ, with the cause.
+# A difference the file does not name fails; so does a named one that has
+# gone, because then the cause written beside it is no longer what the
+# captures show. The comparison has to be able to say different first.
+if ! python3 harness/compare_runs.py --selftest >/dev/null 2>&1; then
+    bad "harness/compare_runs.py cannot tell a changed capture from an unchanged one"
+elif python3 harness/compare_runs.py --check; then
+    good "every pair in bench/remeasure.json compares as the file says"
+else
+    bad "a re-measurement differs from its published run in a way bench/remeasure.json does not say"
 fi
 
 step "the transport programs compile, twice, one of the ways with sanitizers"
@@ -960,6 +981,15 @@ for pcap in bench/data/*/*.pcap; do
     # be a category error — and on 2026-09-18 it was, until this line.
     # bench/exp04_fragmentation.py --observed is what owns these files.
     case "$pcap" in *.link.pcap) continue ;; esac
+    # A capture of 0 bytes has no pcap header, so there is nothing to read.
+    # One exists: w14-tamper's t3_cert, whose requester was killed by a
+    # signal before its buffered header reached the file (candidate 50,
+    # docs/decisions/0013). Listed, not failed, and only when it is truly
+    # empty: a header with no records is still read.
+    if [ ! -s "$pcap" ]; then
+        printf '  --   %s: 0 bytes, its writer wrote nothing\n' "$pcap"
+        continue
+    fi
     total=$((total + 1))
     if ! out="$(python3 bench/pcapstat.py "$pcap" --check 2>&1)"; then
         printf '%s\n' "$out" | grep -E '^\s+FAIL' | sed 's/^/  /'
@@ -1591,6 +1621,10 @@ for pcap in sorted(pathlib.Path("bench/data").glob("*/*.pcap")):
     if pcap.name.endswith(".link.pcap"):
         continue
     name = f"{pcap.parent.name}/{pcap.name}"
+    if pcap.stat().st_size == 0:
+        # As in the pcapstat --check loop: no header, nothing to measure.
+        print(f"  --   {name}: 0 bytes, its writer wrote nothing")
+        continue
     stats = tool("bench/pcapstat.py", str(pcap), "--json")["summary"]
     cert = stats["certificates"]
     if cert["roundtrips"] == 0:
@@ -2249,7 +2283,16 @@ step "the conformance sample still runs fewer cases than the suite implements"
 # green.
 _valsrc="${LAB_DIR:-$HOME/spdm-lab}/work/spdm-emu-pqc/SPDM-Responder-Validator"
 _valcfg="${LAB_DIR:-$HOME/spdm-lab}/work/spdm-emu-pqc/spdm_emu/spdm_device_validator_sample/spdm_device_validator_config.c"
-if [ -d "$_valsrc" ] && [ -f "$_valcfg" ]; then
+# The report counts the files of the suite it ran, c27bb1c, the pqc pin of
+# 2026-08-11 to 2026-12-08. A tree at another commit can neither confirm nor
+# refute those counts (docs/decisions/0013), so it is read for information only.
+_vwant="c27bb1c7a5c2b289a316d0d5685ea899adc71899"
+_vgot="$(git -C "$_valsrc" rev-parse HEAD 2>/dev/null || echo none)"
+if [ -d "$_valsrc" ] && [ -f "$_valcfg" ] && [ "$_vgot" != "$_vwant" ]; then
+    python3 harness/validator_report.py --audit-config "$_valsrc" "$_valcfg" | sed 's/^/  /'
+    printf '  --   the suite here is %s, not the report'"'"'s %s: section 2.1 is NOT\n' "${_vgot:0:7}" "${_vwant:0:7}"
+    printf '  --   checked against this tree; the counts above are information.\n'
+elif [ -d "$_valsrc" ] && [ -f "$_valcfg" ]; then
     _audit="$(python3 harness/validator_report.py --audit-config "$_valsrc" "$_valcfg")"
     printf '%s\n' "$_audit" | sed 's/^/  /'
     _impl="$(printf '%s' "$_audit" | sed -n 's/.*implemented by the suite *\([0-9]*\).*/\1/p')"

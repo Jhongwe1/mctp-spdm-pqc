@@ -5,7 +5,7 @@ of commit hashes every result in this repository was produced from.
 
 ```
 spdm-emu-pqc.pin       flavor=pqc      the post-quantum build
-spdm-emu-pqc-dts.pin   flavor=pqc-dts  the same pair, one constant moved
+spdm-emu-pqc-dts.pin   flavor=pqc-dts  retired 2026-12-08; the build of the published sweep
 spdm-emu-stable.pin    flavor=stable   the baseline build
 spdm-dump.pin                          the decoder every result is read through
 spdm-h.pin                             the header a hand-written table was copied from
@@ -62,10 +62,10 @@ carries `built-at` forward for the same reason.
 
 | File | What it pins |
 |---|---|
-| `spdm-emu-pqc.pin` | `spdm-emu` and `libspdm` at the post-quantum release candidate, plus compiler, cmake, kernel and build date |
-| `spdm-emu-pqc-dts.pin` | the same pair as `spdm-emu-pqc.pin`, built with larger buffers and carrying `transport/data-transfer-size.patch`. It differs from that pin in exactly four lines — `flavor`, `cflags`, and the patch's path and SHA-256 — which is the point: a flavor that is a *parameter* change rather than a version change should look like one. [ADR 0009](../docs/decisions/0009-a-third-build-flavor.md) |
+| `spdm-emu-pqc.pin` | `spdm-emu` and `libspdm` at the 4.0.0 release (the release candidate until 2026-12-08, [ADR 0013](../docs/decisions/0013-the-pin-moves-to-the-release.md)), plus compiler, cmake, kernel and build date |
+| `spdm-emu-pqc-dts.pin` | **retired 2026-12-08**, kept as the build of the published sweep: the 4.0.0-rc pair, built with larger buffers and carrying `transport/data-transfer-size.patch`. It differs from that pin in exactly four lines — `flavor`, `cflags`, and the patch's path and SHA-256 — which is the point: a flavor that is a *parameter* change rather than a version change should look like one. [ADR 0009](../docs/decisions/0009-a-third-build-flavor.md) |
 | `spdm-emu-stable.pin` | the same fields for the baseline release pair |
-| `spdm-dump.pin` | the offline decoder, and the certificate-chain ceiling measured out of the compiled binary |
+| `spdm-dump.pin` | the offline decoder at its 4.0.0 tag, which `harness/build_spdm_dump.sh` checks out since 2026-12-08, and the certificate-chain ceiling measured out of the compiled binary |
 | `spdm-h.pin` | the SHA-256 of the header whose capability-bit names `harness/fields.py` copied, and the libspdm commit it was read at |
 | `dsp0274.pin` | the SHA-256 of the DSP0274 1.4.0 PDF that this repository's specification citations were read from, and which sections were read |
 | `spdm15-wip.pin` | the same, for DMTF's SPDM 1.5 hybrid-PQC public-review draft |

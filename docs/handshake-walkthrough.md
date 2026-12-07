@@ -69,7 +69,7 @@ check that is trusted beyond its reach is worse than no check.
 | | |
 |---|---|
 | run | `bench/data/w4-baseline-20260901T054208Z/`, arm `walkthrough` |
-| build | `spdm-emu` 4.0.0-rc → `libspdm` 4.0.0-rc (`third_party/spdm-emu-pqc.pin`) |
+| build | `spdm-emu` 4.0.0-rc → `libspdm` 4.0.0-rc (the `pqc` pin until 2026-12-08, ADR 0013) |
 | decoder | `spdm-dump` `9d91f21` (`third_party/spdm-dump.pin`) |
 | transport | pcap link type <!--claim transport.pcap_datalink=291--> 291 (MCTP) |
 | messages decoded | <!--claim messages.decoded=30--> 30 |

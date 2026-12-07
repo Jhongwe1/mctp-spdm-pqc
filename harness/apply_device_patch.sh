@@ -75,11 +75,18 @@ LIBSPDM_DIR="$(flavor_dir "$FLAVOR")/libspdm"
 SECRET_DIR="${LIBSPDM_DIR}/os_stub/spdm_device_secret_lib_sample"
 STAMP="$(flavor_dir "$FLAVOR")/DEVICE_PATCH.txt"
 
-# The digests meas.c and CMakeLists.txt have at libspdm 8a92317, before this
-# patch. Recorded here rather than computed, because the point of a pre-image
-# digest is to be a value from the past.
-PRE_MEAS="74d38f39bed2e12ac03977ce09da8984ad182081b48e37144a0ea981bcac9304"
-PRE_CMAKE="82a379dbe991f7010e5b2d2aae0e1681008d577a9f907ce39c2b64afc9816525"
+# The digests meas.c and CMakeLists.txt have at libspdm 2a44d71 (4.0.0), before
+# this patch. Recorded here rather than computed, because the point of a
+# pre-image digest is to be a value from the past.
+#
+# At 8a92317 (4.0.0-rc) they were 74d38f39… and 82a379db…. Both diffs were
+# read before these were written (2026-12-08): meas.c reworded one comment and
+# gave libspdm_measurement_extension_log_collection() a session_id parameter;
+# CMakeLists.txt raised its CMake minimum to 3.16 and compiles the target as
+# C11. Neither is near the patch's hunks, and the patch is byte-identical.
+# ADR 0013.
+PRE_MEAS="6d6cc472ea70b17132e37331539ee8de1bae9b49acdfe46051bd20e45aa1eba3"
+PRE_CMAKE="d63846e8eb54bdac23da69e420075ca5487f7ae7d3fe30a2390b252003c478ce"
 
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 

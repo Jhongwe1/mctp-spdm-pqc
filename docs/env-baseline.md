@@ -7,29 +7,29 @@ do not hand-edit it. Regenerate with:
 bash harness/healthcheck.sh pqc --write-baseline
 ```
 
-Run: `healthcheck-pqc-20260917T201050Z` · captured 2026-09-17T20:11:43Z
-Full artifacts and SHA-256 manifest: `bench/data/healthcheck-pqc-20260917T201050Z/`
+Run: `healthcheck-pqc-20261207T210155Z` · captured 2026-12-07T21:02:59Z
+Full artifacts and SHA-256 manifest: `bench/data/healthcheck-pqc-20261207T210155Z/`
 
 ```text
 SPDM attestation lab — environment baseline
 flavor : pqc
 binary : /home/key/spdm-lab/work/spdm-emu-pqc/build/bin
-run    : healthcheck-pqc-20260917T201050Z
-date   : 2026-09-17T20:10:52Z
+run    : healthcheck-pqc-20261207T210155Z
+date   : 2026-12-07T21:02:06Z
 
 === 0. version pins (the caption source for every table in this repo) ===
 flavor=pqc
-spdm-emu=5f01d2f38931e7c75388a43932d6569b4743b7b8
-spdm-emu-short=5f01d2f
-spdm-emu-ref=4.0.0-rc
-libspdm=8a92317f9510543b1a31d849c80cadbc23a5593d
-libspdm-short=8a92317
-libspdm-ref=4.0.0-rc
+spdm-emu=0fbe55a1d59c3a07779acdf49ac52ad5e577f9cb
+spdm-emu-short=0fbe55a
+spdm-emu-ref=4.0.0
+libspdm=2a44d71c982ac08a50ab682290c9c88ca2a52230
+libspdm-short=2a44d71c
+libspdm-ref=4.0.0
 libspdm-pinned-by=spdm-emu submodule pointer
-libspdm-version=libspdm version 4.0.0 (release candidate)
+libspdm-version=libspdm version 4.0.0
 crypto=openssl
-crypto-openssl-vendored=67b5686b4419b4cb8caa502711c41815f5279751
-crypto-openssl-version=3.5.5
+crypto-openssl-vendored=45e844fa2a14ec92d146bd8f5778ac130b6625fb
+crypto-openssl-version=3.5.9
 arch=x64
 target=Release
 toolchain=GCC
@@ -38,7 +38,7 @@ cc=13.3.0
 cmake=3.28.3
 host=Ubuntu 24.04.4 LTS
 kernel=6.6.87.2-microsoft-standard-WSL2
-built-at=2026-08-11T05:18:34Z
+built-at=2026-12-07T18:30:02Z
   [PASS] BUILD_PIN.txt present
 
 # written by harness/apply_device_patch.sh — do not edit
@@ -46,11 +46,11 @@ patch=device/meas-from-file.patch
 patch_sha256=6c5d8519397c59e848fb2e376c3f6fe589f6bf144515c8ee148b7c1f965aba85
 module_c_sha256=a36353f06a39b46aedfeb277b0155366bcc64a4383664fb0e4aa54c9eb07617d
 module_h_sha256=3d7740a01269f6ab6a8c560a0f23964e85c4e721316945385edcbf06b0012651
-meas_c_pre_sha256=74d38f39bed2e12ac03977ce09da8984ad182081b48e37144a0ea981bcac9304
-meas_c_post_sha256=390b83f7f558056beb5aba9ef925cbc381f6253b770ec1c491ce3cc27c8dfaac
-libspdm=8a92317f9510543b1a31d849c80cadbc23a5593d
+meas_c_pre_sha256=6d6cc472ea70b17132e37331539ee8de1bae9b49acdfe46051bd20e45aa1eba3
+meas_c_post_sha256=8dff63cccc79b9da3edd5a38463ab4512b190724633bec0c04edb355f1dafb00
+libspdm=2a44d71c982ac08a50ab682290c9c88ca2a52230
 env_var=SPDM_MEASUREMENTS_FILE
-applied_at=2026-09-01T05:43:56Z
+applied_at=2026-12-07T21:01:45Z
   Without SPDM_MEASUREMENTS_FILE this binary behaves as upstream does,
   and every tamper run holds a t0_none arm that says so. With
   it, the measurements come from a file. To remove the patch:
@@ -121,13 +121,13 @@ applied_at=2026-09-01T05:43:56Z
   [PASS] minimal handshake completed (DIGEST, CERT, CHALLENGE, MEASUREMENTS)
 
 === 5. capture file produced, and how many packets are in it ===
-  file       : /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/healthcheck-pqc-20260917T201050Z/minimal.pcap (29437 bytes)
+  file       : /mnt/c/Users/Key20/Desktop/mctp-spdm-pqc/bench/data/healthcheck-pqc-20261207T210155Z/minimal.pcap (29437 bytes)
   format     : classic pcap v2.4, little-endian, microsecond timestamps
   linktype   : 291 (MCTP)
   snaplen    : 65536
   packets    : 554
   bytes      : 20549 captured / 20549 on the wire
-  duration   : 24.0 s
+  duration   : 25.0 s
   [PASS] pcap written and parsed by harness/pcapcount.py
 
 === 6. spdm_dump (offline capture decoding — the only way to read a negotiation) ===
@@ -144,7 +144,7 @@ applied_at=2026-09-01T05:43:56Z
 
 === 8. TWO OpenSSLs — and only one of them signs anything on the wire ===
   system openssl binary : OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
-  vendored into libspdm : OpenSSL 3.5.5 (67b5686b4)
+  vendored into libspdm : OpenSSL 3.5.9 (45e844fa2a)
   ^ this is the one that computed every signature above
   [INFO] system OpenSSL has no ML-DSA (needs >= 3.5), so this project cannot sign a PQC chain of its OWN — the measurements above used libspdm's vendored copy and are unaffected
 
@@ -178,7 +178,7 @@ applied_at=2026-09-01T05:43:56Z
     SPDM_ERROR responses: 246 — SPDM_ERROR (ErrCode=0x01(InvalidRequset)
 
   --- pqc.pcap ---
-  decoded 18 messages of 584 packets
+  decoded 584 messages of 584 packets
   SPDM_VERSION (1.0.0.0, 1.1.0.0, 1.2.0.0, 1.3.0.0, 1.4.0.0)
     negotiated Hash=0x00000002(SHA_384)
     negotiated MeasHash=0x00000008(SHA_512)
@@ -188,11 +188,8 @@ applied_at=2026-09-01T05:43:56Z
     negotiated AEAD=0x0002(AES_256_GCM)
     negotiated ReqAsym=0x0000(<Unknown>)
     negotiated ReqPqcAsym=0x0002(ML_DSA_65)
-    chunk round trips: 4
-    SPDM_ERROR responses: 1 — SPDM_ERROR (ErrCode=0x0f(LargeResponse)
-    ⚠ decode TRUNCATED: spdm_dump hit LIBSPDM_MAX_CERT_CHAIN_SIZE.
-      The handshake is not short; the decoder stopped. Counts above
-      cover only the decoded prefix.
+    chunk round trips: 12
+    SPDM_ERROR responses: 249 — SPDM_ERROR (ErrCode=0x0f(LargeResponse)
 
   certificate chain, classical vs post-quantum: 1655 vs 16853 bytes (10.2x)
   Both read from the same decoded protocol field, with the negotiated
