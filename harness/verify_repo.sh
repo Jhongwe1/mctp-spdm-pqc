@@ -654,7 +654,19 @@ if ! . harness/lib/arms.sh 2>/dev/null; then
     bad "harness/lib/arms.sh could not be sourced"
 else
     live="${COMMON[*]}"
+    # A flag taken OUT of the controlled set leaves the manifests recorded
+    # before that day naming it. Such a manifest is accepted only with exactly
+    # the removed flag put back, and the removal has to rest on a measurement:
+    #   --slot_count 1  removed 2026-12-08, when spdm-emu 4.0.0 no longer had
+    #                   the option. On the 4.0.0-rc build the ab and matrix
+    #                   sets were taken again without it, and every capture
+    #                   is the same message for message. It moves only the
+    #                   requester's own slots, and no arm runs an
+    #                   encapsulated exchange, which is also why the AF_MCTP
+    #                   runs, not repeated, are accepted on that evidence.
+    removed_flag=" --slot_count 1"
     arms_checked=0
+    arms_before=0
     arms_fail=0
     for m in bench/data/w7-pqc-ab-*/manifest.json \
              bench/data/w8-pqc-matrix-*/manifest.json \
@@ -665,7 +677,9 @@ import json, sys
 print(json.load(open(sys.argv[1]))["run"].get("controlled_flags", ""))' "$m")"
         [ -n "$rec" ] || continue
         arms_checked=$((arms_checked + 1))
-        if [ "$rec" != "$live" ]; then
+        if [ "$rec" != "$live" ] && [ "${rec/"${removed_flag}"/}" = "$live" ]; then
+            arms_before=$((arms_before + 1))
+        elif [ "$rec" != "$live" ]; then
             arms_fail=1
             printf '  %s\n' "$(basename "$(dirname "$m")")"
             printf '    recorded: %s\n' "$rec"
@@ -675,7 +689,7 @@ print(json.load(open(sys.argv[1]))["run"].get("controlled_flags", ""))' "$m")"
     if [ "$arms_checked" -eq 0 ]; then
         bad "no manifest records controlled_flags, so the arm list is unattributed"
     elif [ "$arms_fail" -eq 0 ]; then
-        good "the controlled set matches all ${arms_checked} manifests that record it"
+        good "the controlled set matches all ${arms_checked} manifests that record it (${arms_before} recorded before${removed_flag} was removed)"
     else
         bad "harness/lib/arms.sh has drifted from the captures it produced"
     fi

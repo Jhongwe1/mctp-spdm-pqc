@@ -108,9 +108,19 @@ NAMES = {
 }
 
 # spdm_requester_emu and spdm_responder_emu both print through EMU_ERR, which
-# gives "ERROR: <what> - <hex>". The hex has no 0x and is not zero-padded to a
-# fixed width, so anchoring on the dash rather than on a width.
-LINE = re.compile(r"ERROR:\s*(?P<what>[^\-]+?)\s*-\s*(?P<status>[0-9a-fA-F]{1,8})\s*$")
+# gives "ERROR: <what> - <hex>", mostly with %x and once with 0x
+# (libspdm_init_connection). A status worth printing as an error has its
+# severity nibble set, so it has exactly eight digits. The same macro also
+# prints byte counts and errnos ("receive_platform_data Error - 0"), which
+# have fewer and are not statuses.
+#
+# ★ Until 2026-12-08 this took any one to eight digits and no 0x, and the
+# self-test below asserted that "Error - 2" reads as status 00000002 while its
+# own comment said that reading would be wrong. At spdm-emu 4.0.0 a requester
+# whose responder had exited printed "Error - 0" and then
+# "libspdm_init_connection - 0x80040001": the first was read as SUCCESS and
+# the second not at all, so a tamper case that failed was tabled as SUCCESS.
+LINE = re.compile(r"ERROR:\s*(?P<what>[^\-]+?)\s*-\s*(?:0x)?(?P<status>[0-9a-fA-F]{8})\s*$")
 
 
 def decode(status: int) -> dict:
@@ -174,7 +184,9 @@ def self_test() -> int:
     lines = [
         ("ERROR: do_measurement_via_spdm - 80020001", "80020001"),
         ("ERROR: do_authentication_via_spdm - 8001000a", "8001000a"),
-        ("ERROR: receive_platform_data Error - 2", "00000002"),
+        ("ERROR: receive_platform_data Error - 2", None),
+        ("ERROR: receive_platform_data Error - 0", None),
+        ("ERROR: libspdm_init_connection - 0x80040001", "80040001"),
         ("connect success!", None),
     ]
     for text, want in lines:

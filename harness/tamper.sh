@@ -114,7 +114,13 @@ done
 # the control is comparable. See capture.sh for why --exe_session is pinned.
 CONN="DIGEST,CERT,CHAL,MEAS"
 SESSION="NO_END"
-ARGS=(--exe_conn "$CONN" --exe_session "$SESSION" --meas_op ALL --slot_count 1)
+# --slot_count 1 was in ARGS until 2026-12-08: spdm-emu 4.0.0 has no such
+# option. Unlike run_pair.sh's arms these cases authenticate the requester
+# (basic mutual authentication, inside CHALLENGE), so here it was not inert:
+# the requester's DIGESTS, delivered encapsulated, carried one digest. It is
+# 65 bytes in w5-tamper and 169 at spdm-emu 4.0.0, whose requester
+# provisions slots 0, 1 and 4. Verdicts are what Table 1 compares.
+ARGS=(--exe_conn "$CONN" --exe_session "$SESSION" --meas_op ALL)
 TAB=$'\t'
 
 # ------------------------------------------------------------- preflight ----

@@ -33,10 +33,22 @@ fi
 
 cd "$SRC" || die "cannot enter source tree ${SRC}"
 
+# Pin the decoder to a tag, and let the tag's submodule pointer decide its
+# libspdm. Before 2026-12-08 this script built whatever `main` was on the day
+# of the clone and wrote it down afterwards: the pin was a record, not a pin.
+# On 2026-08-11 main happened to be the 4.0.0-rc tag; a clone made today gets
+# 4.0.0's decoder, and nothing would have said so.
+DUMP_REF="${SPDM_DUMP_REF:-$(spdm_dump_ref)}"
+log "pinning spdm-dump to ${DUMP_REF}"
+run git fetch --tags --force origin
+run git checkout --detach "$DUMP_REF"
+run git submodule update --init --recursive
+
 {
     echo "tool=spdm-dump"
     echo "spdm-dump=$(git rev-parse HEAD)"
     echo "spdm-dump-short=$(git rev-parse --short HEAD)"
+    echo "spdm-dump-ref=${DUMP_REF}"
     echo "libspdm=$(git -C libspdm rev-parse HEAD 2>/dev/null || echo unknown)"
     echo "libspdm-version=$(tr -d '\r\n' < libspdm/VERSION.md 2>/dev/null || echo unknown)"
     echo "built-at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"

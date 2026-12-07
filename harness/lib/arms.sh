@@ -32,7 +32,9 @@
 
 # ── the controlled set ─────────────────────────────────────────────────────
 #
-# Eighteen flags, every one of which is identical in every arm. Anything the
+# Sixteen flags, every one of which is identical in every arm. (This line said
+# eighteen from 2026-09-14, when there were seventeen; counted 2026-12-08.)
+# Anything the
 # emulator negotiates or sizes a message by is in here; what is NOT in here is
 # in the per-arm lists below, and that difference is the experiment.
 #
@@ -49,7 +51,11 @@ COMMON=(
     --key_schedule   HMAC_HASH
     --meas_att       HASH
     --meas_sum       ALL
-    --slot_count     1
+    # --slot_count 1 stood here until 2026-12-08. spdm-emu 4.0.0 has no such
+    # option (cf411f6, #538), and on the 4.0.0-rc build the ab and matrix
+    # sets give the same captures without it, message for message: it moved
+    # only the requester's own slots, and no arm here runs an encapsulated
+    # exchange. harness/verify_repo.sh accepts older manifests with it.
     --slot_id        0
     --exe_conn       DIGEST,CERT,CHAL,MEAS
     --exe_session    NO_END

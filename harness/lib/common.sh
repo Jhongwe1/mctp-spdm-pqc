@@ -149,6 +149,13 @@ flavor_patch() {
     esac
 }
 
+# The decoder is pinned the same way, by TAG: spdm-dump tags each release with
+# the libspdm version it carries, and the tag's submodule pointer decides the
+# decoder's libspdm. Until 2026-12-08 harness/build_spdm_dump.sh cloned `main`
+# and recorded whatever it got, so third_party/spdm-dump.pin named a commit
+# that no step of the build ever checked out.
+spdm_dump_ref() { echo "4.0.0-rc"; }
+
 flavor_dir()      { echo "${WORK_DIR}/spdm-emu-$1"; }
 flavor_bin()      { echo "$(flavor_dir "$1")/build/bin"; }
 flavor_pin()      { echo "$(flavor_dir "$1")/BUILD_PIN.txt"; }

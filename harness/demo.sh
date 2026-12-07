@@ -69,7 +69,9 @@ PROXY_PORT="${SPDM_PROXY_PORT:-2324}"
 # comparable with a demo taken on the same connection phase. The commas are the
 # emulator's separator inside one value, not array syntax.
 # shellcheck disable=SC2054
-ARGS=(--exe_conn DIGEST,CERT,CHAL,MEAS --exe_session NO_END --meas_op ALL --slot_count 1)
+# --slot_count 1 removed 2026-12-08, as in tamper.sh: spdm-emu 4.0.0 has no
+# such option.
+ARGS=(--exe_conn DIGEST,CERT,CHAL,MEAS --exe_session NO_END --meas_op ALL)
 
 missing=""
 [ -x "${BIN}/spdm_responder_emu" ] || missing="${missing} the ${FLAVOR} build (bash harness/build_spdm_emu.sh ${FLAVOR});"

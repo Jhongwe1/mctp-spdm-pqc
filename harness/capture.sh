@@ -196,6 +196,13 @@ arm single-algo pqc "one algorithm per group — does offering more cost bytes?"
 # written here was a claim that nothing in that commit could check, and it was
 # the one thing in it that was false. See LOG.md, 2026-08-31.
 #
+# ★ Removed on 2026-12-08. spdm-emu 4.0.0 has no --slot_count (cf411f6) and
+# provisions the requester's slots 0, 1 and 4 itself, so neither arm carries
+# it now and the pair is still one variable. The captures taken with it
+# cannot be reproduced at a pin without the option: their encapsulated
+# DIGESTS carry one digest where a new capture carries three. The arm keeps
+# the name sample-1slot, which the committed captures carry.
+#
 # What the pair measures:
 #   * a chain N bytes larger costs 2N on the wire, because this flow fetches the
 #     responder's chain twice;
@@ -207,7 +214,7 @@ arm single-algo pqc "one algorithm per group — does offering more cost bytes?"
 #     was never in the directory that was replaced.
 
 arm sample-1slot pqc "upstream chain, one slot — the control for 'selfsigned'" \
-    --meas_op ALL --slot_count 1
+    --meas_op ALL
 
 SELFSIGNED_DIR=""
 if [ -f "${REPO_ROOT}/certs/out/bundle_responder.certchain.der" ] \
@@ -218,7 +225,7 @@ if [ -f "${REPO_ROOT}/certs/out/bundle_responder.certchain.der" ] \
             "$(sha256sum "${REPO_ROOT}/certs/out/bundle_responder.certchain.der" | cut -d' ' -f1)"
         arm_in "$SELFSIGNED_DIR" selfsigned pqc \
             "this project's own three-layer chain in slot 0" \
-            --meas_op ALL --slot_count 1
+            --meas_op ALL
     else
         warn "could not stage certs/out — the selfsigned arm is skipped"
         printf 'selfsigned\tpqc\t-\t0\t0\tSKIPPED: staging failed\n' >> "$RESULTS"

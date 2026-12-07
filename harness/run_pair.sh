@@ -189,12 +189,20 @@ done
 
 # --list is a query and answers without a build tree, so the gate below does not
 # apply to it.
-if [ "$LIST_ONLY" -eq 0 ] && set_wanted dts && [ -z "$(flavor_patch "$FLAVOR")" ]; then
-    warn "--set dts needs a flavor carrying transport/data-transfer-size.patch."
-    warn "  Flavor '${FLAVOR}' does not, so --data_transfer_size would be an"
-    warn "  unknown argument and the emulator exits 0 without speaking SPDM."
-    warn "  Try: bash harness/run_pair.sh --set dts --flavor pqc-dts"
-    exit 2
+# Asked of the binary rather than of the flavor (2026-12-08). Until spdm-emu
+# 4.0.0 the option existed only in transport/data-transfer-size.patch, so "the
+# flavor carries the patch" and "the emulator has the option" were one
+# question. spdm-emu took the option upstream as fd75485 (#527, from that
+# patch); at 4.0.0 every build has it, at 4.0.0-rc only pqc-dts does. --help
+# is read into a variable first so that its exit status cannot decide this.
+if [ "$LIST_ONLY" -eq 0 ] && set_wanted dts; then
+    _help="$("$(flavor_bin "$FLAVOR")/spdm_requester_emu" --help 2>&1 || true)"
+    if ! grep -q -- '--data_transfer_size' <<<"$_help"; then
+        warn "--set dts needs an emulator with --data_transfer_size, and the"
+        warn "  '${FLAVOR}' build's --help does not list it: spdm-emu 4.0.0 has it,"
+        warn "  and at 4.0.0-rc only the pqc-dts flavor's patch adds it."
+        exit 2
+    fi
 fi
 
 if [ "$LIST_ONLY" -eq 1 ]; then
