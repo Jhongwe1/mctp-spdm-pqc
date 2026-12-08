@@ -11011,3 +11011,90 @@ remembered the same way could as easily have passed.
 - 49: still the next to prepare, with the unit test libspdm asks for.
 - 47: #250's merge answers the question it waited for; not prepared today.
 - This repository's push: on the author's word.
+
+## 2026-12-09 · Day 47 · a record kept for its writer
+
+The 37 commits held since 2026-11-15 were pushed on the author's word, and CI
+passed on `75085ce`. The author then asked for `RUNBOOK.md` and
+`docs/upstream/` to stop being tracked, because they held too much personal
+record for a repository other people will read, and asked whether a stranger
+would find it strange. A stranger would. What follows is why, and why the cut
+was made through the files rather than around them
+([ADR 0014](docs/decisions/0014-a-document-is-written-for-its-reader.md)).
+
+---
+
+### 1. ★ A record kept where the work happened
+
+**Phenomenon.** Read as a stranger would read it, the repository opened on its
+author's working log. After the CI badge, the README's first screen was a
+117-line paragraph of merge dates. `RUNBOOK.md`, a manual, opened with about
+150 KB of daily progress and to-do lists, more than half the file.
+`docs/upstream/README.md` was 6,361 lines, 49 of its 56 sections dated events,
+with 581 clock times and the two maintainers named 304 times. Its sentences
+were accurate; they were written for the person doing the work, not for the
+one reading it.
+
+**Hypotheses.** 1. The two paths are the wrong ones to publish, as the first
+instruction said. 2. The paths are right and their content is mixed: a manual
+and an index, each with a log grown into it. 3. Only the volume is wrong, and
+the same content, shorter, would do.
+
+**Which first, and why.** 1, because it was the instruction and the cheapest
+to test: count what depends on the two paths. There were 153 references, 31 of
+them links. Eleven scripts tell a user to read RUNBOOK when they fail. A pin
+names one of the five write-ups and CI checks it, and two CI checks would have
+gone red. And the two things a reader sees first, the README paragraph and its
+G7 row, are in neither path. So 1 would have removed what readers need and kept
+what they do not, which pointed to 2. 3 fell to reading: a shorter ledger is
+still a ledger.
+
+**Root cause.** Records were written where the work happened, by the person
+doing it, for the next session. The manual's first screen was where the author
+looked each morning, and the upstream page was where each event was appended.
+"Kept exact" became "kept everything", and each copy of a count had to be
+updated by hand in five files: 18 of the 37 commits pushed today changed the
+upstream page, and two copies were found wrong on one day.
+
+**Lesson.** ★ A document has a reader, and the reader decides what goes in it,
+not what was observed. A working log is worth keeping, somewhere other than
+the front door. A number the reader needs is stated where they look for it and
+checked against the list it counts; restating it and keeping the copies in
+step by discipline is what failed. And when an instruction names files,
+measure what the files contain before moving them: the line between what
+belongs and what does not ran through them, not between them.
+
+### What changed
+
+- `docs/upstream/README.md` is a 186-line index, built from GitHub's records of
+  the author's pull requests and issues: what each change does and when it
+  merged, and what became of each candidate. The build report that the OpenBMC
+  script reproduces moved, unchanged, to a file of its own.
+- The README's upstream paragraph is four lines. Its G7 row and the roadmap's
+  are a sentence each, and `docs/limitations.md` section 6 keeps its limits in
+  33 lines instead of 200.
+- `RUNBOOK.md` section 0 says what this is and where to start: 1,965 bytes
+  where there were 149,850. Its gate table went, so the check that three tables
+  agree now compares two. Five interview notes left the manual and two left
+  the reports.
+- `verify_repo.sh` counts the index's merged rows and checks every
+  "<n> changes merged" in the README, the roadmap and the limitations against
+  the count. Two controls: a sentence made wrong fails and names its line, and
+  no sentence at all fails too.
+- The working log is in `records/`: ignored, with its own git history, and
+  `verify_repo.sh` refuses to track it.
+
+### Decisions
+
+- Cut by content, not by path (ADR 0014). History is not rewritten; the old
+  log's last version here is `75085ce`.
+- `LOG.md`, `docs/progress.md` and the decision records stay as written,
+  because they are records of their day.
+
+### Not done, and the reason for each
+
+- `records/` has no remote. Creating a private repository is the author's
+  click.
+- Long gate-table cells that describe the work rather than the log, such as
+  the roadmap's G6 at 2,429 characters, are left for a separate pass.
+- 49 and 47, as before.
