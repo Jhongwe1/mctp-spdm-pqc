@@ -4,7 +4,7 @@
 - **Files:** eight — `spdm_emu_common/{spdm_emu.c,spdm_emu.h,key.c}`, the
   requester and responder `*_spdm.c`, the validator and attester samples'
   `*_spdm.c`, and `doc/spdm_emu.md`. `+78 −7`.
-- **Status: SENT, 2026-09-29 —
+- **Status: MERGED, 2026-10-12 (sent 2026-09-29) —
   [#527](https://github.com/DMTF/spdm-emu/pull/527).** Signed off and pushed
   by the author at 15:14 UTC, seven seconds after 0003, once every `Tested:`
   line had been re-run that hour (§8). DCO green, upstream CI 45 of 45 —

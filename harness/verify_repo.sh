@@ -2433,15 +2433,17 @@ PY
 step "private material is not tracked"
 # plan/ and archive/ hold the schedule this work is executed against; study/
 # holds a question bank and its answers, which is a record of what one person
-# does not yet know. All three are the author's, none is the repository's, and
-# `git add -A` does not distinguish. So the mechanism does.
+# does not yet know; records/ holds the working log of the upstream reviews
+# and of each day's progress (ADR 0014). All four are the author's, none is
+# the repository's, and `git add -A` does not distinguish. So the mechanism
+# does.
 if git -C "$REPO_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
-    leaked="$(git ls-files plan archive study 2>/dev/null)"
+    leaked="$(git ls-files plan archive study records 2>/dev/null)"
     if [ -n "$leaked" ]; then
         printf '%s\n' "$leaked" | sed 's/^/  /'
         bad "private material is staged or tracked"
     else
-        good "plan/, archive/ and study/ are untracked"
+        good "plan/, archive/, study/ and records/ are untracked"
     fi
 fi
 

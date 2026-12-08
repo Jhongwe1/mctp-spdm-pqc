@@ -600,8 +600,8 @@ The third was not.
 ## 7. What had to be worked around, and what was reported
 
 Running the published example verbatim was the first thing done this week, and
-it does not work. The findings are in
-[`docs/upstream/README.md`](upstream/README.md) with their reproductions; in
+it does not work. The findings are candidates 6 to 11 in
+[`docs/upstream/README.md`](upstream/README.md), with what became of each; in
 summary, and in the order they block someone:
 
 | # | where | what |

@@ -92,8 +92,9 @@ HS_REQUESTER_EXTRA=()
 #      since spdm-emu ef556a0 (2022-12-21). Measured on the pqc build: the
 #      requester's GET_CAPABILITIES carries Flags 0x0002f7c6 by default and
 #      0x00000006 with --cap CERT,CHAL. The claim came from a grep output that
-#      had been shortened by hand; docs/upstream/README.md candidate 14 has
-#      the whole story. Point 2 is what actually keeps --cap on this side.
+#      had been shortened by hand; docs/upstream/README.md keeps it as
+#      candidate 14, withdrawn. Point 2 is what actually keeps --cap on this
+#      side.
 #
 #   2. Its value names are validated against a DIFFERENT TABLE per program —
 #      m_spdm_requester_capabilities_string_table for one binary and

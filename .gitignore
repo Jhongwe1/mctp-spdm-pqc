@@ -23,6 +23,15 @@ study/
 # RUNBOOK.md and docs/.
 CLAUDE.md
 
+# records/ is the working log: every review, revision and read-back of the
+# upstream changes with its time, and the day-to-day progress and to-do list
+# that used to open RUNBOOK.md. It is kept, in a git repository of its own,
+# and not published, because it records doing the work for the person doing
+# it. What a reader needs from it is in docs/upstream/README.md, an index, and
+# in LOG.md. docs/decisions/0014-a-document-is-written-for-its-reader.md has
+# the reasoning; verify_repo.sh refuses to let it become tracked.
+records/
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  Upstream source and build trees.
 #

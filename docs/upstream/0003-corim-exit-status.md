@@ -2,7 +2,7 @@
 
 - **Repo:** `DMTF/spdm-emu` (GitHub pull request)
 - **File:** `spdm_emu/spdm_device_verifier_tool/CoRimTool.py`, two lines
-- **Status: SENT, 2026-09-29 —
+- **Status: MERGED, 2026-10-05 (sent 2026-09-29) —
   [#526](https://github.com/DMTF/spdm-emu/pull/526).** Signed off and pushed
   by the author at 15:14 UTC, after the checks in §7 were re-run that hour.
   DCO green, upstream CI 45 of 45; no review yet.

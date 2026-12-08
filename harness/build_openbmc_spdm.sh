@@ -5,7 +5,7 @@
 #     bash harness/build_openbmc_spdm.sh
 #
 # This is not part of the measurement pipeline. It exists so that the build
-# blockers recorded in docs/upstream/README.md can be reproduced by someone
+# blockers in docs/upstream/openbmc-spdm-build.md can be reproduced by someone
 # else on a stock Ubuntu 24.04, which is the difference between "I ran into a
 # problem" and "here is how to see it".
 #
@@ -87,13 +87,13 @@ COMPILE_LOG="${LAB_DIR}/logs/obmc-compile-$(date -u +%Y%m%dT%H%M%SZ).log"
 meson compile -C build > "$COMPILE_LOG" 2>&1
 COMPILE_RC=$?
 if [ "$COMPILE_RC" -eq 0 ]; then
-    ok "compile succeeded — the blockers recorded in docs/upstream/ are gone"
+    ok "compile succeeded — the blockers in docs/upstream/openbmc-spdm-build.md are gone"
     hdr "meson test"
     meson test -C build --print-errorlogs 2>&1 | tail -15
     exit 0
 fi
 
-warn "compile failed (rc=${COMPILE_RC}) — this is the expected outcome, see docs/upstream/"
+warn "compile failed (rc=${COMPILE_RC}) — this is the expected outcome, see docs/upstream/openbmc-spdm-build.md"
 printf '\n  blockers observed:\n'
 if grep -q 'internal compiler error' "$COMPILE_LOG"; then
     printf '  * GCC internal compiler error:\n'
