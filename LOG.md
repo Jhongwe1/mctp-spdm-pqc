@@ -10687,3 +10687,205 @@ what it claims by transforming it back to the original, byte for byte.
 - The one-pager's upstream line is as of 2026-09-29, by design; offered
   for updating before it is printed.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-12-08 · Day 46 · a pin is a measurement
+
+From 00:10 here, 16:10 UTC on 12-07, when the author asked for the pin to
+move to libspdm 4.0.0, released on 12-03, and for the candidate best sent
+now to be dug to its root and sent, with whatever turned up on the way
+recorded. The release was built first in a scratch clone of this repository,
+with a lab directory of its own, and every runner behind a published number
+was run on it and compared with its published run, message by message. Then
+the pin moved here: the rc build was run once more without the flag the
+release had dropped, the lab was rebuilt from GitHub at 4.0.0, and every run
+behind a published table was taken again, with the comparison made a step of
+`verify_repo.sh`; a clean clone of the move passed every check, and each
+build's `BUILD_PIN.txt` is its pin byte for byte. Candidate 43 was measured
+on the release, reshaped by the measurement, and sent at 09:16 here as #565,
+two commits, once the author had signed them. Four findings are worth the
+five parts.
+
+---
+
+### 1. ★★ Three findings the release moved, and the comparison that said why
+
+**Phenomenon.** Of 36 captures and 10 verdicts taken again at 4.0.0, three
+captures differed and two rows of Table 1 printed what they had not: S1,
+SLH-DSA, completed where it had stopped after 42 messages; P2 with the
+responder's CHUNK_CAP cleared stopped after 10 where it had completed in 40;
+row 3's responder refused to serve, and row 3b's requester warned.
+
+**Hypotheses.** 1. The harness, not the release: `--slot_count` had just left
+every command line. 2. The comparison, not the captures: too strict, it calls
+equal things different. 3. The release, with a cause for each difference
+that can be named.
+
+**Which first, and why.** 1, because it would explain every difference at
+once and it changed in the same session: the rc build, run again without the
+flag, gave the 24 published captures of the ab and matrix sets message for
+message. 2 by the comparison's own self-test, which has to see one flipped
+`CERTIFICATE` byte and one dropped record, and by the 33 pairs it called
+equal. Then 3, each difference to a commit by a control rather than by
+plausibility: with #4268 reverted on the 4.0.0 tree, S1 stops after the same
+42 messages as at the rc; the strings rows 3 and 3b now print are found by
+`git log -S` in `30f9fc8` and `423ba4e`; and P2 to `34b108c`, finding 2.
+
+**Root cause.** 3, five times. Three of the causes are this project's own
+changes upstream, each sent from the finding that moved: #4268 from S1,
+#550 from row 3, #537 from row 3b.
+
+**Lesson.** ★★ A pin is a measurement, not an edit. Take every published run
+again at the new pin and compare it with the old one message by message;
+give each difference a cause found by a control, a revert or the commit that
+added the printed words; and make the expected differences part of the check,
+so that one which disappears fails as loudly as one which appears. The
+published numbers keep the version they were measured at, and the comparison,
+not a sentence, says what they are at the new one (ADR 0013).
+
+### 2. ★ A fix that made a known defect fatal (candidate 49)
+
+**Phenomenon.** With the responder's CHUNK_CAP cleared, ML-DSA-65's handshake
+completed at the rc in 40 messages; at 4.0.0 the responder answers the first
+`GET_CERTIFICATE` with `ERROR(ResponseTooLarge)` and the requester exits 1.
+
+**Hypotheses.** 1. The certificate handler changed. 2. The emulator's
+buffers changed. 3. The policy for an oversized response changed.
+
+**Which first, and why.** 1, the nearest and cheapest: the handler's file is
+the same byte for byte at both pins. Then 2: `spdm_emu.h` has the same buffer
+sizes at both. Then 3: the dispatcher's diff holds #4103, `34b108c`, which
+answers a response too large to send without chunking with that error.
+
+**Root cause.** The handler sizes a portion by the response buffer it is
+handed, which spdm-emu sizes for receiving; the dispatcher judges it by the
+sender's DataTransferSize, 0x100 smaller. The rc sent the 4,608-byte
+response anyway; 4.0.0 refuses it. #3754 had reported the cap, with this
+analysis and a fix, on 2026-08-19, and its reporter closed it the next day
+without a change. The MEL handler beside it caps by the sender's size.
+
+**Lesson.** When a change turns a silent condition into an error, every
+configuration that met the condition unnoticed fails from then on. Search
+the tracker for the silent condition, not the error: here the analysis was
+already written, in an issue closed as done.
+
+### 3. ★ A parser that read a byte count as SUCCESS, and a test that agreed
+
+**Phenomenon.** Table 1's row 3 at 4.0.0 was tabled with status
+`00000000 SUCCESS`, for a requester that had exited 141.
+
+**Hypotheses.** 1. The requester succeeded. 2. The parser misread its log.
+3. The requester printed no status.
+
+**Which first, and why.** 2, because reading the log costs a second and
+decides all three: "ERROR: receive_platform_data Error - 0", then
+"ERROR: libspdm_init_connection - 0x80040001".
+
+**Root cause.** `harness/spdm_status.py` took one to eight hex digits after
+the dash and no `0x`: it read the byte count as status 0 and skipped the real
+status. Its self-test asserted the first misreading, under a comment saying
+that reading would be wrong. Over the 401 committed logs the fixed parser
+reads two differently, both `w9-doe` responder logs that no document quotes.
+
+**Lesson.** A self-test that asserts what the code does rather than what it
+should do guards the bug. Where a comment and an assertion disagree, one of
+them is the defect.
+
+### 4. The fix that would have failed three configurations (candidate 43)
+
+**Phenomenon.** 43's change looked like two lines of `goto done`. Measured,
+it also turned three configurations from exit 0 to exit 1: a responder or a
+requester without ENCAP, and a requester without EP_INFO_SIG.
+
+**Hypotheses.** 1. Right: a requested step that cannot run is an error.
+2. Wrong: the flow is meant to skip what the capabilities rule out. 3. A
+second defect, which the fix only exposes.
+
+**Which first, and why.** One more run, a responder without EP_INFO_SIG: the
+requester skipped the whole step and printed nothing, because
+`spdm_client_init()` takes out of the flow the steps the negotiated
+capabilities rule out (`1b92269`). The rule for capabilities lives there, not
+in `platform_client_routine()`, so 2 and 3 hold together.
+
+**Root cause.** `8e33385` added the encapsulated exchange to a step that was
+already gated, without its own conditions: it is attempted when it cannot
+work (48) and, when it can and fails, ignored (43). Two commits, gate first.
+
+**Lesson.** "Consistent with the code around it" has a third neighbourhood:
+the place where the code decides the same question for the siblings. Find
+it before choosing between the two nearest.
+
+### The rest, briefly
+
+- **A flag inert in one flow and not in another.** `--slot_count 1` moved only
+  the requester's own slots. In the arms, which run no encapsulated exchange,
+  it changed no byte; in the tamper and capture flows, which authenticate the
+  requester, it left its encapsulated `DIGESTS` 104 bytes short. An
+  inertness claim is per flow.
+- **The suite at `b30b76a`**, in the scratch clone: 2,723 PASS and nothing
+  else, and the calibration's flipped signature changes no assertion (52);
+  with MUT_AUTH_CAP cleared, four assertions about `ReqBaseAsymAlg` fail (51).
+  Not committed: a run whose calibration fails re-asserts nothing, and
+  `verify_repo.sh` re-asserts the newest.
+- **A pin that was a record.** `build_spdm_dump.sh` cloned `main` and wrote
+  down what it got; on 2026-08-11 that was the rc tag, by luck.
+- **A requester killed by a signal** (50): status 141 when its responder had
+  refused to serve, and the capture it was to write 0 bytes.
+- **Four checks met the move.** Two read today's state instead of the record
+  they describe: the one-pager took OpenSSL's version from today's pin, and
+  would have printed the rc's libspdm beside 4.0.0's OpenSSL, a pair no
+  build ever had; it reads the run's manifest now. And the validator
+  report's 73 and 71 were compared with whatever suite tree the lab held,
+  which the move had replaced; the check now runs at `c27bb1c`, where the
+  counts were taken, and only prints them otherwise. Two capture loops
+  assumed every capture has a header and met the first that has none, row
+  3's at 4.0.0; they list it now. And the census of captures was taken again
+  for the new runs.
+- **"The newest" is a sort by name.** `mkfigures.py` and `mkonepager.py`
+  take the last `*-tamper-*` run in name order, and `w14` sorts before `w5`:
+  the published figures stay on the published run by that accident, not by
+  a rule. Recorded, not changed: changing it changes what the figures draw
+  from, which ADR 0013 leaves to a change of its own.
+- **The health check at the new pin**: 10 PASS, 0 FAIL, 2 INFO, and
+  `docs/env-baseline.md` regenerated from it.
+- **Two more sentences went past the evidence**, in the first draft of
+  today's records: a chain of 163,824 bytes, which is the Length the
+  requester asked for, where the capture's four portions add to 16,853; and
+  the requester rejecting the encapsulated signature, which is the
+  Responder's to verify. Each was checked against the capture or the code
+  before it was written.
+- **#565's checks**: 45 of 45 passed by 01:38:58 UTC. At `0fbe55a` none of
+  those jobs had printed either ERROR line, so their green says that
+  nothing they run changes; the verdicts rest on the lab's runs.
+- **"Eighteen flags"**, since 2026-09-14, over seventeen.
+- **A subject of 53 characters**, committed after a check that printed the
+  length instead of stopping the commit: 2026-09-30's lesson, again. Amended
+  before anything left the machine, the tree unchanged.
+- **A timestamp typed** into the freshness check for #496, caught by reading
+  the value before using it.
+- **Five sentences of the ADR's first draft** went past the evidence: a reason
+  for skipping rc2 and rc3 that was mine, not the record's; "each found by
+  running the captures"; "every runner"; a stop that had not been run; and
+  "every case's capture" for a case that had none. Each was checked against
+  its source before the file was written.
+- **`ERROR(InvalidRequest)`** in a draft before the byte was decoded; it is
+  `InvalidResponseCode`.
+
+### Decisions
+
+- The pin moves and each published number keeps its version, with the
+  comparison in CI: ADR 0013, its option 2.
+- `pqc-dts` retired: its patch is upstream and the sweep is the same on the
+  plain build.
+- No validator run committed at 4.0.0 until its calibration works there.
+- 43 sent as two commits, the gate before the `goto done`: #565, once the
+  author had signed them and said to send.
+
+### Not done, and the reason for each
+
+- Moving each table to the release's captures: a change of its own each.
+- 49: the next to prepare, with a unit test, as libspdm requires.
+- 52: which case received the flipped response has not been read.
+- AF_MCTP and PCI DOE: not re-run; they need the guest kernel and QEMU.
+- The choice of "the newest" tamper run by name: changing it moves the
+  figures, which is the tables' migration, not this change.
+- The C drills stay at 0 of 8: they are the author's.
