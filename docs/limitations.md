@@ -82,7 +82,7 @@ read the index, not the caveats.
 | | |
 |---|---|
 | **upstream's, entirely** | the SPDM handshake, chunking, the post-quantum algorithm support, the responder validator, the fuzz targets, `libspdm`, `spdm-emu`, `spdm-dump` |
-| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and thirty-four upstream changes, thirty-two of them merged, and ten issues |
+| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and the upstream changes and issues in [`upstream/`](upstream/README.md) |
 
 The wording that follows from it, and it is exact: **"I quantified it"** and
 **"I connected it up"**, never *"I implemented SPDM"* or *"I added post-quantum
@@ -237,200 +237,34 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Thirty-two changes merged, and a maintainer's comment on what a
-  change said on only four of them, #550, #559 and libspdm #4313 and #4377;
-  on two others, #537 and #553, about where they sat.**
-  `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
-  2026-09-28 and 2026-10-13, each as sent, and without a comment from a
-  maintainer — at most a label and an approval — so the record shows what was
-  accepted and not why. #527's only review was a contributor's, and #536 had none.
-  `openbmc/spdm` 94773 received a −1 from an owner
-  on patchset 1, for reading as AI-generated documentation that costs a
-  reviewer more than it saves. The same owner said of patchset 2 that its
-  instructions were unlike any other OpenBMC repository's, and patchset 3 was
-  sent on 2026-09-23 in their layout
-  ([`upstream/0002-openbmc-readme.md`](upstream/0002-openbmc-readme.md) §11–§12).
-  It has had no review since, and its three threads are still open: on
-  2026-10-12 the author chose to wait another week rather than answer them.
-  #537, sent on 2026-10-13, was approved by `jyao1` on 2026-10-15 with the one
-  comment: it was good, and should sit on `main` rather than on an unapproved
-  pull request. That was met the same day, and `jyao1` merged it within the
-  hour; #542, sent that day, was merged on 2026-10-16 without a review, and
-  #545 and #546, sent on 2026-10-17, on 2026-10-19, #546 after an approval
-  without a comment and #545 without a review. #548, sent on 2026-10-19, was
-  merged on 2026-10-20 without a review; #550, sent that day, was revised the
-  same day at the request of #532's reporter, approved that evening by that
-  reporter and by a second user, and revised again on 2026-10-29 after the
-  maintainer's comment of 2026-10-26, in two parts: the first asked for a
-  change, which was made, and the second asked a question, answered with
-  measurements and two ways forward. On 2026-11-02 he chose the first, and
-  asked for four cases to be validated on both sides; a fourth version, for
-  the requester's certificate too, was sent on 2026-11-03; he approved it on
-  2026-11-06 and merged it on 2026-11-09. Of his two comments the day before
-  the approval, one asked for an issue and a fix, sent to libspdm as #4299 and
-  #4300 on 2026-11-07 and merged by him on 2026-11-09, after `steven-bellock`
-  approved it without a comment; the other was answered with measurements. #551,
-  candidate ③, sent on 2026-10-26 after the question it had been held for
-  since 2026-10-12 was answered by measurement rather than asked, was merged
-  the same day without a review. libspdm #4268, candidate 16, sent on
-  2026-11-02, was merged on 2026-11-03 by `jyao1`, without a review.
-  libspdm #4313, candidate 28, sent on 2026-11-11 and merged that day, drew the
-  second comment on what a change said: within the hour `steven-bellock` wrote
-  on its issue that the defect came from `13db5117`, not from his #3435, which
-  the commit's `Fixes:` had named, and approved it. He was right; the line was
-  changed and re-signed. #553, candidate 25, was sent the same evening; its
-  first comment, on 2026-11-16, is its maintainer's, that the libspdm
-  submodule needs to be updated. libspdm #4317, candidate 24, sent on
-  2026-11-15, was approved by three reviewers without a comment on the code
-  and merged on 2026-11-16. On 2026-11-17 `jyao1` reviewed #553 with changes
-  requested: the root cause should be fixed, not worked around, and the
-  libspdm update sent as a pull request of its own. It was sent as #554, the
-  seventeenth, and he merged it that day without a review; #553 was rebased
-  onto it, and the review stood until `jyao1` read it again. That evening
-  `steven-bellock` approved the rebased version without a comment, and on
-  2026-11-19 `jyao1` approved it, also without one, and merged it two minutes
-  later, the eighteenth. That answers what the record could not say before:
-  the diff approved is the one reviewed, now on #554's commit, so the
-  review's first sentence was about the four red jobs, whose root cause #554
-  fixed, and not about #553's change itself. On 2026-11-18 candidate 30 went to
-  spdm-dump as #155, from a fork made that day; `steven-bellock` approved it
-  that day without a comment, and its six checks pass. On 2026-11-21
-  candidate 29 went as #556; `steven-bellock` approved it that day and
-  `jyao1` merged it on 2026-11-23, both without a comment, the nineteenth.
-  On 2026-11-23 candidate 33 went to DMTF's conformance suite as
-  SPDM-Responder-Validator #245, from a fork made that evening;
-  `steven-bellock` approved it that day and `jyao1` merged it on
-  2026-11-25, both without a comment, the twentieth. On 2026-11-26 `jyao1`
-  merged spdm-dump #155, without a comment, the twenty-first, and that day
-  candidate 32 went as #559. On 2026-11-27 candidate 36 went as #560 and
-  libspdm #4376 and #4377, and #559 had its tests added; that day
-  `steven-bellock` typed libspdm #4374 a bug and assigned it to the author,
-  without a comment. On 2026-11-30 `jyao1` merged #559, #560 and libspdm
-  #4376, the twenty-second to the twenty-fourth, each as sent, and approved
-  #4377 with a question that went that evening as libspdm #4382, with issue
-  #4381; `steven-bellock` merged #4377 that day, the twenty-fifth. A second
-  reviewer's question on #4382 led to a second version that three Windows
-  Debug jobs rejected, out of stack, and to a third, the first again, with a
-  correction; spdm-emu #561 and spdm-dump #156 followed #4382 that day.
-  On 2026-12-01 `jyao1` merged #4382 as sent, the twenty-sixth, and
-  `steven-bellock` approved #561 and #156; on 2026-12-02 candidate 40
-  went to the conformance suite as SPDM-Responder-Validator #247. On
-  2026-12-03 `jyao1` merged #561, #156 and #247, the twenty-seventh to the
-  twenty-ninth, each as sent, and candidate 39 went as libspdm #4399, with
-  issue #4398, which `steven-bellock` merged that evening, the thirtieth,
-  as sent. On 2026-12-05 candidate 41 went to the conformance suite as
-  SPDM-Responder-Validator #250, and candidate 45, found while naming 41's
-  cases, as #251. On 2026-12-08 candidate 43 went as #565, with 48, found
-  that day while measuring 43, as its first commit. Within the hour `jyao1`
-  merged #250 and #251, the thirty-first and thirty-second, each as sent and
-  without a comment, and asked on #565 why its first commit used a global
-  variable; a second version, which checks inside the step's own function,
-  replaced it that day.
-- **Not done. Twenty-two of the fifty-two candidates were not sent as changes.**
-  Thirty went as changes, three of them first as questions: candidate 4 as issue
-  #533, answered on 2026-10-12, after which its assignee asked for the change,
-  sent as #537; candidate 3 as issue #547 on 2026-10-19, after someone
-  else had reported it on 2026-10-02 in an issue closed with the defect still
-  in place; its maintainer invited the change, sent as #550 on 2026-10-20; and
-  candidate 27, asked in #550's reply on 2026-11-03, which its maintainer
-  called a bug and asked to have filed and fixed, sent to libspdm as issue
-  #4299 and #4300 on 2026-11-07. Of
-  the twenty-two, twelve are recorded only: candidate 31, found on 2026-11-17
-  while measuring the libspdm update #553's maintainer asked for; 35 and
-  37, found on 2026-11-26 while measuring 32 and running 34, 37 added to
-  #552 on 2026-11-27; 38, found on 2026-11-30 while measuring 34's change,
-  in a build that records the transcript; 42, found on 2026-12-02 in
-  40's runs; 44, found on 2026-12-03 while measuring 39; 46 and 47, found
-  on 2026-12-05 while reading and measuring 41; and 49 to 52, found on
-  2026-12-08 while every published run was taken again at libspdm 4.0.0.
-  43, found on 2026-12-03 while measuring 39, went as #565 on 2026-12-08,
-  once it could be shown without a defective library, with 48, found that
-  day when 43's simplest fix would have turned three configurations from
-  exit 0 to exit 1; #565 was revised that day as its reviewer asked.
-  41, found on
-  2026-12-02 in 40's runs, went to the conformance suite as #250 on
-  2026-12-05, once a Responder changed in the lab so that slot 1's chain
-  does not verify had shown six of case 6's variants recording PASS checked
-  against that chain; 45, found that day while naming 41's cases, went as
-  #251; both merged on 2026-12-08. 39,
-  found with 38, went as libspdm #4399 on 2026-12-03, with issue #4398,
-  once it had been read to one function and measured in unit tests, under
-  the sanitizers and end to end, and merged that evening. 40, found on 2026-11-30 while listing the
-  value's copies for 34's follow-ups, went to the conformance suite as
-  #247 on 2026-12-02, once a run had shown two of its cases reporting a
-  signature FAIL that passes when the chain fits. 36, found with
-  35 and 37 and measured to four defects in two repositories, went as
-  changes on 2026-11-27: spdm-emu #560 and libspdm #4376 and #4377, the two
-  to libspdm each after an issue. 34, found on 2026-11-21 while checking
-  #556's description, went as libspdm #4382 on 2026-11-30, with issue
-  #4381, when #4377's maintainer asked for it, and that day as spdm-emu
-  #561 and spdm-dump #156 for those repositories' copies. Three more
-  found on 2026-11-17 went as changes: 30, in spdm-dump, as #155 on
-  2026-11-18, 33, in the conformance suite, as #245 on 2026-11-23, and 32,
-  measured on 2026-11-23 to two defects and on 2026-11-26 to four, as #559
-  that day. Of the other ten, one was withdrawn as never true, two had been fixed upstream before
-  this project found them, one had been reported upstream since 2024 and no
-  longer reproduces, one, candidate 22, was found on 2026-10-20 while testing
-  #550 and went into its fourth version, merged on 2026-11-09, and one,
-  candidate 23, found on 2026-10-29 while measuring the answer
-  to #550's maintainer, was asked as issue #552. The second of the two fixed upstream first is candidate
-  26, found on 2026-11-03 while validating #550's fourth version: libspdm
-  #4257 had fixed it on 2026-10-27, and spdm-emu's libspdm is older than
-  that. Candidate 24, found on 2026-11-02 while measuring candidate 16's
-  cause, was measured again at libspdm's `main` and sent on 2026-11-15 as
-  issue #4316 and #4317, merged on 2026-11-16. Candidate 29, found on
-  2026-11-15 while testing 24, could not be reached until spdm-emu's libspdm
-  had 24, which it has had since #554 on 2026-11-17; measured there, it was
-  sent as #556 on 2026-11-21 and merged on 2026-11-23. Candidate 25, found on
-  2026-11-02 while running spdm-emu's own command for 16, and candidate 28,
-  found on 2026-11-11 in spdm-emu's own CI log, the failure 25 hides, were
-  sent on 2026-11-11: 28 to libspdm as issue #4312 and #4313, approved within
-  the hour and merged that day, and 25 as #553, whose first version turned four CI jobs red until spdm-emu's
-  libspdm had 28, as its description said; that update went as #554, at a
-  maintainer's request, and #553 was rebased onto it on 2026-11-17 and merged
-  on 2026-11-19. Candidate 16's cause was found on 2026-11-02, and
-  its change prepared, measured and sent the same day, as libspdm #4268, the
-  first to libspdm, which merged it on 2026-11-03. One of the thirty, candidate 21, had been asked about upstream
-  in 2025, in #458, an issue closed when its other half was fixed; it and
-  candidate 15 were sent as #545 and #546 on 2026-10-17, and candidate 2 as
-  #548 on 2026-10-19. Each of the rest is
-  recorded with its evidence and the reason it was held back
-  ([`upstream/README.md`](upstream/README.md)). They are evidence of reading
-  closely, and are not claimed as contributions.
-- **Limit. Each change was tested against the commit it was written on, and one
-  of them again where it landed.** #524 against
-  `spdm-emu` `16119ea`, #526, #527 and #534 against `eff07cf`, and #536
-  against `8f36665`. #524 and #534 landed on exactly those commits. #526, #527
-  and #536 landed by rebase on later ones, `13edd65`, `9975786` and
-  `c1bdbe0`, with their bytes unchanged, and their `Tested:` runs were not
-  repeated there. #537 was tested against #530's `9517beb` on `1229103`, and
-  again, rebased, against `8674afe`, where it landed; #542 against `8674afe`
-  too, and it landed by rebase on `423ba4e` with its bytes unchanged, where its
-  runs were not repeated. #545 and #546 were tested against `376869f`, which
-  was still `main` when they were sent; #545 landed on it, and #546, by rebase,
-  on #545, with its bytes unchanged — the two edit different files — and its
-  runs were not repeated there. #548 was tested against `ce3b513`, and landed
-  by rebase on `897f13e`, the libspdm `4.0.0-rc3` sync, with its patch
-  unchanged; its runs were not repeated there. #551 was tested
-  against `f7fa183`, and landed on it, as `9cc8b46`. #550's first two
-  versions were tested against `f7fa183`, and its third and its fourth
-  against `9cc8b46`, where the fourth landed, as `30f9fc8` and `0e9d60c`, with
-  its trees unchanged. libspdm #4268 was tested in `spdm-emu` `9cc8b46`, whose
-  libspdm, `6cb52f2`, has the same four files the key selection involves as
-  `6de8048`, the commit it is written on and where libspdm's unit tests were
-  run; libspdm's `main` moved to `0df82c8` before it was sent, in none of
-  those files, and its checks ran on that merge, which no build here has. It
-  landed on `0f72079`, as `b068d55`, with its diff unchanged; its runs were
-  not repeated there. libspdm #4300 was tested in `spdm-emu` `9cc8b46` too,
-  whose libspdm, `6cb52f2`, has the same two files and sample keys as
-  `c2b2573`, the commit it is written on and where libspdm's own build and
-  unit tests were run; `main` had not moved when it was sent. It landed on
-  `ee4199f`, one commit later, which changes two CI workflow files and
-  nothing else, as `306502a`, with its diff unchanged; its runs were not
-  repeated there.
-  94773
-  patchset 3 is against `openbmc/spdm` `32e9f8b`; upstream moves, and the gap
+- **Limit. A merge says what was accepted, not why.** Of the
+  thirty-two changes merged, a maintainer commented on what the change said
+  on four, #550, #559 and libspdm #4313 and #4377, and on where two others
+  sat, #537 and #553. The other twenty-six drew no maintainer's comment on
+  what they said: at most an approval or a label. #4313's was a correction,
+  made on its issue: its `Fixes:` named the wrong commit, and the line was
+  changed and re-signed. Each change, with a link to its review, is in
+  [`upstream/README.md`](upstream/README.md).
+- **Limit. The change outside DMTF has had no review since its third
+  patchset.** `openbmc/spdm` 94773 drew a −1 on patchset 1, as AI-generated
+  documentation that costs a reviewer more than it saves, and a comment that
+  patchset 2's instructions were unlike any other OpenBMC repository's.
+  Patchset 3, sent on 2026-09-23 in their layout
+  ([`upstream/0002-openbmc-readme.md`](upstream/0002-openbmc-readme.md)
+  §11–§12), is against `openbmc/spdm` `32e9f8b`; upstream moves, and the gap
   it addresses may be closed by someone else first.
+- **Not done. Twenty-two of the fifty-two candidates were not sent as changes.**
+  Twelve are recorded only. Of the other ten, one was withdrawn as never
+  true; three had been fixed or reported upstream before this project found
+  them; one went into another change, and one was asked as an issue; and four
+  were judged not to be changes of their own: a workaround named in #524's
+  description, a design finding, a fix that needs a conversation first, and a
+  list its maintainer re-syncs himself. Each outcome, and why a candidate was
+  held back, is in [`upstream/README.md`](upstream/README.md). They are
+  evidence of reading closely, and are not claimed as contributions.
+- **Limit. Each change was tested against the commit it was written on, and one
+  of them again where it landed.** Where a change landed by rebase on a later
+  commit with its bytes unchanged, its `Tested:` runs were not repeated there.
 - **Not done. The SPDM 1.5 public-review feedback was drafted and is not
   recorded as submitted.** The window closed on 2026-08-31
   ([`upstream/spdm15-hybrid-feedback.md`](upstream/spdm15-hybrid-feedback.md)).

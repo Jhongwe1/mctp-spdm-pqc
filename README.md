@@ -16,123 +16,10 @@ post-quantum signatures on the wire.
 
 ![CI](https://github.com/Jhongwe1/mctp-spdm-pqc/actions/workflows/ci.yml/badge.svg?event=push)
 
-**Upstream:** thirty-two changes merged, each byte-identical to what was sent:
-eighteen to `DMTF/spdm-emu` — [#524](https://github.com/DMTF/spdm-emu/pull/524) on
-2026-09-28, [#534](https://github.com/DMTF/spdm-emu/pull/534) on 10-04,
-[#526](https://github.com/DMTF/spdm-emu/pull/526) on 10-05,
-[#527](https://github.com/DMTF/spdm-emu/pull/527) on 10-12,
-[#536](https://github.com/DMTF/spdm-emu/pull/536) on 10-13,
-[#537](https://github.com/DMTF/spdm-emu/pull/537) on 10-15,
-[#542](https://github.com/DMTF/spdm-emu/pull/542) on 10-16,
-[#545](https://github.com/DMTF/spdm-emu/pull/545) and
-[#546](https://github.com/DMTF/spdm-emu/pull/546) on 10-19,
-[#548](https://github.com/DMTF/spdm-emu/pull/548) on 10-20,
-[#551](https://github.com/DMTF/spdm-emu/pull/551) on 10-26,
-[#550](https://github.com/DMTF/spdm-emu/pull/550) on 11-09,
-[#554](https://github.com/DMTF/spdm-emu/pull/554) on 11-17,
-[#553](https://github.com/DMTF/spdm-emu/pull/553) on 11-19,
-[#556](https://github.com/DMTF/spdm-emu/pull/556) on 11-23,
-[#559](https://github.com/DMTF/spdm-emu/pull/559) and
-[#560](https://github.com/DMTF/spdm-emu/pull/560) on 11-30, and
-[#561](https://github.com/DMTF/spdm-emu/pull/561) on 12-03 — eight to
-`DMTF/libspdm`, [#4268](https://github.com/DMTF/libspdm/pull/4268) on 11-03,
-[#4300](https://github.com/DMTF/libspdm/pull/4300) on 11-09,
-[#4313](https://github.com/DMTF/libspdm/pull/4313) on 11-11,
-[#4317](https://github.com/DMTF/libspdm/pull/4317) on 11-16,
-[#4376](https://github.com/DMTF/libspdm/pull/4376) and
-[#4377](https://github.com/DMTF/libspdm/pull/4377) on 11-30,
-[#4382](https://github.com/DMTF/libspdm/pull/4382) on 12-01, and
-[#4399](https://github.com/DMTF/libspdm/pull/4399) on 12-03, four to
-`DMTF/SPDM-Responder-Validator`,
-[#245](https://github.com/DMTF/SPDM-Responder-Validator/pull/245) on 11-25,
-[#247](https://github.com/DMTF/SPDM-Responder-Validator/pull/247) on 12-03, and
-[#250](https://github.com/DMTF/SPDM-Responder-Validator/pull/250) and
-[#251](https://github.com/DMTF/SPDM-Responder-Validator/pull/251) on 12-08,
-and two to `DMTF/spdm-dump`, [#155](https://github.com/DMTF/spdm-dump/pull/155)
-on 11-26 and [#156](https://github.com/DMTF/spdm-dump/pull/156) on 12-03.
-#537 began as a
-design question, issue [#533](https://github.com/DMTF/spdm-emu/issues/533),
-which a maintainer answered and whose assignee asked for the change; it makes
-the requester and the attester sample say when a certificate chain matches no
-root they were given. #542 makes `CoRimTool.py` encode every role and hash
-name it already decodes; #545 lets the attester sample connect with its
-defaults, #546 makes an invalid argument exit 1 rather than 0, #548 makes
-`--help` list every capability the defaults set, and #551 lets `CoRimTool.py`
-read the JSON its own `cbor_to_json` writes. #550 lets each certificate slot
-on both sides depend on its own chain only. It began as a second design
-question, issue [#547](https://github.com/DMTF/spdm-emu/issues/547), whose
-maintainer invited the change, and both users the question was about approved
-it the day it was sent; on 10-29 it was revised as its maintainer asked, so
-that a responder that supports certificates stops when slot 0 has no chain,
-and his question about the sample's key pairs was answered with measurements
-and two ways to resolve it; he chose the first, asked for slots 1 and 4 to be
-validated in all four combinations on both sides, and approved the fourth
-version, which covers the requester's certificates as well. #4268, the
-first change to libspdm, makes its sample key library sign with the default
-key outside a multi-key connection, where it had made every SLH-DSA
-signature with slot 4's key, so none verified; #4300 gives the requester
-sample's slot 1 the chain made for it, where it read slot 0's, and was sent
-at the maintainer's request with issue
-[#4299](https://github.com/DMTF/libspdm/issues/4299); #4313, with issue
-[#4312](https://github.com/DMTF/libspdm/issues/4312), makes a requester built
-with `RECORD_TRANSCRIPT_DATA_SUPPORT` sign `FINISH` over the responder chain
-of the session's slot rather than of its own slot number; #4317, with issue
-[#4316](https://github.com/DMTF/libspdm/issues/4316), lets the six larger
-SLH-DSA certificate chains its sample ships, 90,634 to 150,832 bytes, load at
-SPDM 1.4, where a bound from before 1.4 refused them. #554 updates spdm-emu's
-libspdm to a commit that has #4313 and #4317, sent as a pull request of its
-own because a maintainer's review of #553 asked for it, and #553 makes the
-requester exit 1 again on a failure after its `GET_ENDPOINT_INFO` step. Its
-first version turned four of spdm-emu's CI jobs red: the session they run had
-failed on `main` in every log GitHub still serves, with exit 0, because of the
-defect #4313 fixes. Rebased onto #554, it passed all 45 checks, and both
-maintainers approved it; the one whose review had requested changes merged
-it. #556 lets the responder hold each of those six SLH-DSA chains as the
-requester's: it had kept the requester's chain in a 65,535-byte buffer, so
-mutual authentication failed with them. #245, the first change to DMTF's
-conformance suite, makes one assertion of its `CHALLENGE_AUTH` cases, at SPDM
-1.3 and later, log the RequesterContext the response carried, where it logged
-a stack address; and #155, the first to spdm-dump, makes `spdm_dump` decode
-post-quantum certificate chains again: since a June change of its own it had
-stopped at the first chain above 4,096 bytes, every post-quantum one in
-libspdm's samples, and exited 0. #559 makes the workflow named *Raw Public
-Key* authenticate the keys it is named for: it had run a PSK session and
-nothing that uses a public key, because of four defects in the two
-programs; with it both provisioned keys authenticate, 1,618 messages here,
-with the tests a maintainer asked about. #560, #4376 and #4377, three
-changes for one candidate, the two to libspdm each after an issue, let a
-connection with `ALIAS_CERT` get past the Responder's certificates, which
-four defects in the two repositories had stopped; ECDSA P-384 and ML-DSA
-complete here. #4382, after issue
-[#4381](https://github.com/DMTF/libspdm/issues/4381), raises the SLH-DSA
-tier of `LIBSPDM_MAX_CERT_CHAIN_SIZE`, which libspdm defines for builds with
-transcript data, from 0x28000 to 0x40000, so that the two SLH-DSA-256f
-AliasCert chains libspdm ships, 201,146 and 201,154 bytes, fit; #561 and
-#156 do the same in spdm-emu's and spdm-dump's own copies of the value, and
-#247 in the conformance suite's, where with such a chain 25 cases had run
-only in part or not at all. #4399, with issue
-[#4398](https://github.com/DMTF/libspdm/issues/4398), makes a build with
-`RECORD_TRANSCRIPT_DATA_SUPPORT` read the peer's key for an `ENDPOINT_INFO`
-signature with the post-quantum function when one is negotiated: it had
-read it with the classical function only, so with ML-DSA no such signature
-verified. spdm-emu's default flow then completes here, 2,632 messages with
-ML-DSA-87, as without transcript data, and libspdm's nightly ran the two
-new cases with transcript data, which passed. #250 stops the conformance
-suite's case 6 from checking a Responder's signature against a certificate
-chain its setup could not verify: libspdm copies a chain before it verifies
-it, so with a slot whose chain does not verify, six of the case's variants
-recorded 138 PASS against it; with the change that slot is not tested, and
-nothing else changes. #251 numbers group 6's cases in the doc as the code
-and `test.log` do. In review:
-[`openbmc/spdm` 94773](https://gerrit.openbmc.org/c/openbmc/spdm/+/94773);
-and spdm-emu's [#565](https://github.com/DMTF/spdm-emu/pull/565), sent on
-2026-12-08 and revised that day as its reviewer asked. #565 has the
-requester run its encapsulated `GET_ENDPOINT_INFO` only when the negotiated
-capabilities allow it, and stop when it fails, where it had printed an
-error and exited 0. A third question, issue [#552](https://github.com/DMTF/spdm-emu/issues/552),
-found while measuring #550's answer, asks how the requester sample should
-choose the key pair it erases; a maintainer has typed it a bug. The full record, including a −1 and what it
-changed, is in [`docs/upstream/`](docs/upstream/README.md).
+**Upstream:** thirty-two changes merged into DMTF's SPDM projects, `libspdm`,
+`spdm-emu`, `spdm-dump` and the conformance suite, each byte-identical to what
+was sent. [`docs/upstream/`](docs/upstream/README.md) says what each one
+changes, which are in review, and what was found and not sent.
 
 **On one page:** [`docs/one-pager.svg`](docs/one-pager.svg), Table 1, Figure 2
 and what was and was not done on a sheet of A4, in Chinese. It is generated
@@ -374,7 +261,7 @@ version rather than being replaced.
 | the RATS pipeline: reference values, policy, verdict (`rats/`) | the responder validator and the fuzz targets |
 | the negative suite: three advisory classes, 21 deliberately wrong implementations | `libspdm`, `spdm-emu` and `spdm-dump` themselves |
 | the CI that goes red when a tampered measurement is accepted | |
-| thirty-four upstream changes (thirty-two merged, two in review) and ten issues | |
+| the upstream changes and issues in [`docs/upstream/`](docs/upstream/README.md) | |
 
 The accurate verbs are "I measured it" and "I connected it up". I did not
 implement SPDM, and I did not add post-quantum support.
@@ -605,7 +492,7 @@ is in [`docs/progress.md`](docs/progress.md).
 | G4 | post-quantum cost quantification | **complete** — Table 2 and Figures 2 and 3 ([`docs/pqc-cost.md`](docs/pqc-cost.md)) |
 | G5 | real transports (QEMU / AF_MCTP) | **complete** — Table 4 ([`docs/transports.md`](docs/transports.md)) |
 | G6 | conformance and negative testing | **complete** — [`docs/validator-report.md`](docs/validator-report.md), [`docs/negative-tests.md`](docs/negative-tests.md), [`negative/`](negative/) |
-| G7 | upstream contribution | **complete** — thirty-two changes merged (#524, #534, #526, #527, #536, #537, #542, #545, #546, #548, #551, and libspdm [#4268](https://github.com/DMTF/libspdm/pull/4268) on 2026-11-03, the first to libspdm; and on 2026-11-09 #550, sent on 2026-10-20, revised the same day at the request of #532's reporter and approved that evening by that reporter and a second user, then revised on 2026-10-29 as the maintainer asked, his second question answered with measurements, and on 2026-11-02 his choice made, with four cases to validate on both sides, for which a fourth version was sent on 2026-11-03 and approved by him on 2026-11-06; and libspdm [#4300](https://github.com/DMTF/libspdm/pull/4300), sent on 2026-11-07 at his request; and libspdm [#4313](https://github.com/DMTF/libspdm/pull/4313), sent on 2026-11-11, approved within the hour by `steven-bellock`, whose comment corrected which commit its `Fixes:` names, and merged that day; and libspdm [#4317](https://github.com/DMTF/libspdm/pull/4317), sent on 2026-11-15 so that the sample's six larger SLH-DSA certificate chains load at SPDM 1.4, approved by both maintainers and a third reviewer, and merged on 2026-11-16; and [#554](https://github.com/DMTF/spdm-emu/pull/554), the update of spdm-emu's libspdm to a commit with #4313 and #4317, sent on 2026-11-17 as a pull request of its own at the request of `jyao1`'s review of #553, measured first in the nine builds and on the 39 command lines of spdm-emu's workflows, and merged by him that day; and [#553](https://github.com/DMTF/spdm-emu/pull/553), sent on 2026-11-11, whose first version turned four CI jobs red until spdm-emu's libspdm had #4313, as its description said, reviewed with changes requested on 2026-11-17 and rebased onto #554 that day, all 45 checks passing, approved by `steven-bellock` that evening and by `jyao1` on 2026-11-19, who merged it two minutes later; and [#556](https://github.com/DMTF/spdm-emu/pull/556), candidate 29, sent on 2026-11-21 so that the responder holds the requester's longer SLH-DSA certificate chains, approved by `steven-bellock` that day and merged by `jyao1` on 2026-11-23; and [`DMTF/SPDM-Responder-Validator` #245](https://github.com/DMTF/SPDM-Responder-Validator/pull/245), candidate 33, sent on 2026-11-23, the first to DMTF's conformance suite, so that a `CHALLENGE_AUTH` case logs the RequesterContext it checks rather than an address, approved by `steven-bellock` that day and merged by `jyao1` on 2026-11-25; and [`DMTF/spdm-dump` #155](https://github.com/DMTF/spdm-dump/pull/155), candidate 30, sent on 2026-11-18, the first to spdm-dump, so that `spdm_dump` decodes post-quantum certificate chains again, approved by `steven-bellock` that day and merged by `jyao1` on 2026-11-26; and on 2026-11-30, merged by `jyao1`, [#559](https://github.com/DMTF/spdm-emu/pull/559), candidate 32, sent on 2026-11-26 so that the workflow named for raw public keys authenticates them, with the tests he had asked about, and two of candidate 36's three, [#560](https://github.com/DMTF/spdm-emu/pull/560) and libspdm [#4376](https://github.com/DMTF/libspdm/pull/4376), sent on 2026-11-27 so that a connection with `ALIAS_CERT` gets past the Responder's certificates; and libspdm [#4377](https://github.com/DMTF/libspdm/pull/4377), 36's third, approved by `jyao1` and merged by `steven-bellock` on 2026-11-30; and libspdm [#4382](https://github.com/DMTF/libspdm/pull/4382), candidate 34, sent on 2026-11-30 at `jyao1`'s request on #4377 and approved by him that day, then revised that day for a second reviewer's question, which turned three Windows jobs red, and returned to its first form with a correction, approved by `steven-bellock` that day and by that reviewer on 2026-12-01, when `jyao1` merged it; and on 2026-12-03, merged by `jyao1`, #4382's two follow-ups, [#561](https://github.com/DMTF/spdm-emu/pull/561) and [`DMTF/spdm-dump` #156](https://github.com/DMTF/spdm-dump/pull/156), sent on 2026-11-30, every check passing, and approved by `steven-bellock` on 2026-12-01, and [`DMTF/SPDM-Responder-Validator` #247](https://github.com/DMTF/SPDM-Responder-Validator/pull/247), candidate 40, the conformance suite's own copy of the value, sent on 2026-12-02 once a run had shown that with a Responder holding the SLH-DSA-256f AliasCert chain 25 of the suite's cases ran only in part or not at all, two of them reporting a signature FAIL that passes once the chain fits, and approved by `steven-bellock` that day; and libspdm [#4399](https://github.com/DMTF/libspdm/pull/4399), candidate 39, sent on 2026-12-03 so that a build with `RECORD_TRANSCRIPT_DATA_SUPPORT` verifies a post-quantum `ENDPOINT_INFO` signature, approved by both maintainers and merged by `steven-bellock` that day, its two new cases passing in libspdm's nightly run with transcript data; and the conformance suite's [#250](https://github.com/DMTF/SPDM-Responder-Validator/pull/250), candidate 41, and [#251](https://github.com/DMTF/SPDM-Responder-Validator/pull/251), candidate 45, sent on 2026-12-05 so that case 6 no longer checks a Responder's signature against a chain its setup could not verify, and so that the doc numbers group 6's cases as `test.log` does, and merged by `jyao1` on 2026-12-08), two in review — 94773, through three patchsets and a −1; and [#565](https://github.com/DMTF/spdm-emu/pull/565), candidates 43 and 48, sent on 2026-12-08 so that the requester runs its encapsulated `GET_ENDPOINT_INFO` only when the negotiated capabilities allow it, and stops when it fails, and revised that day as `jyao1` asked, without a global variable — and ten issues: three design questions, #533 and #547, each answered and turned into a change, #537 at its assignee's request and #550 at the maintainer's invitation, and [#552](https://github.com/DMTF/spdm-emu/issues/552), asked on 2026-10-29; and libspdm [#4299](https://github.com/DMTF/libspdm/issues/4299), the defect #4300 fixes, filed on 2026-11-07 as he asked, and [#4312](https://github.com/DMTF/libspdm/issues/4312), the defect #4313 fixes, filed on 2026-11-11, and [#4316](https://github.com/DMTF/libspdm/issues/4316), the defect #4317 fixes, filed on 2026-11-15, and [#4374](https://github.com/DMTF/libspdm/issues/4374) and [#4375](https://github.com/DMTF/libspdm/issues/4375), the defects #4376 and #4377 fix, filed on 2026-11-27, the first typed a bug and assigned to the author by `steven-bellock` that day and closed by #4376 on 2026-11-30, and the second assigned to the author that day too and closed by #4377 on 2026-11-30; and [#4381](https://github.com/DMTF/libspdm/issues/4381), the limit #4382 raises, filed on 2026-11-30, assigned to the author that day and closed by #4382 on 2026-12-01; and [#4398](https://github.com/DMTF/libspdm/issues/4398), the defect #4399 fixes, filed on 2026-12-03 ([`docs/upstream/`](docs/upstream/README.md)) |
+| G7 | upstream contribution | **complete** — thirty-two changes merged, each byte-identical to what was sent; [`docs/upstream/`](docs/upstream/README.md) lists them |
 | G8 | delivery and write-up | **in progress** — this README, [`docs/threat-scope.md`](docs/threat-scope.md) and [`docs/limitations.md`](docs/limitations.md) in week 12; in week 13 [`docs/one-pager.svg`](docs/one-pager.svg) and [`harness/demo.sh`](harness/demo.sh), the demo's terminal, which checks what it shows. Its dry run passed on 2026-09-30; the recording has not been made, and will not be linked here. Week 14 remains |
 
 ## How this was built
@@ -629,8 +516,8 @@ not depend on trusting either of us:
   ones.
 
 Upstream projects set their own rules for AI assistance, and my first OpenBMC
-change was reviewed under them; [`docs/upstream/`](docs/upstream/README.md) has
-what that changed.
+change was reviewed under them; [`docs/upstream/`](docs/upstream/README.md#two-upstreams-two-processes)
+has what that changed.
 
 ## Repository layout
 
