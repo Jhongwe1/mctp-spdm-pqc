@@ -139,8 +139,8 @@ Two numbers in that table are re-derived from the committed `test.log` by
 
 ### 2.1 Twelve groups, not twenty — and 71 cases, one of which does not exist
 
-The suite's `README.md` lists **twenty** test groups. Saying so in an interview
-would be a mistake, because at this commit:
+The suite's `README.md` lists **twenty** test groups. Repeating that would be a
+mistake, because at this commit:
 
 | | |
 |---|---:|

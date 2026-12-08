@@ -83,8 +83,7 @@ it. A reader handed the identifier and told to look it up finds nothing.
 
 **This is the whole argument for rule 7 in one table.** Every one of those
 statements would have been wrong if it had been assumed, and each one is the
-kind of thing that gets repeated in an interview answer without ever being
-checked.
+kind of thing that gets repeated without ever being checked.
 
 ### 1.2 One detail that is not a finding and is worth having
 
