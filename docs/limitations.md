@@ -82,7 +82,7 @@ read the index, not the caveats.
 | | |
 |---|---|
 | **upstream's, entirely** | the SPDM handshake, chunking, the post-quantum algorithm support, the responder validator, the fuzz targets, `libspdm`, `spdm-emu`, `spdm-dump` |
-| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and thirty-one upstream changes, twenty-nine of them merged, and ten issues |
+| **this project's** | the tamper harness and proxy, the analysers (`pcapstat.py`, `fields.py`, `pcapcount.py`, `challenge_verify.py`), the reference-value → policy → verdict pipeline in `rats/`, the negative suite in `negative/`, the CI that turns red when a tampered measurement stops being rejected, the exposure analysis in `docs/advisories.md`, the census of every capture, and thirty-four upstream changes, thirty-two of them merged, and ten issues |
 
 The wording that follows from it, and it is exact: **"I quantified it"** and
 **"I connected it up"**, never *"I implemented SPDM"* or *"I added post-quantum
@@ -237,9 +237,9 @@ work:
 
 ## 6. Upstream
 
-- **Limit. Thirty changes merged, and a maintainer's comment on what a change
-  said on only four of them, #550, #559 and libspdm #4313 and #4377; on two
-  others, #537 and #553, about where they sat.**
+- **Limit. Thirty-two changes merged, and a maintainer's comment on what a
+  change said on only four of them, #550, #559 and libspdm #4313 and #4377;
+  on two others, #537 and #553, about where they sat.**
   `DMTF/spdm-emu` #524, #534, #526, #527 and #536 were merged between
   2026-09-28 and 2026-10-13, each as sent, and without a comment from a
   maintainer — at most a label and an approval — so the record shows what was
@@ -321,7 +321,11 @@ work:
   as sent. On 2026-12-05 candidate 41 went to the conformance suite as
   SPDM-Responder-Validator #250, and candidate 45, found while naming 41's
   cases, as #251. On 2026-12-08 candidate 43 went as #565, with 48, found
-  that day while measuring 43, as its first commit.
+  that day while measuring 43, as its first commit. Within the hour `jyao1`
+  merged #250 and #251, the thirty-first and thirty-second, each as sent and
+  without a comment, and asked on #565 why its first commit used a global
+  variable; a second version, which checks inside the step's own function,
+  replaced it that day.
 - **Not done. Twenty-two of the fifty-two candidates were not sent as changes.**
   Thirty went as changes, three of them first as questions: candidate 4 as issue
   #533, answered on 2026-10-12, after which its assignee asked for the change,
@@ -342,12 +346,13 @@ work:
   43, found on 2026-12-03 while measuring 39, went as #565 on 2026-12-08,
   once it could be shown without a defective library, with 48, found that
   day when 43's simplest fix would have turned three configurations from
-  exit 0 to exit 1. 41, found on
+  exit 0 to exit 1; #565 was revised that day as its reviewer asked.
+  41, found on
   2026-12-02 in 40's runs, went to the conformance suite as #250 on
   2026-12-05, once a Responder changed in the lab so that slot 1's chain
   does not verify had shown six of case 6's variants recording PASS checked
   against that chain; 45, found that day while naming 41's cases, went as
-  #251. 39,
+  #251; both merged on 2026-12-08. 39,
   found with 38, went as libspdm #4399 on 2026-12-03, with issue #4398,
   once it had been read to one function and measured in unit tests, under
   the sanitizers and end to end, and merged that evening. 40, found on 2026-11-30 while listing the
