@@ -10889,3 +10889,125 @@ it before choosing between the two nearest.
 - The choice of "the newest" tamper run by name: changing it moves the
   figures, which is the tables' migration, not this change.
 - The C drills stay at 0 of 8: they are the author's.
+
+## 2026-12-08 · Day 46, afternoon · a guard one layer too high
+
+From the morning's records on. #250 and #251 had merged nine and twelve
+minutes after those records were committed, and `jyao1` had asked on #565,
+forty minutes after it was opened, why its first commit used a global
+variable and whether the check could be made inside the EP_INFO function.
+The answer went as code: a second version that does the check there,
+measured as the first was, signed by the author at 15:11 here and pushed
+over the first with `--force-with-lease`; he replaced the description and
+replied under the review. Two findings are worth the five parts.
+
+---
+
+### 1. ★ A guard that could not fire
+
+**Phenomenon.** The second version's diffstat gave
+`spdm_requester_endpoint_info.c` +95 −43, where the change adds 52 lines to
+it and removes none.
+
+**Hypotheses.** 1. The change is larger than drafted: a block moved or
+re-indented. 2. The script that applied it rewrote the line endings:
+upstream keeps this file in CRLF. 3. Git normalised them on the way into
+the index.
+
+**Which first, and why.** 2 and 3 together, by counting bytes, which costs a
+command and decides both: at `0fbe55a` the file has 43 lines and 43 CRs, and
+`git ls-files --eol` says `i/crlf w/crlf` with no attribute, so git keeps
+what it is given; the diff's 43 removed lines are the file's 43 CRLF lines.
+1 fell with them: 95 − 43 = 52.
+
+**Root cause.** The script read the file with Python's `read_text()`, in
+text mode, whose universal newlines turn every CRLF into LF before the
+script sees a byte, and wrote LF back. It had a check for CR bytes, but the
+check read the decoded text, from which they were already gone: it could
+not fire on any file. The self-test's mutations met the same file the same
+way: two `sed` patterns anchored with `$`, which matches nothing before a
+CR, as on 12-05, changed nothing, and the check that each mutation lands
+said so.
+
+**Lesson.** ★ A guard has to read the bytes it protects, below every layer
+that can normalise them, and it has to be fired once on purpose before it is
+trusted: one CRLF file fed to this one would have shown that it passes
+everything. On 10-15 a guard of the same kind stopped an edit script at a
+CRLF file, as it should; this one sat one layer too high to see the same
+byte. What caught it was a number printed in passing, the diffstat: read
+the size of a change before its content.
+
+### 2. A control whose expected value was remembered
+
+**Phenomenon.** The freshness check for the second version failed on its
+control: #553's inline review comments read 0, where the check expected
+some.
+
+**Hypotheses.** 1. The query is wrong, the endpoint or the filter, and would
+read 0 for any pull request. 2. The premise is wrong: #553 has no inline
+review comment. 3. GitHub served a stale or partial answer.
+
+**Which first, and why.** 2, by reading #553's reviews, a second endpoint,
+which separates 1 from 2: three reviews, `jyao1`'s with changes requested
+and a body of 135 characters, and no inline comment. Then 1, on a pull
+request that has some: #550 reads 2, and the check takes that as its
+control now.
+
+**Root cause.** The expected value came from memory, of #553 as reviewed
+with changes requested. A review's body and its inline comments live at
+different endpoints, and #553's review had only a body.
+
+**Lesson.** A control's expected value is a measurement too: read it once,
+write down when, and choose it of the same kind as what the check reads, an
+inline comment for a check of inline comments. This one failed loudly; one
+remembered the same way could as easily have passed.
+
+### The rest, briefly
+
+- **Records are a snapshot.** #250 and #251 merged at 01:57 and 02:01 UTC,
+  nine and twelve minutes after the records that call them in review were
+  committed, and `jyao1`'s review of #565 came at 01:56. Both merged as
+  sent: #250 on the parent it was sent on, with the same tree; #251 on
+  #250, with the same patch; #247's pair as the control.
+- **The answer went as code.** +54 −34 in three files, where the first
+  version was +42 −25 in four: no global, the exchange in one place instead
+  of two. In seven cases, each twice, each commit gives the first version's
+  exit status, message count and code sequence; the failing case prints two
+  ERROR lines, the function's and its caller's, where the first printed one.
+  One behaviour differs, and the first commit's message says so: in a
+  session, a failed `GET_ENDPOINT_INFO` is no longer followed by the
+  encapsulated one.
+- **A reply shorter than its draft.** The read-back compared the reply with
+  the reviewed draft and said MISMATCH: the author had cut it to its first
+  sentence and set `GET_ENDPOINT_INFO` in code type. His words are his; the
+  record quotes what was posted, and the description carries the rest.
+- **A build that refused its tree.** The first build stopped because the
+  re-pin lab's spdm-emu tree carries this project's device patch in libspdm;
+  the second version was built from the candidate's clean copy, its
+  requester put back to the base and checked first.
+- **Backslashes eaten again** when the self-test was derived through a
+  heredoc; it is generated from a file now, the backslash written as
+  `chr(92)`.
+- **A count two updates behind.** The table of what is this project's, in
+  `docs/limitations.md`, still said thirty-one upstream changes, twenty-nine
+  of them merged: 12-03's count, which neither 12-05's records nor this
+  morning's changed. Found by searching every tracked file for the word
+  "thirty", not for the phrases being changed; it says thirty-four and
+  thirty-two now.
+- **#565's checks on the second version**: 45 of 45, in eleven workflows,
+  passed by 07:35:32 UTC; as on the first version, their green says that
+  nothing they run changes, and the verdicts rest on the lab's runs.
+
+### Decisions
+
+- #565 answered with a second version rather than a comment: the reviewer's
+  suggestion, made and measured, as two commits again, with the first
+  version's runs as its control.
+- The reply is the author's, as he posted it; the read-back's mismatch is
+  recorded, not corrected.
+
+### Not done, and the reason for each
+
+- 49: still the next to prepare, with the unit test libspdm asks for.
+- 47: #250's merge answers the question it waited for; not prepared today.
+- This repository's push: on the author's word.
