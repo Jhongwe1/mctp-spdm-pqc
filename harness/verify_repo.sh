@@ -2089,6 +2089,61 @@ PY
 [ $? -eq 0 ] && good "nine gates, three tables, one answer each, and one week" \
              || bad "the gate tables disagree about what exists"
 
+step "every sentence that counts the merged upstream changes counts the list"
+# docs/upstream/README.md is the list, one row per merged change. README.md,
+# docs/roadmap.md and docs/limitations.md say how many there are, because a
+# reader looks for the number there. Until 2026-12-09 five files restated it
+# and were kept in step by hand, and one of them was five days behind when it
+# was noticed (ADR 0014). Now the rows are counted, and every "<n> changes
+# merged" in those three files is checked against the count, as is the
+# index's own total. If no sentence states it any more, the check fails
+# rather than pass by reading nothing.
+python3 - <<'PY'
+import re, sys
+WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve "
+    "thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+        "seventy": 70, "eighty": 80, "ninety": 90}
+
+def number(word):
+    w = word.lower()
+    if w.isdigit():
+        return int(w)
+    if w in WORDS:
+        return WORDS[w]
+    head, _, tail = w.partition("-")
+    if head in TENS and (not tail or tail in WORDS):
+        return TENS[head] + (WORDS[tail] if tail else 0)
+    return None
+
+index = open("docs/upstream/README.md", encoding="utf-8").read()
+merged = index.split("\n## Merged\n", 1)[1].split("\n## ", 1)[0]
+n = sum(1 for l in merged.splitlines() if re.match(r"\| \d{4}-\d{2}-\d{2} \|", l))
+total = re.search(r"^\| \*\*total\*\* \| \*\*(\d+)\*\* \|", index, re.M)
+print(f"  docs/upstream/README.md lists {n} merged changes")
+bad = 0
+if not total or int(total.group(1)) != n:
+    print(f"  its own total says {total.group(1) if total else 'nothing'}")
+    bad += 1
+seen = 0
+for f in ("README.md", "docs/roadmap.md", "docs/limitations.md"):
+    text = open(f, encoding="utf-8").read()
+    for m in re.finditer(r"\b([A-Za-z]+(?:-[A-Za-z]+)?|\d+)\s+changes\s+merged", text):
+        seen += 1
+        line = text.count("\n", 0, m.start()) + 1
+        if number(m.group(1)) != n:
+            print(f"  {f}:{line} says \"{m.group(1)} changes merged\"; the list has {n}")
+            bad += 1
+if seen == 0:
+    print("  no sentence states the count, so this check would pass by checking nothing")
+    bad += 1
+print(f"  {seen} sentences state it")
+sys.exit(1 if bad else 0)
+PY
+[ $? -eq 0 ] && good "every stated count of merged upstream changes is the length of the list" \
+             || bad "a stated count of merged upstream changes is not the list's"
+
 step "every figure still renders from the data it claims to show"
 # CLAUDE.md and figures/README.md have said since 2026-08-11 that no figure
 # here is drawn by hand, and README.md's repository layout has listed the
