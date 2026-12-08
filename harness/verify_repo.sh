@@ -1992,7 +1992,7 @@ else
     bad "$INTEROP is missing; run bash rats/interop.sh on a machine with spdm-emu"
 fi
 
-step "the three gate tables agree, and they agree about which week it is"
+step "the two gate tables agree, and the README says which week it is"
 # README.md, docs/roadmap.md and RUNBOOK.md each carry a table of the nine
 # gates, in two languages and three formats. On 2026-09-10 the RUNBOOK's first
 # screen was nine days stale, and the person it misled was the author: it said
@@ -2013,6 +2013,11 @@ step "the three gate tables agree, and they agree about which week it is"
 # CLAUDE.md's end-of-day list already said to keep two of the tables in step.
 # That is a discipline; this is a mechanism, and the difference between them
 # was nine days.
+#
+# RUNBOOK.md's table went on 2026-12-09 with the rest of the status on its
+# first screen (ADR 0014): a manual says how, and the README says where
+# things stand. The README's table and the roadmap's remain, and so does the
+# README's statement of the week.
 python3 - <<'PY'
 import re, sys
 
@@ -2022,7 +2027,7 @@ STATES = {
     "完成": "complete", "進行中": "in progress",
     "未開始": "not started",
 }
-FILES = ["README.md", "docs/roadmap.md", "RUNBOOK.md"]
+FILES = ["README.md", "docs/roadmap.md"]
 ROW = re.compile(r"^\|\s*\*{0,2}(G[0-8])\*{0,2}\s*\|(?P<rest>.*)\|\s*$")
 
 def states(path):
@@ -2060,13 +2065,12 @@ for g in gates:
               ", ".join(f for f, v in got.items() if v is None))
         bad += 1
 if not gates:
-    print("  no gate table found in any of the three files")
+    print("  no gate table found in either file")
     bad += 1
 
 # The week number, from the sentence each file states it in.
 WEEK = {
     "README.md": r"[Tt]his is week (\d+) of a 14-week programme",
-    "RUNBOOK.md": r"W0*(\d+)\s*收工",
 }
 weeks = {}
 for f, pattern in WEEK.items():
@@ -2086,7 +2090,7 @@ elif len(set(weeks.values())) != 1:
 
 sys.exit(1 if bad else 0)
 PY
-[ $? -eq 0 ] && good "nine gates, three tables, one answer each, and one week" \
+[ $? -eq 0 ] && good "nine gates, two tables, one answer each, and one week" \
              || bad "the gate tables disagree about what exists"
 
 step "every sentence that counts the merged upstream changes counts the list"
